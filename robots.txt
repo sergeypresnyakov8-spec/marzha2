@@ -1,12 +1,8 @@
 User-agent: *
 Allow: /
-Disallow: /offer.html
-Disallow: /privacy.html
 
 User-agent: Yandex
 Allow: /
-Disallow: /offer.html
-Disallow: /privacy.html
 Clean-param: niche /
 
 Host: https://marzha2.ru
