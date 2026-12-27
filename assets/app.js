@@ -1,24 +1,24 @@
-const STORAGE_KEY = 'marzha2_calc_v1';
-    const CONTACT_URL = 'mailto:help@marzha2.ru';   // Ссылка на Telegram / MAX / mailto перед запуском
-    const CONTACT_LABEL = 'help@marzha2.ru'; // Например: @marzha2_support или support@marzha2.ru
-    const SITE_URL = 'https://marzha2.ru/';      // Адрес сайта после привязки домена
-    const SALES_OPEN = false; // Включим true после подключения Robokassa / ЮKassa
+const STORAGE_PREFIX = 'marzha2_calc_v2_';
+    const CONTACT_EMAIL = 'help@marzha2.ru';
+    const SITE_URL = 'https://marzha2.ru/';      // Заполняется при релизной сборке: https://marzha2.ru/
+    const SALES_OPEN = false; // Включим true после подключения Robokassa
 
     const PRO_OFFERS = {
-      craft:  { title: 'Маржа 2.0 PRO: Производство и крафт', format: '6 листов · Excel (.xlsx) + Google', price: '990 ₽', url: '#pay-craft' },
-      food:   { title: 'Маржа 2.0 PRO: Кондитерка и Общепит (ТТК)', format: '7 листов с ТТК · Excel (.xlsx) + Google', price: '990 ₽', url: '#pay-food' },
-      ecom:   { title: 'Маржа 2.0 PRO: Маркетплейсы WB / Ozon', format: '6 листов · Excel (.xlsx) + Google', price: '990 ₽', url: '#pay-ecom' },
-      beauty: { title: 'Маржа 2.0 PRO: Услуги, время и выезд', format: '6 листов · Excel (.xlsx) + Google', price: '990 ₽', url: '#pay-beauty' },
-      pvd:    { title: 'Маржа 2.0 PRO: Плёнка ПВД и смеси (%)', format: '7 листов (% и отходы) · Excel (.xlsx) + Google', price: '990 ₽', url: '#pay-pvd' },
-      bundle: { title: 'Библиотека ALL-IN: все 5 бизнес-моделей', format: '5 моделей · 5 файлов Excel (.xlsx) + Google', price: '2 490 ₽', url: '#pay-bundle' }
+      craft:  { title: 'Маржа 2.0 PRO: Производство и крафт', format: '6 листов · до 150 позиций', price: '990 ₽', url: '#pay-craft' },
+      food:   { title: 'Маржа 2.0 PRO: Кондитерка и Общепит (ТТК)', format: '7 листов с ТТК · до 150 позиций', price: '990 ₽', url: '#pay-food' },
+      ecom:   { title: 'Маржа 2.0 PRO: Маркетплейсы WB / Ozon', format: '6 листов · до 150 SKU', price: '990 ₽', url: '#pay-ecom' },
+      beauty: { title: 'Маржа 2.0 PRO: Услуги, время и выезд', format: '6 листов · до 150 услуг', price: '990 ₽', url: '#pay-beauty' },
+      pvd:    { title: 'Маржа 2.0 PRO: Плёнка ПВД и смеси (%)', format: '7 листов (% и отходы) · до 150 позиций', price: '990 ₽', url: '#pay-pvd' },
+      bundle: { title: 'Библиотека ALL-IN: все 5 бизнес-моделей', format: '5 систем · 5 файлов Excel (.xlsx)', price: '2 490 ₽', url: '#pay-bundle' }
     };
 
     const CATEGORIES = [
       {
-        id: 'craft', label: 'Производство и крафт', short: 'Крафт (6 л.)',
+        id: 'craft', label: 'Крафт и пр-во', short: 'Крафт (6 л.)',
+        tag: 'Свечи, мебель, пошив', defaultMode: 'batch',
         arch: 'standard', archLabel: 'Стандарт · 6 листов', unit: 'шт.',
         brand: 'Мастерская «Тепло»', product: 'Свеча соевая в стекле 200 мл',
-        baseCost: 506, price: 1290, monthQty: 150, batchQty: 30, batchDiscount: 5, fixedMonthly: 38000, tax: 4,
+        baseCost: 506, price: 1290, monthQty: 150, batchQty: 30, batchDiscount: 5, fixedMonthly: 38000, tax: 6,
         extras: [
           { on: true, name: 'Упаковка (коробка + наклейка)', type: 'unit', val: 55 },
           { on: true, name: 'Мелкие расходники / логистика', type: 'unit', val: 35 },
@@ -28,26 +28,28 @@ const STORAGE_KEY = 'marzha2_calc_v1';
         ]
       },
       {
-        id: 'food', label: 'Кондитерка и Общепит', short: 'Торты / ТТК (7 л.)',
+        id: 'food', label: 'Торты и Общепит', short: 'Торты / ТТК (7 л.)',
+        tag: 'ТТК г/мл и ужарка', defaultMode: 'batch',
         arch: 'recipe_weight', archLabel: 'Рецептура ТТК · 7 листов', unit: 'кг / порц.',
         brand: 'Кондитерская «Ваниль»', product: 'Торт «Наполеон» (1 кг)',
-        baseCost: 605, price: 2400, monthQty: 80, batchQty: 10, batchDiscount: 5, fixedMonthly: 45000, tax: 4,
+        baseCost: 629, price: 2400, monthQty: 80, batchQty: 10, batchDiscount: 5, fixedMonthly: 45000, tax: 6,
         recipe: [
-          { name: 'Сливки 33% (для крема)', unitPrice: 680, qty: 320, loss: 5 },
+          { name: 'Сливки 33% натуральные', unitPrice: 680, qty: 320, loss: 5 },
           { name: 'Масло сливочное 82,5%', unitPrice: 1150, qty: 180, loss: 3 },
-          { name: 'Мука в/с + сахар + яйца', unitPrice: 220, qty: 480, loss: 8 },
-          { name: 'Ваниль натуральная и декор', unitPrice: 1800, qty: 25, loss: 5 }
+          { name: 'Мука в/с + сахар + яйца', unitPrice: 240, qty: 500, loss: 8 },
+          { name: 'Ваниль натуральная и декор', unitPrice: 1800, qty: 30, loss: 5 }
         ],
         extras: [
           { on: true, name: 'Коробка, подложка, лента', type: 'unit', val: 145 },
           { on: true, name: 'Работа кондитера (сдельная)', type: 'unit', val: 450 },
+          { on: true, name: 'Мелкие расходники / логистика', type: 'unit', val: 40 },
           { on: true, name: 'Эквайринг + списания', type: 'pct', val: 4 },
-          { on: false, name: 'Доставка курьером на заказ', type: 'order', val: 800 },
-          { on: false, name: 'Комиссия агрегатора', type: 'pct', val: 15 }
+          { on: false, name: 'Доставка курьером на заказ', type: 'order', val: 800 }
         ]
       },
       {
-        id: 'ecom', label: 'Маркетплейсы WB / Ozon', short: 'WB / Ozon (6 л.)',
+        id: 'ecom', label: 'WB / Ozon', short: 'WB / Ozon (6 л.)',
+        tag: 'Комиссия, ДРР, выкуп', defaultMode: 'unit',
         arch: 'standard', archLabel: 'Юнит-экономика · 6 листов', unit: 'шт.',
         brand: 'Магазин «Nord Home»', product: 'Органайзер для кухни складной',
         baseCost: 340, price: 1290, monthQty: 300, batchQty: 150, batchDiscount: 0, fixedMonthly: 60000, tax: 6,
@@ -60,10 +62,11 @@ const STORAGE_KEY = 'marzha2_calc_v1';
         ]
       },
       {
-        id: 'beauty', label: 'Услуги, время и выезд', short: 'Услуги / Час (6 л.)',
+        id: 'beauty', label: 'Услуги и выезд', short: 'Услуги / Час (6 л.)',
+        tag: '% мастеру и ₽/час', defaultMode: 'unit',
         arch: 'standard', archLabel: 'Услуги и час · 6 листов', unit: 'усл.',
         brand: 'Студия «Aura Pro»', product: 'Комплексная процедура (1,5 ч)',
-        baseCost: 194, price: 2600, monthQty: 90, batchQty: 10, batchDiscount: 5, fixedMonthly: 45000, tax: 4,
+        baseCost: 194, price: 2600, monthQty: 90, batchQty: 10, batchDiscount: 5, fixedMonthly: 45000, tax: 6,
         extras: [
           { on: true, name: 'Выплата мастеру (%)', type: 'pct', val: 35 },
           { on: true, name: 'Мелкие расходники на клиента', type: 'unit', val: 50 },
@@ -73,10 +76,11 @@ const STORAGE_KEY = 'marzha2_calc_v1';
         ]
       },
       {
-        id: 'pvd', label: 'Плёнка ПВД / Смеси', short: 'Плёнка ПВД (7 л.)',
+        id: 'pvd', label: 'Плёнка ПВД / %', short: 'Плёнка ПВД (7 л.)',
+        tag: 'Рецептуры % и отходы', defaultMode: 'batch',
         arch: 'recipe_pct', archLabel: 'Рецептура % · 7 листов', unit: 'кг',
         brand: 'ООО «ПолимерПак»', product: 'Плёнка ПВД термоусадочная 75 мкр',
-        baseCost: 208, price: 330, monthQty: 15000, batchQty: 1500, batchDiscount: 3, fixedMonthly: 420000, tax: 6,
+        baseCost: 208, price: 330, monthQty: 15000, batchQty: 1500, batchDiscount: 3, fixedMonthly: 420000, tax: 15,
         recipe: [
           { name: 'ПВД базовый LD 153', unitPrice: 190, qty: 72, loss: 4 },
           { name: 'Линейный полиэтилен LLDPE', unitPrice: 162, qty: 20, loss: 4 },
@@ -92,9 +96,12 @@ const STORAGE_KEY = 'marzha2_calc_v1';
       }
     ];
 
-    /* ==================== SAFE HELPERS ==================== */
+    /* ==================== SAFE HELPERS & ANIMATED KPI ==================== */
     const $ = id => document.getElementById(id);
     const fmt = n => (Number.isFinite(n) ? Math.round(n) : 0).toLocaleString('ru-RU') + ' ₽';
+    const fmtDec = n => (Number.isFinite(n) ? n : 0).toLocaleString('ru-RU', { minimumFractionDigits: 2, maximumFractionDigits: 2 }) + ' ₽';
+    const reduceMotion = () => window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
     function escHtml(s) {
       return String(s ?? '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;').replace(/'/g, '&#39;');
     }
@@ -103,19 +110,58 @@ const STORAGE_KEY = 'marzha2_calc_v1';
       if (!Number.isFinite(n)) return minVal;
       return Math.max(minVal, Math.min(maxVal, n));
     }
+    function safeExcelText(s) {
+      const str = String(s ?? '').replace(/^[\t\r\n]+/, '');
+      if (/^[=@]/.test(str) || /^[+-](?=[A-Za-zА-Яа-я(])/.test(str)) return ' ' + str;
+      return str;
+    }
     function translitFilename(str) {
       const map = {
         а:'a',б:'b',в:'v',г:'g',д:'d',е:'e',ё:'e',ж:'zh',з:'z',и:'i',й:'y',к:'k',л:'l',м:'m',н:'n',
         о:'o',п:'p',р:'r',с:'s',т:'t',у:'u',ф:'f',х:'h',ц:'ts',ч:'ch',ш:'sh',щ:'sch',ъ:'',ы:'y',ь:'',э:'e',ю:'yu',я:'ya'
       };
       return String(str ?? '')
-        .toLowerCase()
-        .split('')
-        .map(ch => map[ch] !== undefined ? map[ch] : ch)
-        .join('')
-        .replace(/[^a-z0-9_-]+/g, '_')
-        .replace(/^_+|_+$/g, '')
-        .slice(0, 38) || 'raschet';
+        .toLowerCase().split('').map(ch => map[ch] !== undefined ? map[ch] : ch).join('')
+        .replace(/[^a-z0-9_-]+/g, '_').replace(/^_+|_+$/g, '').slice(0, 38) || 'raschet';
+    }
+
+    // Smooth 240ms easeOutCubic KPI counter (cancels previous rAF on rapid input)
+    const animState = new WeakMap();
+    function animateNumber(el, target, formatter) {
+      if (!el) return;
+      const safeTarget = Number.isFinite(target) ? target : 0;
+      const prev = animState.get(el);
+      if (prev && prev.raf) cancelAnimationFrame(prev.raf);
+      if (reduceMotion() || !prev || Math.abs(safeTarget - prev.val) < 0.05) {
+        el.textContent = formatter(safeTarget);
+        animState.set(el, { val: safeTarget, raf: 0 });
+        return;
+      }
+      const startVal = prev.val;
+      const t0 = performance.now();
+      const dur = 240;
+      function tick(now) {
+        const p = Math.min(1, (now - t0) / dur);
+        const eased = 1 - Math.pow(1 - p, 3);
+        const cur = startVal + (safeTarget - startVal) * eased;
+        el.textContent = formatter(cur);
+        if (p < 1) {
+          animState.set(el, { val: cur, raf: requestAnimationFrame(tick) });
+        } else {
+          el.textContent = formatter(safeTarget);
+          animState.set(el, { val: safeTarget, raf: 0 });
+        }
+      }
+      animState.set(el, { val: startVal, raf: requestAnimationFrame(tick) });
+    }
+
+    function pulseEl(el, cls) {
+      if (!el || reduceMotion()) return;
+      el.classList.remove(cls);
+      void el.offsetWidth;
+      el.classList.add(cls);
+      clearTimeout(el._pt);
+      el._pt = setTimeout(() => el.classList.remove(cls), 380);
     }
 
     /* ==================== ZERO-DEPENDENCY PREMIUM OOXML (.XLSX) ENGINE ==================== */
@@ -134,7 +180,7 @@ const STORAGE_KEY = 'marzha2_calc_v1';
       }
       function escXml(s) {
         return String(s ?? '')
-          .replace(/[\x00-\x08\x0B\x0C\x0E-\x1F]/g, '')
+          .replace(/[\x00-\x08\x0B\x0C\x0E-\x1F\uFFFE\uFFFF]/g, '')
           .replace(/&/g, '&amp;')
           .replace(/</g, '&lt;')
           .replace(/>/g, '&gt;')
@@ -157,7 +203,8 @@ const STORAGE_KEY = 'marzha2_calc_v1';
         const rowHeights = {};
         function put(r, c, style, kind, val, cached, mergeTo) {
           cells.set(r + ':' + c, { r, c, style, kind, val, cached });
-          if (mergeTo) {
+          // CRITICAL GUARD: only emit <mergeCell> when spanning >1 cell (Excel rejects single-cell merges!)
+          if (mergeTo && (mergeTo[0] > r || mergeTo[1] > c)) {
             const [r2, c2] = mergeTo;
             merges.push(colLetter(c) + r + ':' + colLetter(c2) + r2);
             for (let rr = r; rr <= r2; rr++) {
@@ -167,7 +214,7 @@ const STORAGE_KEY = 'marzha2_calc_v1';
             }
           }
         }
-        function setHeight(r, ht) { rowHeights[r] = ht; }
+        function setHeight(r, ht) { rowHeights[r] = Math.max(rowHeights[r] || 0, ht); }
         function toXml(colWidths, opts = {}) {
           const tab = opts.tab || '065F46';
           const showGrid = opts.grid === false ? '0' : '1';
@@ -193,7 +240,9 @@ const STORAGE_KEY = 'marzha2_calc_v1';
                 }
                 return `<c r="${ref}" s="${it.style}"><f>${escXml(it.val)}</f></c>`;
               }
-              return `<c r="${ref}" t="inlineStr" s="${it.style}"><is><t>${escXml(it.val)}</t></is></c>`;
+              const sVal = String(it.val ?? '');
+              const spaceAttr = /^\s|\s$/.test(sVal) ? ' xml:space="preserve"' : '';
+              return `<c r="${ref}" t="inlineStr" s="${it.style}"><is><t${spaceAttr}>${escXml(sVal)}</t></is></c>`;
             }).join('');
             return `<row r="${r}"${htAttr}>${cXml}</row>`;
           }).join('');
@@ -214,44 +263,6 @@ const STORAGE_KEY = 'marzha2_calc_v1';
         return { put, setHeight, toXml };
       }
 
-      /* Style index map:
-         0: default
-         1: title dark #0F172A white bold 13pt (emerald bottom accent border 2)
-         2: subtitle dark #1E293B light gray 9.5pt
-         3: section header #334155 white bold left (slate border 3)
-         4: input header #FEF3C7 amber-dark bold center (amber border 4)
-         5: formula header #334155 white bold center (slate border 3)
-         6: profit/brand header #065F46 white bold center (emerald border 5)
-         7: white cell left regular (soft slate border 1)
-         8: white cell left bold (soft slate border 1)
-         9: yellow input text left (amber border 4)
-        10: yellow input RUB right (amber border 4)
-        11: yellow input integer right (amber border 4)
-        12: yellow input percent right (amber border 4)
-        13: gray formula text left (soft slate border 1)
-        14: gray formula RUB right (soft slate border 1)
-        15: gray formula RUB .00 right (soft slate border 1)
-        16: gray formula percent right (soft slate border 1)
-        17: gray formula RUB bold right (emerald border 5)
-        18: mint profit RUB right bold 10pt (emerald border 5)
-        19: mint profit RUB right bold 12pt (emerald thick border 6)
-        20: mint center bold text (emerald border 5)
-        21: soft emerald callout left bold (emerald border 5)
-        22: progress bar center bold teal (emerald border 5)
-        23: white center regular (soft slate border 1)
-        24: white center bold (soft slate border 1)
-        25: danger/warn soft red RUB bold right (red border 7)
-        26: KP banner dark #0F172A white bold 14pt (emerald thick bottom border 2)
-        27: KP soft mint label left bold (emerald border 5)
-        28: KP bold total emerald-bg white 12pt right (dark thick border 6)
-        29: KP bold total emerald-bg white 11pt left (dark thick border 6)
-        30: KP emerald section header #065F46 white bold left (emerald border 5)
-        31: KP row-1 auto highlight soft mint left bold (emerald border 5)
-        32: KP row-1 auto highlight soft mint center bold (emerald border 5)
-        33: KP row-1 auto highlight soft mint RUB right bold (emerald border 5)
-        34: KP soft slate label left bold (slate border 3)
-        35: yellow input center integer (amber border 4)
-      */
       const STYLES_XML = `<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
 <styleSheet xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main">
   <numFmts count="4">
@@ -299,49 +310,42 @@ const STORAGE_KEY = 'marzha2_calc_v1';
       <right style="thin"><color rgb="FFCBD5E1"/></right>
       <top style="thin"><color rgb="FFCBD5E1"/></top>
       <bottom style="thin"><color rgb="FFCBD5E1"/></bottom>
-      <diagonal/>
     </border>
     <border>
       <left style="thin"><color rgb="FF0F172A"/></left>
       <right style="thin"><color rgb="FF0F172A"/></right>
       <top style="thin"><color rgb="FF0F172A"/></top>
       <bottom style="medium"><color rgb="FF10B981"/></bottom>
-      <diagonal/>
     </border>
     <border>
-      <left style="thin"><color rgb="FF94A3B8"/></left>
-      <right style="thin"><color rgb="FF94A3B8"/></right>
-      <top style="thin"><color rgb="FF94A3B8"/></top>
-      <bottom style="thin"><color rgb="FF94A3B8"/></bottom>
-      <diagonal/>
+      <left style="thin"><color rgb="FF64748B"/></left>
+      <right style="thin"><color rgb="FF64748B"/></right>
+      <top style="thin"><color rgb="FF64748B"/></top>
+      <bottom style="thin"><color rgb="FF64748B"/></bottom>
     </border>
     <border>
-      <left style="thin"><color rgb="FFE5C158"/></left>
-      <right style="thin"><color rgb="FFE5C158"/></right>
-      <top style="thin"><color rgb="FFE5C158"/></top>
-      <bottom style="thin"><color rgb="FFE5C158"/></bottom>
-      <diagonal/>
+      <left style="thin"><color rgb="FFD97706"/></left>
+      <right style="thin"><color rgb="FFD97706"/></right>
+      <top style="thin"><color rgb="FFD97706"/></top>
+      <bottom style="thin"><color rgb="FFD97706"/></bottom>
     </border>
     <border>
-      <left style="thin"><color rgb="FF6EE7B7"/></left>
-      <right style="thin"><color rgb="FF6EE7B7"/></right>
-      <top style="thin"><color rgb="FF6EE7B7"/></top>
-      <bottom style="thin"><color rgb="FF6EE7B7"/></bottom>
-      <diagonal/>
+      <left style="thin"><color rgb="FF10B981"/></left>
+      <right style="thin"><color rgb="FF10B981"/></right>
+      <top style="thin"><color rgb="FF10B981"/></top>
+      <bottom style="thin"><color rgb="FF10B981"/></bottom>
     </border>
     <border>
       <left style="medium"><color rgb="FF065F46"/></left>
       <right style="medium"><color rgb="FF065F46"/></right>
       <top style="medium"><color rgb="FF065F46"/></top>
       <bottom style="medium"><color rgb="FF065F46"/></bottom>
-      <diagonal/>
     </border>
     <border>
-      <left style="thin"><color rgb="FFFCA5A5"/></left>
-      <right style="thin"><color rgb="FFFCA5A5"/></right>
-      <top style="thin"><color rgb="FFFCA5A5"/></top>
-      <bottom style="thin"><color rgb="FFFCA5A5"/></bottom>
-      <diagonal/>
+      <left style="thin"><color rgb="FFEF4444"/></left>
+      <right style="thin"><color rgb="FFEF4444"/></right>
+      <top style="thin"><color rgb="FFEF4444"/></top>
+      <bottom style="thin"><color rgb="FFEF4444"/></bottom>
     </border>
   </borders>
   <cellStyleXfs count="1"><xf numFmtId="0" fontId="0" fillId="0" borderId="0"/></cellStyleXfs>
@@ -356,63 +360,104 @@ const STORAGE_KEY = 'marzha2_calc_v1';
     <xf numFmtId="0" fontId="0" fillId="9" borderId="1" xfId="0" applyFont="1" applyFill="1" applyBorder="1" applyAlignment="1"><alignment horizontal="left" vertical="center" wrapText="1"/></xf>
     <xf numFmtId="0" fontId="8" fillId="9" borderId="1" xfId="0" applyFont="1" applyFill="1" applyBorder="1" applyAlignment="1"><alignment horizontal="left" vertical="center" wrapText="1"/></xf>
     <xf numFmtId="0" fontId="0" fillId="6" borderId="4" xfId="0" applyFont="1" applyFill="1" applyBorder="1" applyAlignment="1"><alignment horizontal="left" vertical="center" wrapText="1"/></xf>
-    <xf numFmtId="164" fontId="0" fillId="6" borderId="4" xfId="0" applyNumberFormat="1" applyFont="1" applyFill="1" applyBorder="1" applyAlignment="1"><alignment horizontal="right" vertical="center"/></xf>
-    <xf numFmtId="166" fontId="0" fillId="6" borderId="4" xfId="0" applyNumberFormat="1" applyFont="1" applyFill="1" applyBorder="1" applyAlignment="1"><alignment horizontal="right" vertical="center"/></xf>
-    <xf numFmtId="165" fontId="0" fillId="6" borderId="4" xfId="0" applyNumberFormat="1" applyFont="1" applyFill="1" applyBorder="1" applyAlignment="1"><alignment horizontal="right" vertical="center"/></xf>
+    <xf numFmtId="164" fontId="8" fillId="6" borderId="4" xfId="0" applyNumberFormat="1" applyFont="1" applyFill="1" applyBorder="1" applyAlignment="1"><alignment horizontal="right" vertical="center"/></xf>
+    <xf numFmtId="166" fontId="8" fillId="6" borderId="4" xfId="0" applyNumberFormat="1" applyFont="1" applyFill="1" applyBorder="1" applyAlignment="1"><alignment horizontal="right" vertical="center"/></xf>
+    <xf numFmtId="165" fontId="8" fillId="6" borderId="4" xfId="0" applyNumberFormat="1" applyFont="1" applyFill="1" applyBorder="1" applyAlignment="1"><alignment horizontal="right" vertical="center"/></xf>
     <xf numFmtId="0" fontId="7" fillId="7" borderId="1" xfId="0" applyFont="1" applyFill="1" applyBorder="1" applyAlignment="1"><alignment horizontal="left" vertical="center" wrapText="1"/></xf>
     <xf numFmtId="164" fontId="7" fillId="7" borderId="1" xfId="0" applyNumberFormat="1" applyFont="1" applyFill="1" applyBorder="1" applyAlignment="1"><alignment horizontal="right" vertical="center"/></xf>
     <xf numFmtId="167" fontId="7" fillId="7" borderId="1" xfId="0" applyNumberFormat="1" applyFont="1" applyFill="1" applyBorder="1" applyAlignment="1"><alignment horizontal="right" vertical="center"/></xf>
-    <xf numFmtId="165" fontId="7" fillId="7" borderId="1" xfId="0" applyNumberFormat="1" applyFont="1" applyFill="1" applyBorder="1" applyAlignment="1"><alignment horizontal="right" vertical="center"/></xf>
+    <xf numFmtId="165" fontId="8" fillId="7" borderId="1" xfId="0" applyNumberFormat="1" applyFont="1" applyFill="1" applyBorder="1" applyAlignment="1"><alignment horizontal="right" vertical="center"/></xf>
     <xf numFmtId="164" fontId="8" fillId="7" borderId="5" xfId="0" applyNumberFormat="1" applyFont="1" applyFill="1" applyBorder="1" applyAlignment="1"><alignment horizontal="right" vertical="center"/></xf>
     <xf numFmtId="164" fontId="5" fillId="8" borderId="5" xfId="0" applyNumberFormat="1" applyFont="1" applyFill="1" applyBorder="1" applyAlignment="1"><alignment horizontal="right" vertical="center"/></xf>
     <xf numFmtId="164" fontId="6" fillId="8" borderId="6" xfId="0" applyNumberFormat="1" applyFont="1" applyFill="1" applyBorder="1" applyAlignment="1"><alignment horizontal="right" vertical="center"/></xf>
-    <xf numFmtId="0" fontId="5" fillId="8" borderId="5" xfId="0" applyFont="1" applyFill="1" applyBorder="1" applyAlignment="1"><alignment horizontal="center" vertical="center" wrapText="1"/></xf>
-    <xf numFmtId="0" fontId="9" fillId="11" borderId="5" xfId="0" applyFont="1" applyFill="1" applyBorder="1" applyAlignment="1"><alignment horizontal="left" vertical="center" wrapText="1"/></xf>
-    <xf numFmtId="0" fontId="10" fillId="7" borderId="5" xfId="0" applyFont="1" applyFill="1" applyBorder="1" applyAlignment="1"><alignment horizontal="center" vertical="center"/></xf>
+    <xf numFmtId="0" fontId="9" fillId="8" borderId="5" xfId="0" applyFont="1" applyFill="1" applyBorder="1" applyAlignment="1"><alignment horizontal="center" vertical="center" wrapText="1"/></xf>
+    <xf numFmtId="0" fontId="5" fillId="11" borderId="5" xfId="0" applyFont="1" applyFill="1" applyBorder="1" applyAlignment="1"><alignment horizontal="left" vertical="center" wrapText="1"/></xf>
+    <xf numFmtId="0" fontId="10" fillId="11" borderId="5" xfId="0" applyFont="1" applyFill="1" applyBorder="1" applyAlignment="1"><alignment horizontal="center" vertical="center"/></xf>
     <xf numFmtId="0" fontId="0" fillId="9" borderId="1" xfId="0" applyFont="1" applyFill="1" applyBorder="1" applyAlignment="1"><alignment horizontal="center" vertical="center" wrapText="1"/></xf>
     <xf numFmtId="0" fontId="8" fillId="9" borderId="1" xfId="0" applyFont="1" applyFill="1" applyBorder="1" applyAlignment="1"><alignment horizontal="center" vertical="center" wrapText="1"/></xf>
     <xf numFmtId="164" fontId="11" fillId="12" borderId="7" xfId="0" applyNumberFormat="1" applyFont="1" applyFill="1" applyBorder="1" applyAlignment="1"><alignment horizontal="right" vertical="center"/></xf>
     <xf numFmtId="0" fontId="12" fillId="2" borderId="2" xfId="0" applyFont="1" applyFill="1" applyBorder="1" applyAlignment="1"><alignment horizontal="left" vertical="center" wrapText="1"/></xf>
     <xf numFmtId="0" fontId="5" fillId="11" borderId="5" xfId="0" applyFont="1" applyFill="1" applyBorder="1" applyAlignment="1"><alignment horizontal="left" vertical="center" wrapText="1"/></xf>
     <xf numFmtId="164" fontId="13" fillId="10" borderId="6" xfId="0" applyNumberFormat="1" applyFont="1" applyFill="1" applyBorder="1" applyAlignment="1"><alignment horizontal="right" vertical="center"/></xf>
-    <xf numFmtId="0" fontId="3" fillId="10" borderId="6" xfId="0" applyFont="1" applyFill="1" applyBorder="1" applyAlignment="1"><alignment horizontal="left" vertical="center" wrapText="1"/></xf>
+    <xf numFmtId="0" fontId="13" fillId="10" borderId="6" xfId="0" applyFont="1" applyFill="1" applyBorder="1" applyAlignment="1"><alignment horizontal="left" vertical="center"/></xf>
     <xf numFmtId="0" fontId="3" fillId="10" borderId="5" xfId="0" applyFont="1" applyFill="1" applyBorder="1" applyAlignment="1"><alignment horizontal="left" vertical="center" wrapText="1"/></xf>
     <xf numFmtId="0" fontId="8" fillId="11" borderId="5" xfId="0" applyFont="1" applyFill="1" applyBorder="1" applyAlignment="1"><alignment horizontal="left" vertical="center" wrapText="1"/></xf>
-    <xf numFmtId="166" fontId="8" fillId="11" borderId="5" xfId="0" applyNumberFormat="1" applyFont="1" applyFill="1" applyBorder="1" applyAlignment="1"><alignment horizontal="center" vertical="center"/></xf>
-    <xf numFmtId="164" fontId="5" fillId="11" borderId="5" xfId="0" applyNumberFormat="1" applyFont="1" applyFill="1" applyBorder="1" applyAlignment="1"><alignment horizontal="right" vertical="center"/></xf>
-    <xf numFmtId="0" fontId="8" fillId="7" borderId="3" xfId="0" applyFont="1" applyFill="1" applyBorder="1" applyAlignment="1"><alignment horizontal="left" vertical="center" wrapText="1"/></xf>
-    <xf numFmtId="166" fontId="0" fillId="6" borderId="4" xfId="0" applyNumberFormat="1" applyFont="1" applyFill="1" applyBorder="1" applyAlignment="1"><alignment horizontal="center" vertical="center"/></xf>
+    <xf numFmtId="0" fontId="8" fillId="11" borderId="5" xfId="0" applyFont="1" applyFill="1" applyBorder="1" applyAlignment="1"><alignment horizontal="center" vertical="center"/></xf>
+    <xf numFmtId="167" fontId="8" fillId="11" borderId="5" xfId="0" applyNumberFormat="1" applyFont="1" applyFill="1" applyBorder="1" applyAlignment="1"><alignment horizontal="right" vertical="center"/></xf>
+    <xf numFmtId="0" fontId="8" fillId="13" borderId="3" xfId="0" applyFont="1" applyFill="1" applyBorder="1" applyAlignment="1"><alignment horizontal="left" vertical="center" wrapText="1"/></xf>
+    <xf numFmtId="166" fontId="8" fillId="6" borderId="4" xfId="0" applyNumberFormat="1" applyFont="1" applyFill="1" applyBorder="1" applyAlignment="1"><alignment horizontal="center" vertical="center"/></xf>
   </cellXfs>
-  <cellStyles count="1"><cellStyle name="Normal" xfId="0" builtinId="0"/></cellStyles>
 </styleSheet>`;
 
-      function makeZip(files) {
-        const localParts = [], cdParts = [];
+      function makeZip(entries) {
+        const now = new Date();
+        const dosTime = ((now.getHours() & 31) << 11) | ((now.getMinutes() & 63) << 5) | ((now.getSeconds() >> 1) & 31);
+        const dosDate = (((Math.max(1980, now.getFullYear()) - 1980) & 127) << 9) | (((now.getMonth() + 1) & 15) << 5) | (now.getDate() & 31);
+        const localParts = [];
+        const centralParts = [];
         let offset = 0;
-        for (const f of files) {
-          const nb = te.encode(f.name), db = f.bytes, crc = crc32(db), sz = db.length;
-          const lh = new Uint8Array(30 + nb.length), lv = new DataView(lh.buffer);
-          lv.setUint32(0, 0x04034B50, true); lv.setUint16(4, 20, true);
-          lv.setUint32(14, crc, true); lv.setUint32(18, sz, true); lv.setUint32(22, sz, true);
-          lv.setUint16(26, nb.length, true); lh.set(nb, 30);
-          localParts.push(lh, db);
+        entries.forEach(e => {
+          const nameBytes = te.encode(e.name);
+          const data = e.bytes;
+          const crc = crc32(data);
+          const lh = new Uint8Array(30 + nameBytes.length);
+          const lv = new DataView(lh.buffer);
+          lv.setUint32(0, 0x04034b50, true);
+          lv.setUint16(4, 20, true);
+          lv.setUint16(6, 0x0800, true);
+          lv.setUint16(8, 0, true);
+          lv.setUint16(10, dosTime, true);
+          lv.setUint16(12, dosDate, true);
+          lv.setUint32(14, crc, true);
+          lv.setUint32(18, data.length, true);
+          lv.setUint32(22, data.length, true);
+          lv.setUint16(26, nameBytes.length, true);
+          lv.setUint16(28, 0, true);
+          lh.set(nameBytes, 30);
+          localParts.push(lh, data);
 
-          const ch = new Uint8Array(46 + nb.length), cv = new DataView(ch.buffer);
-          cv.setUint32(0, 0x02014B50, true); cv.setUint16(4, 20, true); cv.setUint16(6, 20, true);
-          cv.setUint32(16, crc, true); cv.setUint32(20, sz, true); cv.setUint32(24, sz, true);
-          cv.setUint16(28, nb.length, true); cv.setUint32(42, offset, true);
-          ch.set(nb, 46); cdParts.push(ch);
-          offset += lh.length + db.length;
-        }
-        const cdSize = cdParts.reduce((a, b) => a + b.length, 0);
-        const eocd = new Uint8Array(22), ev = new DataView(eocd.buffer);
-        ev.setUint32(0, 0x06054B50, true);
-        ev.setUint16(8, files.length, true); ev.setUint16(10, files.length, true);
-        ev.setUint32(12, cdSize, true); ev.setUint32(16, offset, true);
-        const out = new Uint8Array(offset + cdSize + 22);
+          const ch = new Uint8Array(46 + nameBytes.length);
+          const cv = new DataView(ch.buffer);
+          cv.setUint32(0, 0x02014b50, true);
+          cv.setUint16(4, 20, true);
+          cv.setUint16(6, 20, true);
+          cv.setUint16(8, 0x0800, true);
+          cv.setUint16(10, 0, true);
+          cv.setUint16(12, dosTime, true);
+          cv.setUint16(14, dosDate, true);
+          cv.setUint32(16, crc, true);
+          cv.setUint32(20, data.length, true);
+          cv.setUint32(24, data.length, true);
+          cv.setUint16(28, nameBytes.length, true);
+          cv.setUint16(30, 0, true);
+          cv.setUint16(32, 0, true);
+          cv.setUint16(34, 0, true);
+          cv.setUint16(36, 0, true);
+          cv.setUint32(38, 0, true);
+          cv.setUint32(42, offset, true);
+          ch.set(nameBytes, 46);
+          centralParts.push(ch);
+          offset += lh.length + data.length;
+        });
+
+        let cdSize = 0;
+        centralParts.forEach(p => { cdSize += p.length; });
+        const eocd = new Uint8Array(22);
+        const ev = new DataView(eocd.buffer);
+        ev.setUint32(0, 0x06054b50, true);
+        ev.setUint16(4, 0, true);
+        ev.setUint16(6, 0, true);
+        ev.setUint16(8, entries.length, true);
+        ev.setUint16(10, entries.length, true);
+        ev.setUint32(12, cdSize, true);
+        ev.setUint32(16, offset, true);
+        ev.setUint16(20, 0, true);
+
+        const total = offset + cdSize + 22;
+        const out = new Uint8Array(total);
         let pos = 0;
-        for (const p of localParts) { out.set(p, pos); pos += p.length; }
-        for (const p of cdParts) { out.set(p, pos); pos += p.length; }
+        localParts.forEach(p => { out.set(p, pos); pos += p.length; });
+        centralParts.forEach(p => { out.set(p, pos); pos += p.length; });
         out.set(eocd, pos);
         return out;
       }
@@ -465,20 +510,20 @@ const STORAGE_KEY = 'marzha2_calc_v1';
       const startTab = {
         label: '🚀 Старт',
         html: `<table class="preview-table"><thead><tr><th>Шаг</th><th>Что сделать за 2 минуты</th></tr></thead><tbody>
-          <tr><td><strong>1. Копия</strong></td><td>Сохраните оригинал про запас и работайте в своей рабочей копии</td></tr>
-          <tr><td><strong>2. Настройки</strong></td><td>Укажите реквизиты, налоговый режим, общие расходы на 1 ${escHtml(cat.unit)} и цель прибыли</td></tr>
-          <tr><td><strong>3. База и прайс</strong></td><td>Внесите своё сырьё${cat.arch !== 'standard' ? ', рецептуры' : ''} и цены — маржа и опт посчитаются сами</td></tr>
-          <tr><td><strong>4. КП и План-Факт</strong></td><td>Выгружайте КП в PDF (А4) и ведите до 200 заказов в месяц в План-Факте</td></tr>
+          <tr><td><strong>1. Копия</strong></td><td>Сохраните оригинал про запас и работайте в своей рабочей копии (Excel или Google)</td></tr>
+          <tr><td><strong>2. Настройки</strong></td><td>Укажите реквизиты, налог (НПД / УСН / Свой % с НДС), общие расходы и цель прибыли</td></tr>
+          <tr><td><strong>3. База и прайс (до 150)</strong></td><td>Внесите сырьё${cat.arch !== 'standard' ? ', рецептуры' : ''} и выберите способ цены: вручную, по марже % или по наценке %</td></tr>
+          <tr><td><strong>4. КП и План-Факт</strong></td><td>Печатайте чистые КП в PDF (до 10 позиций) и ведите до 200 заказов в месяц</td></tr>
         </tbody></table>`
       };
 
       const settingsTab = {
         label: '⚙️ Настройки',
-        html: `<table class="preview-table"><thead><tr><th>Блок (жёлтый ввод / мятный итог)</th><th>Пример значения</th><th>На что влияет</th></tr></thead><tbody>
-          <tr><td>1. Реквизиты и контакты</td><td>${escHtml(cat.brand)} · ИНН, контакты, условия</td><td>Автоподстановка в бланк КП (PDF)</td></tr>
-          <tr><td>2. Налоговый режим</td><td>НПД 4%/6%, УСН 6%/15% или Свой %</td><td>Пересчитывает налог во всей книге</td></tr>
-          <tr><td>3–4. Постоянные и цель</td><td>Постоянные: ${cat.fixedMonthly.toLocaleString('ru-RU')} ₽ / мес</td><td>Участвуют в План-Факте, не мешают смете</td></tr>
-          <tr><td>5. Базовые на 1 ${escHtml(cat.unit)}</td><td>Эквайринг %, резерв %, мелкие расходы / возвраты</td><td>Задаются 1 раз и подтягиваются во весь прайс</td></tr>
+        html: `<table class="preview-table"><thead><tr><th>Блок</th><th>Пример значения</th><th>На что влияет</th></tr></thead><tbody>
+          <tr><td>1. Реквизиты</td><td>${escHtml(cat.brand)} · ИНН, контакты, условия</td><td>Автоподстановка в бланк КП (PDF)</td></tr>
+          <tr><td>2. Налоговый режим</td><td>НПД 4%/6%, УСН 6%/15% или Свой % (УСН+НДС)</td><td>Пересчитывает налог во всей книге</td></tr>
+          <tr><td>3–4. Постоянные и цель</td><td>Постоянные: ${cat.fixedMonthly.toLocaleString('ru-RU')} ₽ / мес</td><td>Уменьшают базу УСН 15% в План-Факте</td></tr>
+          <tr><td>5. Базовые на 1 ${escHtml(cat.unit)}</td><td>Эквайринг %, резерв %, логистика / возвраты</td><td>Подтягиваются во все 150 строк прайса</td></tr>
         </tbody></table>`
       };
 
@@ -486,30 +531,30 @@ const STORAGE_KEY = 'marzha2_calc_v1';
       const rawTab = {
         label: rawLabel,
         html: isRecipePct
-          ? `<table class="preview-table"><thead><tr><th>Артикул</th><th>Сырьё / полимер</th><th>Закупка</th><th>Вес</th><th>Цена за 1 кг</th></tr></thead><tbody>
+          ? `<table class="preview-table"><thead><tr><th>Артикул</th><th>Сырьё / полимер (до 150)</th><th>Закупка</th><th>Вес</th><th>Цена за 1 кг</th></tr></thead><tbody>
               <tr><td>POL-01</td><td>ПВД базовый LD 153</td><td>190 000 ₽</td><td>1 000 кг</td><td><strong>190,00 ₽ / кг</strong></td></tr>
               <tr><td>POL-02</td><td>Линейный полиэтилен LLDPE</td><td>162 000 ₽</td><td>1 000 кг</td><td><strong>162,00 ₽ / кг</strong></td></tr>
               <tr><td>POL-06</td><td>Скользящая добавка</td><td>9 500 ₽</td><td>25 кг</td><td><strong>380,00 ₽ / кг</strong></td></tr>
             </tbody></table>`
           : isRecipeWeight
-          ? `<table class="preview-table"><thead><tr><th>Артикул</th><th>Ингредиент</th><th>Закупка</th><th>Вес / объём</th><th>Цена за 1 г/мл</th></tr></thead><tbody>
+          ? `<table class="preview-table"><thead><tr><th>Артикул</th><th>Ингредиент (до 150)</th><th>Закупка</th><th>Вес / объём</th><th>Цена за 1 г/мл</th></tr></thead><tbody>
               <tr><td>RAW-01</td><td>Сливки 33% натуральные</td><td>680 ₽</td><td>1 000 мл</td><td><strong>0,68 ₽ / мл</strong></td></tr>
               <tr><td>RAW-02</td><td>Масло сливочное 82,5%</td><td>1 150 ₽</td><td>1 000 г</td><td><strong>1,15 ₽ / г</strong></td></tr>
               <tr><td>RAW-03</td><td>Творожный сыр Cremette</td><td>1 680 ₽</td><td>2 000 г</td><td><strong>0,84 ₽ / г</strong></td></tr>
             </tbody></table>`
           : cat.id === 'ecom'
-          ? `<table class="preview-table"><thead><tr><th>Артикул</th><th>Товар (SKU)</th><th>Закупка партии</th><th>Шт.</th><th>Доставка+ФФ</th><th>Итого 1 шт.</th></tr></thead><tbody>
+          ? `<table class="preview-table"><thead><tr><th>Артикул</th><th>Товар SKU (до 150)</th><th>Закупка партии</th><th>Шт.</th><th>Доставка+ФФ</th><th>Итого 1 шт.</th></tr></thead><tbody>
               <tr><td>SKU-01</td><td>Органайзер для кухни складной</td><td>84 000 ₽</td><td>300</td><td>18 000 ₽</td><td><strong>340 ₽</strong></td></tr>
               <tr><td>SKU-02</td><td>Набор банок для специй (6 шт.)</td><td>72 000 ₽</td><td>200</td><td>14 000 ₽</td><td><strong>430 ₽</strong></td></tr>
               <tr><td>SKU-04</td><td>Худи оверсайз (выкуп 45%)</td><td>105 000 ₽</td><td>100</td><td>11 000 ₽</td><td><strong>1 160 ₽</strong></td></tr>
             </tbody></table>`
           : cat.id === 'beauty'
-          ? `<table class="preview-table"><thead><tr><th>Артикул</th><th>Расходник / материал</th><th>Закупка</th><th>Хватает на</th><th>Цена 1 прим.</th></tr></thead><tbody>
+          ? `<table class="preview-table"><thead><tr><th>Артикул</th><th>Расходник (до 150)</th><th>Закупка</th><th>Хватает на</th><th>Цена 1 прим.</th></tr></thead><tbody>
               <tr><td>MAT-01</td><td>Одноразовый набор клиента</td><td>2 200 ₽</td><td>50 шт.</td><td><strong>44,00 ₽</strong></td></tr>
               <tr><td>MAT-02</td><td>Базовые материалы (проф.)</td><td>4 800 ₽</td><td>40 прим.</td><td><strong>120,00 ₽</strong></td></tr>
               <tr><td>MAT-05</td><td>Топливо / выезд мастера</td><td>4 000 ₽</td><td>10 выездов</td><td><strong>400,00 ₽</strong></td></tr>
             </tbody></table>`
-          : `<table class="preview-table"><thead><tr><th>Артикул</th><th>Сырьё / упаковка</th><th>Закупка</th><th>Кол-во</th><th>Цена за 1 ед.</th></tr></thead><tbody>
+          : `<table class="preview-table"><thead><tr><th>Артикул</th><th>Сырьё / упаковка (до 150)</th><th>Закупка</th><th>Кол-во</th><th>Цена за 1 ед.</th></tr></thead><tbody>
               <tr><td>RAW-01</td><td>Воск соевый натуральный</td><td>4 500 ₽</td><td>5 000 г</td><td><strong>0,90 ₽ / г</strong></td></tr>
               <tr><td>RAW-02</td><td>Аромамасло (Франция)</td><td>3 200 ₽</td><td>500 мл</td><td><strong>6,40 ₽ / мл</strong></td></tr>
               <tr><td>RAW-03</td><td>Стакан стеклянный 200 мл</td><td>6 500 ₽</td><td>100 шт.</td><td><strong>65,00 ₽ / шт.</strong></td></tr>
@@ -518,7 +563,7 @@ const STORAGE_KEY = 'marzha2_calc_v1';
 
       const recipeTab = isRecipePct
         ? {
-            label: '🧪 Рецептура (%)',
+            label: 'Рецептура (%)',
             html: `<table class="preview-table"><thead><tr><th>Продукция</th><th>Компонент</th><th>Доля (%)</th><th>Отход (%)</th><th>Сумма на 1 кг</th></tr></thead><tbody>
               <tr><td>Плёнка ПВД 75 мкр</td><td>ПВД базовый LD 153</td><td>72%</td><td>4%</td><td>142,50 ₽</td></tr>
               <tr><td>Плёнка ПВД 75 мкр</td><td>Линейный полиэтилен LLDPE</td><td>20%</td><td>4%</td><td>33,75 ₽</td></tr>
@@ -527,47 +572,48 @@ const STORAGE_KEY = 'marzha2_calc_v1';
             </tbody></table>`
           }
         : {
-            label: '🧪 Рецептура (ТТК)',
+            label: 'Рецептура (ТТК)',
             html: `<table class="preview-table"><thead><tr><th>Изделие / блюдо</th><th>Ингредиент</th><th>Нетто</th><th>Потери</th><th>Брутто</th><th>Сумма (₽)</th></tr></thead><tbody>
               <tr><td>Торт «Наполеон» (1 кг)</td><td>Сливки 33% натуральные</td><td>320 мл</td><td>5%</td><td>337 мл</td><td>229 ₽</td></tr>
               <tr><td>Торт «Наполеон» (1 кг)</td><td>Масло сливочное 82,5%</td><td>180 г</td><td>3%</td><td>186 г</td><td>213 ₽</td></tr>
-              <tr><td>Торт «Наполеон» (1 кг)</td><td>Мука, сахар, яйца, ваниль</td><td>505 г</td><td>8% / 5%</td><td>548 г</td><td>163 ₽</td></tr>
-              <tr><td colspan="5" style="font-weight:700;color:var(--brand);">ИТОГО сырьё по ТТК (автоперенос в Прайс):</td><td style="font-weight:800;color:var(--brand);">605 ₽ / кг</td></tr>
+              <tr><td>Торт «Наполеон» (1 кг)</td><td>Мука, сахар, яйца, ваниль</td><td>530 г</td><td>8% / 5%</td><td>575 г</td><td>187 ₽</td></tr>
+              <tr><td colspan="5" style="font-weight:700;color:var(--brand);">ИТОГО сырьё по ТТК (автоперенос в Прайс):</td><td style="font-weight:800;color:var(--brand);">629 ₽ / кг</td></tr>
             </tbody></table>`
           };
 
       const priceTab = {
         label: cat.id === 'ecom' ? '💰 Юнит-экономика' : (cat.id === 'beauty' ? '💰 Прайс услуг' : '💰 Прайс и Прибыль'),
         html: cat.id === 'ecom'
-          ? `<table class="preview-table"><thead><tr><th>SKU</th><th>Цена МП</th><th>Выкуп %</th><th>Логистика</th><th>Прибыль</th><th>ROI %</th><th>Акция −15%</th></tr></thead><tbody>
-              <tr><td>Органайзер для кухни</td><td>1 290 ₽</td><td>88%</td><td>103 ₽</td><td style="color:var(--brand);font-weight:700;">Авто (мятный)</td><td>Авто %</td><td>Светофор</td></tr>
-              <tr><td>Худи оверсайз</td><td>2 990 ₽</td><td>45%</td><td>306 ₽</td><td style="color:var(--brand);font-weight:700;">Авто (мятный)</td><td>Авто %</td><td>Риск убытка!</td></tr>
+          ? `<table class="preview-table"><thead><tr><th>SKU (до 150)</th><th>Способ цены</th><th>Цена МП</th><th>Выкуп %</th><th>Прибыль</th><th>ROI %</th><th>Акция −15%</th></tr></thead><tbody>
+              <tr><td>Органайзер для кухни</td><td>Цена вручную</td><td>1 290 ₽</td><td>88%</td><td style="color:var(--brand);font-weight:700;">Авто (мятный)</td><td>Авто %</td><td>Светофор</td></tr>
+              <tr><td>Набор банок (6 шт.)</td><td><strong>По марже 25%</strong></td><td>Авто-расчёт</td><td>85%</td><td style="color:var(--brand);font-weight:700;">Точно 25%</td><td>Авто %</td><td>Светофор</td></tr>
             </tbody></table>`
           : cat.id === 'beauty'
-          ? `<table class="preview-table"><thead><tr><th>Услуга</th><th>Время</th><th>% мастеру</th><th>Цена</th><th>Прибыль</th><th>Прибыль в час</th><th>Абонемент −20%</th></tr></thead><tbody>
-              <tr><td>Комплексная процедура</td><td>1,5 ч</td><td>35%</td><td>2 600 ₽</td><td style="color:var(--brand);font-weight:700;">Авто (мятный)</td><td>Авто ₽/ч</td><td>Светофор</td></tr>
-              <tr><td>Выездная работа мастера</td><td>2,5 ч</td><td>40%</td><td>5 500 ₽</td><td style="color:var(--brand);font-weight:700;">Авто (мятный)</td><td>Авто ₽/ч</td><td>Светофор</td></tr>
+          ? `<table class="preview-table"><thead><tr><th>Услуга (до 150)</th><th>Способ цены</th><th>Цена</th><th>Прибыль</th><th>₽ / час</th><th>Абонемент −20%</th></tr></thead><tbody>
+              <tr><td>Комплексная процедура</td><td>Цена вручную</td><td>2 600 ₽</td><td style="color:var(--brand);font-weight:700;">Авто (мятный)</td><td>Авто ₽/ч</td><td>Светофор</td></tr>
+              <tr><td>Премиум-уход</td><td><strong>По марже 30%</strong></td><td>Авто-расчёт</td><td style="color:var(--brand);font-weight:700;">Точно 30%</td><td>Авто ₽/ч</td><td>Светофор</td></tr>
             </tbody></table>`
-          : `<table class="preview-table"><thead><tr><th>Позиция</th><th>${cat.arch === 'standard' ? 'Сырьё / работа' : 'Сырьё из рец.'}</th><th>Доп. / передел</th><th>Цена</th><th>Себест.</th><th>Прибыль</th><th>Опт −20%</th></tr></thead><tbody>
-              <tr><td>${escHtml(cat.product)}</td><td>${cat.baseCost} ₽</td><td>Авто / ввод</td><td>${cat.price.toLocaleString('ru-RU')} ₽</td><td>Авто + Настройки</td><td style="color:var(--brand);font-weight:700;">Авто (мятный)</td><td>Светофор</td></tr>
+          : `<table class="preview-table"><thead><tr><th>Позиция (до 150)</th><th>Способ цены</th><th>Итоговая цена</th><th>Себест.</th><th>Прибыль</th><th>Опт −20%</th></tr></thead><tbody>
+              <tr><td>${escHtml(cat.product)}</td><td>Цена вручную</td><td>${cat.price.toLocaleString('ru-RU')} ₽</td><td>Авто + Настройки</td><td style="color:var(--brand);font-weight:700;">Авто (мятный)</td><td>Светофор</td></tr>
+              <tr><td>Позиция №2 (пример)</td><td><strong>По марже % / наценке %</strong></td><td>Авто-расчёт</td><td>Авто</td><td style="color:var(--brand);font-weight:700;">Точная цель</td><td>Светофор</td></tr>
             </tbody></table>`
       };
 
       const kpTab = {
         label: '📄 КП и Смета (PDF)',
-        html: `<table class="preview-table"><thead><tr><th>Зона печати А4 (клиенту)</th><th>Скрытый блок справа (только вам)</th></tr></thead><tbody>
+        html: `<table class="preview-table"><thead><tr><th>Чистая зона печати А4 (клиенту)</th><th>Скрытый блок справа (только вам)</th></tr></thead><tbody>
           <tr><td>Выбор масштаба: <strong>На 1 ${escHtml(cat.unit)} / На партию / На месяц</strong></td><td>Реальная себестоимость и налог по смете</td></tr>
-          <tr><td>До 10 позиций из прайса, скидка клиента, реквизиты, ИТОГО К ОПЛАТЕ</td><td><strong>Чистая прибыль по КП</strong> и маржа %</td></tr>
-          <tr><td>Готовая область печати А4 в PDF</td><td>% покрытия аренды месяца этой сделкой</td></tr>
+          <tr><td>До 10 позиций из прайса, скидка клиента, реквизиты, без лишних надписей</td><td><strong>Чистая прибыль по КП</strong> и маржа %</td></tr>
+          <tr><td>Готовая печать на 1 лист А4 без подписи «Маржа 2.0»</td><td>% покрытия аренды месяца этой сделкой</td></tr>
         </tbody></table>`
       };
 
       const pfTab = {
         label: '📊 План-Факт (200 строк)',
         html: `<table class="preview-table"><thead><tr><th>Блок листа</th><th>Что показывает автоматически</th></tr></thead><tbody>
-          <tr><td>Верхний дашборд (4 блока)</td><td>Цель на руки · Деньги за месяц (минус аренда) · Продажи и чек · Прогресс-бар</td></tr>
-          <tr><td>Журнал на 200 заказов</td><td>Выбираете позицию и кол-во — цена, себестоимость, налог и прибыль считаются сами</td></tr>
-          <tr><td>Сводка справа</td><td>Статусы заказов и ТОП-5 самых прибыльных позиций месяца</td></tr>
+          <tr><td>Верхний дашборд (4 блока)</td><td>Цель · Чистая прибыль (с налоговым щитом УСН 15% и мин. 1%) · Чек · Прогресс-бар</td></tr>
+          <tr><td>Журнал на 200 заказов</td><td>Выбираете позицию — статус «Отменён» автоматически обнуляется и исключается из итогов</td></tr>
+          <tr><td>Сводка справа</td><td>Статусы заказов и честный ТОП-5 прибыльных позиций месяца</td></tr>
         </tbody></table>`
       };
 
@@ -576,20 +622,44 @@ const STORAGE_KEY = 'marzha2_calc_v1';
         : [startTab, settingsTab, rawTab, recipeTab, priceTab, kpTab, pfTab];
     }
 
-    /* ==================== STATE & RENDER ==================== */
+    /* ==================== STATE & SANITIZATION ==================== */
     let state = {
       catId: 'craft', calcMode: 'batch', includeOverhead: false,
-      taxMode: '4', customTaxRate: 6, customTaxBase: 'revenue',
+      priceMode: 'price', targetPct: 35,
+      taxMode: '6', customTaxRate: 6, customTaxBase: 'revenue',
       extras: JSON.parse(JSON.stringify(CATEGORIES[0].extras)),
-      recipe: [], activePreviewTab: 3
+      recipe: [], activePreviewTab: 3,
+      lastCalc: null
     };
     let activeModalMode = 'single';
+    let lastFocusedEl = null;
+    let pdfExtraItems = []; // up to 2 extra user items (row 1 comes live from calculator!)
 
     function getCat() { return CATEGORIES.find(c => c.id === state.catId) || CATEGORIES[0]; }
+    function storageKeyFor(catId) { return STORAGE_PREFIX + catId; }
     function showMsg(t) {
       $('msg').textContent = t;
       clearTimeout(showMsg._t);
-      showMsg._t = setTimeout(() => { $('msg').textContent = ''; }, 3800);
+      showMsg._t = setTimeout(() => { $('msg').textContent = ''; }, 4200);
+    }
+
+    function sanitizeExtras(arr, fallback) {
+      if (!Array.isArray(arr) || !arr.length) return JSON.parse(JSON.stringify(fallback));
+      return arr.slice(0, 30).map(item => ({
+        on: Boolean(item && item.on),
+        name: String(item && item.name || 'Расход').slice(0, 120),
+        type: ['unit', 'pct', 'order'].includes(item && item.type) ? item.type : 'unit',
+        val: parseNum(item && item.val, 0, 1e9)
+      }));
+    }
+    function sanitizeRecipe(arr, fallback) {
+      if (!Array.isArray(arr)) return fallback ? JSON.parse(JSON.stringify(fallback)) : [];
+      return arr.slice(0, 30).map(item => ({
+        name: String(item && item.name || 'Компонент').slice(0, 120),
+        unitPrice: parseNum(item && item.unitPrice, 0, 1e9),
+        qty: parseNum(item && item.qty, 0, 1e9),
+        loss: parseNum(item && item.loss, 0, 95)
+      }));
     }
 
     function renderCats() {
@@ -598,10 +668,9 @@ const STORAGE_KEY = 'marzha2_calc_v1';
       CATEGORIES.forEach(c => {
         const b = document.createElement('button');
         b.type = 'button';
-        const isRec = c.arch !== 'standard';
         b.className = 'cat-btn' + (c.id === state.catId ? ' active' : '');
-        b.innerHTML = `<span>${escHtml(c.label)}</span><span class="cat-tag">${isRec ? '7 листов · Рецептура' : '6 листов · Стандарт'}</span>`;
-        b.onclick = () => selectCategory(c.id, true);
+        b.innerHTML = `<span>${escHtml(c.label)}</span><span class="cat-tag">${escHtml(c.tag)}</span>`;
+        b.addEventListener('click', () => selectCategory(c.id, true, false));
         el.appendChild(b);
       });
       renderPricingChips();
@@ -615,7 +684,7 @@ const STORAGE_KEY = 'marzha2_calc_v1';
         chip.type = 'button';
         chip.className = 'niche-chip' + (c.id === state.catId ? ' active' : '');
         chip.textContent = c.short;
-        chip.onclick = () => selectCategory(c.id, true);
+        chip.addEventListener('click', () => selectCategory(c.id, true, false));
         box.appendChild(chip);
       });
 
@@ -630,20 +699,20 @@ const STORAGE_KEY = 'marzha2_calc_v1';
 
       const bullets = isRec
         ? [
-            '<strong>Автосвязь сырья и рецептур:</strong> поменяли цену 1 компонента — пересчитался весь прайс',
-            '<strong>Лист «Рецептура»</strong>: учёт потерь/отходов + контроль состава 100%',
-            'Бланк КП в PDF (10 позиций) + План-Факт на 200 заказов',
-            '<strong>Готовый Excel (.xlsx)</strong> — открывается и в Google Таблицах'
+            '<strong>До 150 позиций сырья и прайса:</strong> поменяли цену 1 компонента — пересчитался весь прайс',
+            '<strong>Цена от маржи % или наценки %</strong> построчно + учёт потерь/отходов и контроль 100%',
+            'Чистое КП в PDF (10 позиций) + План-Факт на 200 заказов',
+            '<strong>Excel (.xlsx) без макросов</strong> — работает на ПК и в Google Таблицах'
           ]
         : [
             cat.id === 'ecom'
-              ? '<strong>Движок WB / Ozon:</strong> % выкупа, обратная логистика, ДРР, ROI и акции −15%'
+              ? '<strong>Движок WB / Ozon (до 150 SKU):</strong> % выкупа, обратная логистика, ДРР, ROI и акции −15%'
               : cat.id === 'beauty'
-              ? '<strong>Движок услуг:</strong> % мастеру, выезд, длительность и прибыль в час (₽/ч)'
-              : '<strong>База сырья + прайс до 50+ позиций</strong> со светофором маржи и оптом −10/−20/−30%',
-            'Бланк КП в PDF с реквизитами + скрытый блок прибыли',
-            'План-Факт на 200 заказов + лист «Старт за 5 шагов» + защита формул',
-            '<strong>Готовый Excel (.xlsx)</strong> — открывается и в Google Таблицах'
+              ? '<strong>Движок услуг (до 150 позиций):</strong> % мастеру, выезд, длительность и прибыль в час (₽/ч)'
+              : '<strong>База сырья и прайс до 150 позиций</strong> со светофором маржи и оптом −10/−20/−30%',
+            '<strong>Цена вручную, по марже % или по наценке %</strong> для каждого товара в одном прайсе',
+            'Чистое КП в PDF (10 позиций) + скрытая прибыль + План-Факт на 200 заказов',
+            '<strong>Excel (.xlsx) без макросов</strong> — работает на ПК и в Google Таблицах'
           ];
       $('proBullets').innerHTML = bullets.map(x => `<li>${x}</li>`).join('');
       $('tierSinglePill').textContent = offer.format;
@@ -680,6 +749,9 @@ const STORAGE_KEY = 'marzha2_calc_v1';
       const list = $('recipeList');
       list.innerHTML = '';
       state.recipe.forEach((item, idx) => {
+        const up = parseNum(item.unitPrice, 0, 1e9);
+        const qt = parseNum(item.qty, 0, 1e9);
+        const ls = parseNum(item.loss, 0, 95);
         const row = document.createElement('div');
         row.className = 'recipe-row';
         row.innerHTML = `
@@ -689,15 +761,15 @@ const STORAGE_KEY = 'marzha2_calc_v1';
           </div>
           <div>
             <span class="recipe-field-label">${escHtml(lblP)}</span>
-            <input type="number" inputmode="decimal" min="0" step="1" value="${item.unitPrice}" data-ri="${idx}" data-rk="unitPrice" />
+            <input type="number" inputmode="decimal" min="0" step="1" value="${up}" data-ri="${idx}" data-rk="unitPrice" />
           </div>
           <div>
             <span class="recipe-field-label">${escHtml(lblA)}</span>
-            <input type="number" inputmode="decimal" min="0" step="1" value="${item.qty}" data-ri="${idx}" data-rk="qty" />
+            <input type="number" inputmode="decimal" min="0" step="1" value="${qt}" data-ri="${idx}" data-rk="qty" />
           </div>
           <div>
             <span class="recipe-field-label">${escHtml(lblL)}</span>
-            <input type="number" inputmode="decimal" min="0" max="95" step="0.5" value="${item.loss}" data-ri="${idx}" data-rk="loss" />
+            <input type="number" inputmode="decimal" min="0" max="95" step="0.5" value="${ls}" data-ri="${idx}" data-rk="loss" />
           </div>
           <div class="r-foot-wrap">
             <div class="recipe-sum tnum" id="rsum_${idx}">0 ₽</div>
@@ -752,8 +824,29 @@ const STORAGE_KEY = 'marzha2_calc_v1';
       } else {
         pctWarn.classList.add('hidden');
       }
-      $('baseCost').value = Math.round(total);
+      $('baseCost').value = Math.round(total * 100) / 100;
       return total;
+    }
+
+    function renderPriceModeUI() {
+      const cat = getCat();
+      const pm = state.priceMode;
+      document.querySelectorAll('.price-seg-btn').forEach(b => b.classList.toggle('active', b.dataset.pmode === pm));
+      $('wrapManualPrice').classList.toggle('hidden', pm !== 'price');
+      $('wrapTargetPct').classList.toggle('hidden', pm === 'price');
+      $('lblPrice').textContent = `Цена для клиента (₽ / ${cat.unit})`;
+      if (pm === 'margin') {
+        $('lblTargetPct').textContent = 'Целевая чистая маржа (%)';
+        $('targetPctHint').textContent = 'Сколько % от выручки останется чистыми после налогов и комиссий';
+        $('vasyaTip').classList.remove('hidden');
+        $('vasyaTipToggle').setAttribute('aria-expanded', 'true');
+      } else if (pm === 'markup') {
+        $('lblTargetPct').textContent = 'Наценка на прямые расходы (%)';
+        $('targetPctHint').textContent = 'Сколько % накрутить сверху на прямую себестоимость';
+        $('vasyaTip').classList.remove('hidden');
+        $('vasyaTipToggle').setAttribute('aria-expanded', 'true');
+      }
+      $('targetPct').value = state.targetPct;
     }
 
     function renderModeUI() {
@@ -763,9 +856,8 @@ const STORAGE_KEY = 'marzha2_calc_v1';
       $('fieldBatchQty').classList.toggle('hidden', !isBatch);
       $('fieldBatchDiscount').classList.toggle('hidden', !isBatch);
       $('fieldMonthQty').classList.toggle('hidden', !isMonth);
-      $('coreFieldsGrid').className = isMonth ? 'row3' : 'row2';
-      $('lblPrice').textContent = `Цена для клиента (₽ / ${cat.unit})`;
-      $('lblBatchQty').textContent = `Количество в партии (${cat.unit})`;
+      $('coreFieldsGrid').className = isMonth ? 'row2' : 'row2';
+      $('lblBatchQty').textContent = cat.id === 'ecom' ? `Количество в поставке (${cat.unit})` : `Количество в партии (${cat.unit})`;
       $('lblMonthQty').textContent = `План продаж в месяц (${cat.unit})`;
 
       const overheadOn = isMonth || state.includeOverhead;
@@ -780,25 +872,25 @@ const STORAGE_KEY = 'marzha2_calc_v1';
       $('overheadBadge').textContent = isMonth ? 'Включено в план' : (overheadOn ? 'Учитывается' : 'Не мешает смете');
 
       if (isUnit) {
-        $('modeHint').textContent = `Чистый расчёт себестоимости и маржи 1 ${cat.unit} (разовые расходы «на партию» здесь не списываются на 1 ед.).`;
+        $('modeHint').textContent = `Чистый расчёт себестоимости и маржи 1 ${cat.unit} (разовые расходы на партию здесь не списываются на 1 ед.).`;
         $('extraModePill').textContent = `На 1 ${cat.unit}`; $('extraColHead').textContent = `На 1 ${cat.unit}`;
-        $('summaryTitle').textContent = `Итоги расчёта: 1 ${cat.unit}`;
+        $('summaryTitle').textContent = `Итоги: 1 ${cat.unit}`;
         $('lblProfit').textContent = `Чистая прибыль с 1 ${cat.unit}`;
         $('lblCost').textContent = overheadOn ? `Полная себест. 1 ${cat.unit}` : `Прямая себест. 1 ${cat.unit}`;
         $('lblRevenue').textContent = `Цена продажи 1 ${cat.unit}`;
         $('lblUnitCost').textContent = 'Сырьё + допрасходы'; $('lblTax').textContent = `Налог с 1 ${cat.unit}`;
       } else if (isBatch) {
         const bq = parseNum($('batchQty').value, 1, 1e9);
-        $('modeHint').textContent = 'Составляете смету или КП на конкретный заказ — никаких лишних полей про план на месяц.';
+        $('modeHint').textContent = 'Расчёт партии или заказа — видны только нужные поля для сметы клиенту.';
         $('extraModePill').textContent = `Партия: ${bq} ${cat.unit}`; $('extraColHead').textContent = 'На партию';
         $('summaryTitle').textContent = `Смета: ${bq} ${cat.unit}`;
-        $('lblProfit').textContent = `Чистая прибыль с партии (${bq} ${cat.unit})`;
+        $('lblProfit').textContent = `Чистая прибыль (${bq} ${cat.unit})`;
         $('lblCost').textContent = overheadOn ? 'Полная себест. партии' : 'Расходы на партию';
         $('lblRevenue').textContent = 'Сумма сметы (клиенту)';
         $('lblUnitCost').textContent = `Себестоимость 1 ${cat.unit}`; $('lblTax').textContent = 'Налог по партии';
       } else {
         const mq = parseNum($('monthQty').value, 1, 1e9);
-        $('modeHint').textContent = 'Финансовое планирование на месяц: объём продаж, аренда, реклама и точка окупаемости.';
+        $('modeHint').textContent = 'План на месяц: объём продаж, аренда, реклама и честная точка окупаемости.';
         $('extraModePill').textContent = `План: ${mq} ${cat.unit}/мес`; $('extraColHead').textContent = 'В месяц';
         $('summaryTitle').textContent = `План на месяц: ${mq} ${cat.unit}`;
         $('lblProfit').textContent = 'Чистая прибыль в месяц';
@@ -806,12 +898,14 @@ const STORAGE_KEY = 'marzha2_calc_v1';
         $('lblRevenue').textContent = 'Выручка в месяц';
         $('lblUnitCost').textContent = `Полная себест. 1 ${cat.unit}`; $('lblTax').textContent = 'Налог в месяц';
       }
+      renderPriceModeUI();
     }
 
     function renderExtras() {
       const cat = getCat(), list = $('extraList');
       list.innerHTML = '';
       state.extras.forEach((ex, i) => {
+        const safeVal = parseNum(ex.val, 0, 1e9);
         const row = document.createElement('div');
         row.className = 'extra-item' + (ex.on ? '' : ' off');
         row.id = 'exrow_' + i;
@@ -821,9 +915,9 @@ const STORAGE_KEY = 'marzha2_calc_v1';
           <select class="e-type" data-i="${i}" data-k="type">
             <option value="unit" ${ex.type === 'unit' ? 'selected' : ''}>₽ на 1 ${escHtml(cat.unit)}</option>
             <option value="pct" ${ex.type === 'pct' ? 'selected' : ''}>% от цены</option>
-            <option value="order" ${ex.type === 'order' ? 'selected' : ''}>₽ на партию / разово</option>
+            <option value="order" ${ex.type === 'order' ? 'selected' : ''}>₽ на заказ / разово</option>
           </select>
-          <input type="number" class="e-val" inputmode="decimal" min="0" step="0.1" value="${ex.val}" data-i="${i}" data-k="val" />
+          <input type="number" class="e-val" inputmode="decimal" min="0" step="0.1" value="${safeVal}" data-i="${i}" data-k="val" />
           <div class="e-sum tnum" id="esum_${i}">0 ₽</div>
         `;
         list.appendChild(row);
@@ -854,13 +948,20 @@ const STORAGE_KEY = 'marzha2_calc_v1';
       $('customTaxBox').classList.toggle('show', state.taxMode === 'custom');
       $('customTaxRate').value = state.customTaxRate;
       $('customTaxBase').value = state.customTaxBase;
+      const captions = {
+        '4': 'НПД 4% — самозанятый (продажи физлицам). Для юрлиц — 6%.',
+        '6': 'УСН 6% — ИП/ООО с выручки (или НПД 6% для работы с юрлицами).',
+        '15': 'УСН 15% — с разницы «Доходы − Расходы» (мин. налог 1% с выручки по итогам периода).',
+        'custom': 'Свой % — удобно для УСН + НДС 5% (~10,5% с выручки) или региональной ставки.'
+      };
+      $('taxCaption').textContent = captions[state.taxMode] || captions['6'];
     }
 
     function renderPreviewSection() {
       const cat = getCat(), sheets = getPreviewSheets(cat.id);
       if (state.activePreviewTab >= sheets.length) state.activePreviewTab = 0;
       $('previewHeading').textContent = `Загляните внутрь PRO-таблицы: ${cat.label}`;
-      $('previewFormatPill').textContent = cat.archLabel + ' · Excel + Google';
+      $('previewFormatPill').textContent = cat.archLabel + ' · до 150 позиций';
       const tabsEl = $('previewTabs');
       tabsEl.innerHTML = '';
       sheets.forEach((sh, idx) => {
@@ -868,15 +969,21 @@ const STORAGE_KEY = 'marzha2_calc_v1';
         btn.type = 'button';
         btn.className = 'tab-btn' + (idx === state.activePreviewTab ? ' active' : '');
         btn.textContent = sh.label;
-        btn.onclick = () => { state.activePreviewTab = idx; renderPreviewSection(); };
+        btn.addEventListener('click', () => { state.activePreviewTab = idx; renderPreviewSection(); });
         tabsEl.appendChild(btn);
       });
       $('previewContent').innerHTML = sheets[state.activePreviewTab].html;
     }
 
-    function selectCategory(id, shouldSave) {
+    function selectCategory(id, shouldSave, tryRestore) {
       const c = CATEGORIES.find(x => x.id === id) || CATEGORIES[0];
-      state.catId = c.id; state.taxMode = String(c.tax);
+      if (tryRestore && loadFromStorage(c.id)) return;
+      state.catId = c.id;
+      state.calcMode = c.defaultMode || 'batch';
+      state.priceMode = 'price';
+      state.targetPct = c.id === 'pvd' ? 22 : (c.id === 'ecom' ? 25 : 35);
+      state.taxMode = String(c.tax);
+      state.includeOverhead = false;
       state.extras = JSON.parse(JSON.stringify(c.extras));
       state.recipe = c.recipe ? JSON.parse(JSON.stringify(c.recipe)) : [];
       state.activePreviewTab = c.arch === 'standard' ? 3 : 4;
@@ -885,17 +992,29 @@ const STORAGE_KEY = 'marzha2_calc_v1';
       $('monthQty').value = c.monthQty; $('overheadDivisor').value = c.monthQty;
       $('batchQty').value = c.batchQty; $('batchDiscount').value = c.batchDiscount;
       $('fixedMonthly').value = c.fixedMonthly;
+      $('bizPick').value = '';
       renderCats(); renderRecipeUI(); renderModeUI(); renderTaxUI(); renderExtras(); renderPreviewSection();
       calc(shouldSave !== false);
     }
 
-    /* ==================== CORE CALCULATION ENGINE ==================== */
-    function computeTax(rev, cost) {
+    /* ==================== CORE CALCULATION ENGINE (3 PRICING MODES + HONEST MATH) ==================== */
+    function getTaxParams() {
       const customRate = parseNum(state.customTaxRate, 0, 100) / 100;
-      if (state.taxMode === '4') return rev * 0.04;
-      if (state.taxMode === '6') return rev * 0.06;
-      if (state.taxMode === '15') return Math.max(0, rev - cost) * 0.15;
-      return state.customTaxBase === 'profit' ? Math.max(0, rev - cost) * customRate : rev * customRate;
+      if (state.taxMode === '4') return { kind: 'rev', rate: 0.04 };
+      if (state.taxMode === '6') return { kind: 'rev', rate: 0.06 };
+      if (state.taxMode === '15') return { kind: 'prof', rate: 0.15, minRev: 0.01 };
+      return state.customTaxBase === 'profit'
+        ? { kind: 'prof', rate: customRate, minRev: 0 }
+        : { kind: 'rev', rate: customRate };
+    }
+
+    function computeTax(rev, cost) {
+      const tp = getTaxParams();
+      if (tp.kind === 'rev') return rev * tp.rate;
+      const regular = Math.max(0, rev - cost) * tp.rate;
+      // In monthly mode for УСН 15%, apply 1% minimum tax (НК РФ ст. 346.18 п. 6)
+      if (tp.minRev && state.calcMode === 'month') return Math.max(rev * tp.minRev, regular);
+      return regular;
     }
 
     function calc(shouldSave) {
@@ -903,7 +1022,6 @@ const STORAGE_KEY = 'marzha2_calc_v1';
       const cat = getCat();
       const isUnit = state.calcMode === 'unit', isBatch = state.calcMode === 'batch', isMonth = state.calcMode === 'month';
       const baseCost = calcRecipeCost();
-      const basePrice = parseNum($('price').value, 0, 1e9);
       const batchQty = parseNum($('batchQty').value, 1, 1e9);
       const batchDiscount = parseNum($('batchDiscount').value, 0, 90);
       const monthQty = parseNum($('monthQty').value, 1, 1e9);
@@ -911,12 +1029,60 @@ const STORAGE_KEY = 'marzha2_calc_v1';
       const overheadDivisor = isMonth ? monthQty : parseNum($('overheadDivisor').value, 1, 1e9);
       const overheadOn = isMonth || state.includeOverhead;
       const scaleQty = isUnit ? 1 : (isBatch ? batchQty : monthQty);
-      const effPrice = isBatch ? basePrice * (1 - batchDiscount / 100) : basePrice;
+      const discFactor = isBatch ? Math.max(0.05, 1 - batchDiscount / 100) : 1;
 
+      // 1. Collect non-percentage fixed costs & percentage expense rates FIRST (no circularity!)
       let nonPctVarPerUnit = baseCost;
       let pctSumRate = 0;
       let orderFixedTotal = 0;
 
+      state.extras.forEach(ex => {
+        if (!ex.on) return;
+        if (ex.type === 'unit') nonPctVarPerUnit += ex.val;
+        else if (ex.type === 'pct') pctSumRate += ex.val / 100;
+        else if (ex.type === 'order' && !isUnit) orderFixedTotal += ex.val;
+      });
+
+      const overheadPerUnit = overheadOn ? (fixedMonthly / overheadDivisor) : 0;
+      const overheadForScale = overheadOn ? (isMonth ? fixedMonthly : overheadPerUnit * scaleQty) : 0;
+      const fixedPlusNonPct = nonPctVarPerUnit * scaleQty + orderFixedTotal + overheadForScale;
+      const fixedCostPerUnit = fixedPlusNonPct / scaleQty;
+
+      // 2. Solve active selling price according to 3-mode Pricing (price | margin | markup)
+      const tp = getTaxParams();
+      const taxOnRevRate = tp.kind === 'rev' ? tp.rate : 0;
+      let basePrice = parseNum($('price').value, 0, 1e9);
+      let effPrice = isBatch ? basePrice * discFactor : basePrice;
+      let priceInvalidMsg = '';
+      const roundPrice = v => cat.id === 'pvd' ? Math.round(v * 100) / 100 : Math.round(v);
+
+      if (state.priceMode === 'margin') {
+        const m = parseNum(state.targetPct, 0, 99.9) / 100;
+        let denom;
+        let maxMarg;
+        if (tp.kind === 'prof') {
+          denom = 1 - pctSumRate - (tp.rate < 1 ? m / (1 - tp.rate) : 1);
+          maxMarg = Math.max(0, (1 - pctSumRate) * (1 - tp.rate) * 100);
+        } else {
+          denom = 1 - pctSumRate - taxOnRevRate - m;
+          maxMarg = Math.max(0, (1 - pctSumRate - taxOnRevRate) * 100);
+        }
+        if (denom <= 0.001) {
+          priceInvalidMsg = `Макс. маржа с учётом налогов и комиссий: ${Math.max(0, maxMarg - 0.5).toFixed(1)}%`;
+          effPrice = 0; basePrice = 0;
+        } else {
+          effPrice = roundPrice(fixedCostPerUnit / denom);
+          basePrice = roundPrice(effPrice / discFactor);
+          $('price').value = basePrice;
+        }
+      } else if (state.priceMode === 'markup') {
+        const k = parseNum(state.targetPct, 0, 5000) / 100;
+        effPrice = roundPrice(fixedCostPerUnit * (1 + k));
+        basePrice = roundPrice(effPrice / discFactor);
+        $('price').value = basePrice;
+      }
+
+      // 3. Update per-row extra amounts
       state.extras.forEach((ex, i) => {
         const rowEl = $('exrow_' + i);
         const sumEl = $('esum_' + i);
@@ -926,76 +1092,125 @@ const STORAGE_KEY = 'marzha2_calc_v1';
           return;
         }
         if (rowEl) rowEl.classList.remove('order-skipped');
-
         let rowScaleSum = 0;
-        if (ex.type === 'unit') {
-          rowScaleSum = ex.val * scaleQty;
-          if (ex.on) nonPctVarPerUnit += ex.val;
-        } else if (ex.type === 'pct') {
-          rowScaleSum = effPrice * (ex.val / 100) * scaleQty;
-          if (ex.on) pctSumRate += ex.val / 100;
-        } else {
-          rowScaleSum = ex.val;
-          if (ex.on) orderFixedTotal += ex.val;
+        if (ex.type === 'unit') rowScaleSum = ex.val * scaleQty;
+        else if (ex.type === 'pct') rowScaleSum = effPrice * (ex.val / 100) * scaleQty;
+        else rowScaleSum = ex.val;
+        if (sumEl) {
+          sumEl.innerHTML = fmt(ex.on ? rowScaleSum : 0) + (ex.type === 'order' && isMonth ? '<small>разово в месяц</small>' : '');
         }
-        if (sumEl) sumEl.textContent = fmt(ex.on ? rowScaleSum : 0);
       });
 
-      const overheadPerUnit = overheadOn ? (fixedMonthly / overheadDivisor) : 0;
-      const overheadForScale = overheadOn ? (isMonth ? fixedMonthly : overheadPerUnit * scaleQty) : 0;
       $('overheadSummary').innerHTML = isMonth
-        ? `Аренда и постоянные в месяц: <strong>${fmt(fixedMonthly)}</strong> (это <strong>${fmt(overheadPerUnit)}</strong> на 1 ${escHtml(cat.unit)} при плане ${monthQty})`
+        ? `Постоянные расходы в месяц: <strong>${fmt(fixedMonthly)}</strong> (это <strong>${fmt(overheadPerUnit)}</strong> на 1 ${escHtml(cat.unit)} при плане ${monthQty})`
         : `В себестоимость добавится: <strong>${fmt(overheadPerUnit)}</strong> на 1 ${escHtml(cat.unit)}${isBatch ? ` (итого <strong>${fmt(overheadForScale)}</strong> на партию)` : ''}`;
 
+      // 4. Compute financials
       const scaleRevenue = effPrice * scaleQty;
       const pctCostTotal = scaleRevenue * pctSumRate;
-      const fixedPlusNonPct = nonPctVarPerUnit * scaleQty + orderFixedTotal + overheadForScale;
       const scaleCost = fixedPlusNonPct + pctCostTotal;
       const unitCost = scaleCost / scaleQty;
-
-      let taxOnRevenueRate = 0;
-      if (state.taxMode === '4') taxOnRevenueRate = 0.04;
-      else if (state.taxMode === '6') taxOnRevenueRate = 0.06;
-      else if (state.taxMode === 'custom' && state.customTaxBase === 'revenue') taxOnRevenueRate = parseNum(state.customTaxRate, 0, 100) / 100;
-
       const tax = computeTax(scaleRevenue, scaleCost);
       const profit = scaleRevenue - scaleCost - tax;
       const profitPerUnit = profit / scaleQty;
       const margin = scaleRevenue > 0 ? (profit / scaleRevenue) * 100 : 0;
       const markup = scaleCost > 0 ? ((scaleRevenue - scaleCost) / scaleCost) * 100 : 0;
 
-      $('kpiProfit').textContent = fmt(profit);
-      const pBox = $('kpiProfitBox');
-      pBox.classList.toggle('neg', profit < 0);
-      $('profitStatusChip').textContent = profit < 0 ? 'Убыток!' : (margin >= 25 ? 'Здоровая маржа' : (margin >= 12 ? 'Средняя маржа' : 'Низкая маржа'));
+      // Update live price preview badge inside Pricing Panel
+      const prevBox = $('priceCalcPreview');
+      if (priceInvalidMsg) {
+        prevBox.classList.add('invalid');
+        $('pricePreviewLabel').textContent = priceInvalidMsg;
+        $('pricePreviewVal').textContent = 'Снизьте %';
+      } else {
+        prevBox.classList.remove('invalid');
+        const pDisp = cat.id === 'pvd' ? fmtDec(effPrice) : fmt(effPrice);
+        if (state.priceMode === 'margin') {
+          $('pricePreviewLabel').textContent = isBatch && batchDiscount > 0
+            ? `Цена в смете (розн. ${fmt(basePrice)}):`
+            : `Нужная цена продажи (на 1 ${cat.unit}):`;
+          $('pricePreviewVal').textContent = pDisp;
+        } else if (state.priceMode === 'markup') {
+          $('pricePreviewLabel').textContent = `Цена (${pDisp}) · честная маржа:`;
+          $('pricePreviewVal').textContent = margin.toFixed(1) + '%';
+        } else {
+          $('pricePreviewLabel').textContent = isBatch && batchDiscount > 0
+            ? `Цена в смете (со скидкой ${batchDiscount}%):`
+            : `Выручка за 1 ${cat.unit}:`;
+          $('pricePreviewVal').textContent = pDisp;
+        }
+      }
 
-      $('kpiScaleCost').textContent = fmt(scaleCost);
-      $('kpiRevenue').textContent = fmt(scaleRevenue);
-      $('kpiUnitCost').textContent = fmt(unitCost);
+      // 5. Update KPIs with smooth animated counters + pulse
+      animateNumber($('kpiProfit'), profit, fmt);
+      animateNumber($('kpiScaleCost'), scaleCost, fmt);
+      animateNumber($('kpiRevenue'), scaleRevenue, fmt);
+      animateNumber($('kpiMargin'), margin, v => v.toFixed(1) + '%');
+      $('kpiUnitCost').textContent = cat.id === 'pvd' ? fmtDec(unitCost) : fmt(unitCost);
       $('kpiTax').textContent = fmt(tax);
-      $('kpiMargin').textContent = margin.toFixed(1) + '%';
       $('kpiMarkup').textContent = markup.toFixed(1) + '%';
 
-      // Visual structure bar
+      const pBox = $('kpiProfitBox');
+      pBox.classList.toggle('neg', profit < 0);
+      pulseEl(pBox, 'kpi-pulse');
+      $('profitStatusChip').textContent = profit < 0 ? 'Убыток!' : (margin >= 25 ? 'Здоровая маржа' : (margin >= 12 ? 'Средняя маржа' : 'Низкая маржа'));
+
+      // Mobile sticky bar sync
+      const mobBar = $('mobKpiBar');
+      if (mobBar) {
+        mobBar.classList.toggle('neg', profit < 0);
+        $('mobProfitVal').textContent = fmt(profit);
+        $('mobMarginChip').textContent = (profit < 0 ? 'Убыток ' : 'Маржа ') + margin.toFixed(1) + '%';
+        pulseEl(mobBar, 'mob-pulse');
+      }
+
+      // 6. Honest Visual Revenue Split Bar (shows real tax & red loss stripe when profit < 0!)
       if (scaleRevenue > 0) {
-        const pCost = Math.max(0, Math.min(100, (scaleCost / scaleRevenue) * 100));
-        const pTax = Math.max(0, Math.min(100 - pCost, (tax / scaleRevenue) * 100));
-        const pProf = Math.max(0, 100 - pCost - pTax);
-        $('barCost').style.width = pCost.toFixed(1) + '%';
-        $('barTax').style.width = pTax.toFixed(1) + '%';
-        $('barProf').style.width = pProf.toFixed(1) + '%';
-        $('pctCost').textContent = pCost.toFixed(0) + '%';
-        $('pctTax').textContent = pTax.toFixed(0) + '%';
-        $('pctProf').textContent = Math.max(0, margin).toFixed(0) + '%';
+        const rawCostPct = (scaleCost / scaleRevenue) * 100;
+        const rawTaxPct = (tax / scaleRevenue) * 100;
+        if (profit >= 0) {
+          const wCost = Math.min(100, Math.max(0, rawCostPct));
+          const wTax = Math.min(100 - wCost, Math.max(0, rawTaxPct));
+          const wProf = Math.max(0, 100 - wCost - wTax);
+          $('barCost').style.width = wCost.toFixed(1) + '%';
+          $('barTax').style.width = wTax.toFixed(1) + '%';
+          $('barProf').style.width = wProf.toFixed(1) + '%';
+          $('barLoss').classList.add('hidden');
+          $('barLoss').style.width = '0%';
+          $('dotProf').className = 'dot-p';
+          $('lblProfPct').textContent = 'Прибыль';
+          $('legendProfWrap').classList.remove('loss-text');
+          $('pctCost').textContent = rawCostPct.toFixed(0) + '%';
+          $('pctTax').textContent = rawTaxPct.toFixed(0) + '%';
+          $('pctProf').textContent = margin.toFixed(0) + '%';
+        } else {
+          const totalOut = scaleCost + tax;
+          const wCost = totalOut > 0 ? (scaleCost / totalOut) * 85 : 85;
+          const wTax = totalOut > 0 ? (tax / totalOut) * 85 : 0;
+          $('barCost').style.width = wCost.toFixed(1) + '%';
+          $('barTax').style.width = wTax.toFixed(1) + '%';
+          $('barProf').style.width = '0%';
+          $('barLoss').classList.remove('hidden');
+          $('barLoss').style.width = '15%';
+          $('dotProf').className = 'dot-l';
+          $('lblProfPct').textContent = 'Убыток';
+          $('legendProfWrap').classList.add('loss-text');
+          $('pctCost').textContent = rawCostPct.toFixed(0) + '%';
+          $('pctTax').textContent = rawTaxPct.toFixed(0) + '%';
+          $('pctProf').textContent = margin.toFixed(0) + '%';
+        }
       } else {
         $('barCost').style.width = '0%'; $('barTax').style.width = '0%'; $('barProf').style.width = '0%';
+        $('barLoss').classList.add('hidden');
         $('pctCost').textContent = '0%'; $('pctTax').textContent = '0%'; $('pctProf').textContent = '0%';
       }
 
+      // 7. Honest Breakeven (includes BOTH fixedMonthly AND orderFixedTotal in month mode!)
       if (overheadOn && fixedMonthly > 0) {
-        const contribPerUnit = effPrice * (1 - pctSumRate - taxOnRevenueRate) - nonPctVarPerUnit;
-        const bep = contribPerUnit > 0 ? Math.ceil(fixedMonthly / contribPerUnit) : 0;
-        $('lblBottomMetric').textContent = 'Продаж в месяц, чтобы окупить аренду:';
+        const contribPerUnit = effPrice * (1 - pctSumRate - taxOnRevRate) - nonPctVarPerUnit;
+        const fixedPool = fixedMonthly + (isMonth ? orderFixedTotal : 0);
+        const bep = contribPerUnit > 0 ? Math.ceil(fixedPool / contribPerUnit) : 0;
+        $('lblBottomMetric').textContent = 'Продаж в месяц для выхода в ноль:';
         $('kpiBottomMetric').textContent = contribPerUnit > 0 ? bep.toLocaleString('ru-RU') + ' ' + cat.unit : 'Цена ниже себестоимости';
       } else if (isBatch) {
         $('lblBottomMetric').textContent = `Чистая прибыль с 1 ${cat.unit} в партии:`;
@@ -1005,79 +1220,78 @@ const STORAGE_KEY = 'marzha2_calc_v1';
         $('kpiBottomMetric').textContent = fmt(profit * 10);
       }
 
-      // Honest price check & stress-test
-      const denomUnit = 1 - pctSumRate - taxOnRevenueRate;
-      const minEffUnitPrice = denomUnit > 0 ? (fixedPlusNonPct / scaleQty) / denomUnit : 0;
+      // 8. Quick Price Check & Stress-Test
+      const denomUnit = 1 - pctSumRate - taxOnRevRate;
+      const minEffUnitPrice = denomUnit > 0 ? fixedCostPerUnit / denomUnit : 0;
       const revDisc10 = scaleRevenue * 0.9;
       const costDisc10 = fixedPlusNonPct + revDisc10 * pctSumRate;
       const profDisc10 = revDisc10 - costDisc10 - computeTax(revDisc10, costDisc10);
-
       const costRawUp10 = scaleCost + baseCost * 0.1 * scaleQty;
       const profRawUp10 = scaleRevenue - costRawUp10 - computeTax(scaleRevenue, costRawUp10);
 
-      $('hooks').innerHTML = basePrice > 0 && denomUnit > 0 ? `
+      $('hooks').innerHTML = effPrice > 0 && denomUnit > 0 ? `
         <strong>Быстрая проверка вашей цены</strong>
-        <p>• Красная цена (точка нуля): <b>${fmt(minEffUnitPrice)}</b> за 1 ${escHtml(cat.unit)} — ниже вы работаете в минус.</p>
-        <p>• Если сырьё вырастет на 10%: прибыль <b>${fmt(profRawUp10)}</b> (вместо ${fmt(profit)}).</p>
-        <p>• Если дадите доп. скидку −10%: прибыль <b>${fmt(profDisc10)}</b> (с пересчётом % комиссий).</p>
+        <p>• Красная цена (ноль): <b>${cat.id === 'pvd' ? fmtDec(minEffUnitPrice) : fmt(minEffUnitPrice)}</b> за 1 ${escHtml(cat.unit)}${tp.minRev ? ' (без учёта мин. 1%)' : ''}.</p>
+        <p>• Сырьё +10%: прибыль <b>${fmt(profRawUp10)}</b> · Доп. скидка −10%: <b>${fmt(profDisc10)}</b>.</p>
       ` : '';
+
+      state.lastCalc = {
+        cat, baseCost, basePrice, effPrice, scaleQty, scaleRevenue, scaleCost, tax, profit, margin, markup,
+        batchQty, batchDiscount, monthQty, fixedMonthly, overheadDivisor, overheadOn, nonPctVarPerUnit, pctSumRate, orderFixedTotal, fixedPlusNonPct
+      };
 
       if (shouldSave) saveToStorage(false);
     }
 
-    /* ==================== PREMIUM 3/4-TAB FREE EXCEL EXPORT ==================== */
+    /* ==================== PREMIUM 3/4-TAB FREE EXCEL EXPORT (AUDIT-CLEAN) ==================== */
     function exportStyledExcel() {
-      const cat = getCat();
+      if (!state.lastCalc) calc(false);
+      const c = state.lastCalc;
+      const cat = c.cat;
       const isUnit = state.calcMode === 'unit', isBatch = state.calcMode === 'batch', isMonth = state.calcMode === 'month';
       const hasRecipe = cat.arch !== 'standard' && state.recipe.length > 0;
       const isPctRec = cat.arch === 'recipe_pct';
 
-      const baseCost = Math.round(calcRecipeCost() * 100) / 100;
-      const basePrice = parseNum($('price').value, 0, 1e9);
-      const batchQty = parseNum($('batchQty').value, 1, 1e9);
-      const batchDiscount = parseNum($('batchDiscount').value, 0, 90);
-      const monthQty = parseNum($('monthQty').value, 1, 1e9);
-      const fixedMonthly = parseNum($('fixedMonthly').value, 0, 1e10);
-      const overheadDivisor = isMonth ? monthQty : parseNum($('overheadDivisor').value, 1, 1e9);
-      const overheadOn = isMonth || state.includeOverhead;
-      const scaleQty = isUnit ? 1 : (isBatch ? batchQty : monthQty);
-      const effPrice = Math.round((isBatch ? basePrice * (1 - batchDiscount / 100) : basePrice) * 100) / 100;
-      const scaleRevenue = Math.round(scaleQty * effPrice * 100) / 100;
+      // Exact unit price rounded to 2 decimals for PVD, whole rubles for others -> guarantees Qty * Price === Sum in KP!
+      const kpUnitPrice = cat.id === 'pvd' ? Math.round(c.effPrice * 100) / 100 : Math.round(c.effPrice);
+      const scaleQty = c.scaleQty;
+      const scaleRevenue = Math.round(scaleQty * kpUnitPrice * 100) / 100;
+      const baseCost = Math.round(c.baseCost * 100) / 100;
 
-      const brand = ($('brandName').value || cat.brand).trim();
-      const product = ($('productName').value || cat.product).trim();
-      const modeName = isUnit ? ('На 1 ' + cat.unit) : (isBatch ? `Партия (${batchQty} ${cat.unit}, скидка ${batchDiscount}%)` : `План на месяц (${monthQty} ${cat.unit})`);
+      const brand = safeExcelText(($('brandName').value || cat.brand).trim());
+      const product = safeExcelText(($('productName').value || cat.product).trim());
+      const modeName = isUnit ? ('На 1 ' + cat.unit) : (isBatch ? `Партия (${c.batchQty} ${cat.unit}${c.batchDiscount > 0 ? ', скидка ' + c.batchDiscount + '%' : ''})` : `План на месяц (${c.monthQty} ${cat.unit})`);
+      const pricingModeLabel = state.priceMode === 'margin'
+        ? `По целевой марже (${state.targetPct}%)`
+        : (state.priceMode === 'markup' ? `По наценке (${state.targetPct}%)` : 'Цена вручную');
 
-      const customRate = parseNum(state.customTaxRate, 0, 100) / 100;
-      let taxOnRevRate = 0;
-      if (state.taxMode === '4') taxOnRevRate = 0.04;
-      else if (state.taxMode === '6') taxOnRevRate = 0.06;
-      else if (state.taxMode === 'custom' && state.customTaxBase === 'revenue') taxOnRevRate = customRate;
+      const tp = getTaxParams();
+      const taxOnRevRate = tp.kind === 'rev' ? tp.rate : 0;
 
       function makeTaxExpr(revRef, costRef) {
         if (state.taxMode === '4') return `${revRef}*0.04`;
         if (state.taxMode === '6') return `${revRef}*0.06`;
-        if (state.taxMode === '15') return `MAX(0,${revRef}-${costRef})*0.15`;
+        if (state.taxMode === '15') return isMonth ? `MAX(${revRef}*0.01,MAX(0,${revRef}-${costRef})*0.15)` : `MAX(0,${revRef}-${costRef})*0.15`;
         return state.customTaxBase === 'profit'
-          ? `MAX(0,${revRef}-${costRef})*${customRate.toFixed(4)}`
-          : `${revRef}*${customRate.toFixed(4)}`;
+          ? `MAX(0,${revRef}-${costRef})*${tp.rate.toFixed(4)}`
+          : `${revRef}*${tp.rate.toFixed(4)}`;
       }
       function taxLabelText() {
         if (state.taxMode === '4') return 'Налог (НПД 4%)';
         if (state.taxMode === '6') return 'Налог (УСН 6%)';
-        if (state.taxMode === '15') return 'Налог (УСН 15% с прибыли)';
+        if (state.taxMode === '15') return isMonth ? 'Налог (УСН 15%, мин. 1%)' : 'Налог (УСН 15% с прибыли)';
         return `Налог (${state.customTaxRate}% ${state.customTaxBase === 'profit' ? 'с прибыли' : 'с выручки'})`;
       }
 
       const sheets = [];
       const definedNames = [];
 
-      // Optional Recipe sheet (built first so Tab 1 links to its total cell!)
+      // Optional Tab: Ваша рецептура (neutral gray total — NOT mint profit color!)
       let recTotalRow = 0;
       let recSheetXml = '';
       if (hasRecipe) {
         const sr = StyledXlsx.createSheetBuilder();
-        sr.setHeight(1, 32); sr.setHeight(2, 24); sr.setHeight(3, 10); sr.setHeight(4, 28);
+        sr.setHeight(1, 34); sr.setHeight(2, 36); sr.setHeight(3, 10); sr.setHeight(4, 28);
         sr.put(1, 1, 1, 'str', '  МАРЖА 2.0 (LITE) — ВАША РЕЦЕПТУРА: ' + product.toUpperCase(), null, [1, 5]);
         sr.put(2, 1, 2, 'str', '  Меняйте жёлтые ячейки прямо в Excel — себестоимость на первом листе «Расчёт и Сценарии» пересчитается автоматически!', null, [2, 5]);
         sr.put(4, 1, 4, 'str', 'Компонент / ингредиент');
@@ -1089,14 +1303,14 @@ const STORAGE_KEY = 'marzha2_calc_v1';
         let recSum = 0, pctSum = 0;
         state.recipe.forEach((it, idx) => {
           const r = 5 + idx;
-          sr.setHeight(r, 24);
+          sr.setHeight(r, 25);
           const safeLoss = Math.min(95, Math.max(0, Number(it.loss) || 0));
           const cVal = isPctRec
             ? Math.round((it.qty / 100) / (1 - safeLoss / 100) * it.unitPrice * 100) / 100
             : Math.round((it.qty / 1000) / (1 - safeLoss / 100) * it.unitPrice * 100) / 100;
           recSum += cVal; pctSum += it.qty;
           const fStr = isPctRec ? `IFERROR(C${r}/(1-D${r})*B${r},0)` : `IFERROR((C${r}/1000)/(1-D${r})*B${r},0)`;
-          sr.put(r, 1, 9, 'str', it.name);
+          sr.put(r, 1, 9, 'str', safeExcelText(it.name));
           sr.put(r, 2, 10, 'num', it.unitPrice);
           sr.put(r, 3, isPctRec ? 12 : 11, 'num', isPctRec ? (it.qty / 100) : it.qty);
           sr.put(r, 4, 12, 'num', safeLoss / 100);
@@ -1111,158 +1325,142 @@ const STORAGE_KEY = 'marzha2_calc_v1';
         } else {
           sr.put(recTotalRow, 3, 13, 'str', 'Автосвязь с 1-м листом →', null, [recTotalRow, 4]);
         }
-        sr.put(recTotalRow, 5, 19, 'formula', `SUM(E5:E${recTotalRow - 1})`, Math.round(recSum * 100) / 100);
+        sr.put(recTotalRow, 5, 15, 'formula', `SUM(E5:E${recTotalRow - 1})`, Math.round(recSum * 100) / 100);
 
-        sr.setHeight(recTotalRow + 2, 34);
-        sr.put(recTotalRow + 2, 1, 21, 'str', 'В полной PRO-системе «Маржа 2.0» (7 листов) вы ведёте единую «Базу сырья» и десятки техкарт сразу: поменяли цену 1 компонента — пересчитался весь ассортимент!', null, [recTotalRow + 2, 5]);
-        recSheetXml = sr.toXml([36, 18, 16, 15, 22], { tab: 'D97706' });
+        sr.setHeight(recTotalRow + 2, 36);
+        sr.put(recTotalRow + 2, 1, 21, 'str', 'В полной PRO-системе «Маржа 2.0» (7 листов) вы ведёте единую «Базу сырья» и до 150 позиций сразу: поменяли цену 1 компонента — пересчитался весь прайс!', null, [recTotalRow + 2, 5]);
+        recSheetXml = sr.toXml([38, 18, 16, 15, 22], { tab: 'D97706', grid: false });
       }
 
-      /* ===== TAB 1: 💰 Расчёт и Сценарии ===== */
+      /* ===== TAB 1: 💰 Расчёт и Сценарии (no gridlines, Math.max heights, no single-cell merges!) ===== */
       const s1 = StyledXlsx.createSheetBuilder();
       s1.setHeight(1, 34); s1.setHeight(2, 24); s1.setHeight(3, 10); s1.setHeight(4, 26);
-      s1.put(1, 1, 1, 'str', '  МАРЖА 2.0 — ВАШ РАСЧЁТ СЕБЕСТОИМОСТИ И СЦЕНАРИИ ПРИБЫЛИ', null, [1, 7]);
-      s1.put(2, 1, 2, 'str', '  Жёлтые ячейки — меняйте цифры прямо в Excel   |   Серые — живые формулы   |   Мятные — ваша чистая прибыль', null, [2, 7]);
+      s1.put(1, 1, 1, 'str', '  МАРЖА 2.0 — РАСЧЁТ СЕБЕСТОИМОСТИ, МАРЖИ И СЦЕНАРИЕВ', null, [1, 7]);
+      s1.put(2, 1, 2, 'str', '  Жёлтые ячейки — ваш ввод   |   Серые — живые формулы   |   Мятные — чистая прибыль', null, [2, 7]);
 
-      // Left side: 1. Parameters
       s1.put(4, 1, 3, 'str', '1. ПАРАМЕТРЫ ВАШЕГО РАСЧЁТА', null, [4, 3]);
-      [5,6,7,8,9,10,11].forEach(r => s1.setHeight(r, 23));
+      [5,6,7,8,9,10,11,12].forEach(r => s1.setHeight(r, 24));
       s1.put(5, 1, 7, 'str', 'Компания / мастерская'); s1.put(5, 2, 9, 'str', brand, null, [5, 3]);
       s1.put(6, 1, 7, 'str', 'Товар / услуга'); s1.put(6, 2, 9, 'str', product, null, [6, 3]);
-      s1.put(7, 1, 7, 'str', 'Режим расчёта'); s1.put(7, 2, 13, 'str', modeName, null, [7, 3]);
+      s1.put(7, 1, 7, 'str', 'Режим и ценообразование'); s1.put(7, 2, 13, 'str', modeName + ' · ' + pricingModeLabel, null, [7, 3]);
       s1.put(8, 1, 8, 'str', 'Количество в смете (' + cat.unit + ')'); s1.put(8, 2, 11, 'num', scaleQty, null, [8, 3]);
-      s1.put(9, 1, 8, 'str', 'Цена продажи за 1 ' + cat.unit); s1.put(9, 2, 10, 'num', effPrice, null, [9, 3]);
-      s1.put(10, 1, 8, 'str', hasRecipe ? 'Сырьё на 1 ' + cat.unit + ' (из рецептуры)' : 'Сырьё / закупка на 1 ' + cat.unit);
-      if (hasRecipe) s1.put(10, 2, 14, 'formula', `'🧪 Ваша рецептура'!E${recTotalRow}`, baseCost, [10, 3]);
-      else s1.put(10, 2, 10, 'num', baseCost, null, [10, 3]);
-      s1.put(11, 1, 8, 'str', 'Выручка итого по смете'); s1.put(11, 2, 17, 'formula', 'B8*B9', scaleRevenue, [11, 3]);
+      s1.put(9, 1, 8, 'str', 'Цена продажи за 1 ' + cat.unit + ' (₽)'); s1.put(9, 2, 10, 'num', kpUnitPrice, null, [9, 3]);
+      s1.put(10, 1, 7, 'str', hasRecipe ? 'Сырьё по рецептуре (₽ / ' + cat.unit + ')' : 'Сырьё / закупка за 1 ' + cat.unit + ' (₽)');
+      if (hasRecipe) {
+        s1.put(10, 2, 15, 'formula', `'Ваша рецептура'!E${recTotalRow}`, baseCost, [10, 3]);
+      } else {
+        s1.put(10, 2, 10, 'num', baseCost, null, [10, 3]);
+      }
+      s1.put(11, 1, 8, 'str', 'ВЫРУЧКА ИТОГО (₽)'); s1.put(11, 2, 17, 'formula', 'B8*B9', scaleRevenue, [11, 3]);
 
-      // Left side: 2. Expenses split cleanly into Non-Percent vs Percent-of-Price for 100% HONEST discount matrix!
+      // Left side: 2. Expenses (clean white labels, yellow inputs, explicit units!)
       s1.setHeight(13, 26); s1.setHeight(14, 24);
-      s1.put(13, 1, 3, 'str', '2. ДЕТАЛИЗАЦИЯ РАСХОДОВ', null, [13, 3]);
-      s1.put(14, 1, 4, 'str', 'Статья расхода');
-      s1.put(14, 2, 4, 'str', 'Ставка / 1 ед.');
-      s1.put(14, 3, 5, 'str', 'Итого на объём');
+      s1.put(13, 1, 3, 'str', '2. РАСХОДЫ И СЕБЕСТОИМОСТЬ', null, [13, 3]);
+      s1.put(14, 1, 5, 'str', 'Статья расхода');
+      s1.put(14, 2, 4, 'str', 'Ставка / база');
+      s1.put(14, 3, 5, 'str', 'Итого (₽)');
 
       let rCur = 15;
-      const nonPctRows = [];
-      const pctRows = [];
-      let nonPctSumVal = 0;
-      let pctSumRate = 0;
+      s1.setHeight(rCur, 24);
+      const baseTotal = Math.round(baseCost * scaleQty * 100) / 100;
+      s1.put(rCur, 1, 7, 'str', 'Сырьё / закупка (база)');
+      s1.put(rCur, 2, hasRecipe ? 15 : 14, 'formula', 'B10', baseCost);
+      s1.put(rCur, 3, 14, 'formula', 'B10*B8', baseTotal);
 
-      // Row 15: Direct raw material
-      const baseTotal = Math.round(scaleQty * baseCost * 100) / 100;
-      nonPctSumVal += baseTotal;
-      nonPctRows.push(rCur);
-      s1.setHeight(rCur, 23);
-      s1.put(rCur, 1, 7, 'str', 'Прямое сырьё / закупка');
-      s1.put(rCur, 2, 14, 'formula', 'B10', baseCost);
-      s1.put(rCur, 3, 14, 'formula', `B8*B${rCur}`, baseTotal);
-      rCur++;
+      const nonPctRefs = ['C15'];
+      const pctRateRefs = [];
+      let nonPctSumVal = baseTotal;
+      let pctSumRate = 0;
 
       state.extras.forEach(ex => {
         if (!ex.on) return;
         if (ex.type === 'order' && isUnit) return;
-        s1.setHeight(rCur, 23);
-        s1.put(rCur, 1, 9, 'str', ex.name);
-        if (ex.type === 'unit') {
-          const val = Math.round(ex.val * scaleQty * 100) / 100;
-          nonPctSumVal += val; nonPctRows.push(rCur);
-          s1.put(rCur, 2, 10, 'num', ex.val);
-          s1.put(rCur, 3, 14, 'formula', `B8*B${rCur}`, val);
-        } else if (ex.type === 'pct') {
-          const val = Math.round(scaleRevenue * (ex.val / 100) * 100) / 100;
-          pctSumRate += ex.val / 100; pctRows.push(rCur);
-          s1.put(rCur, 2, 12, 'num', ex.val / 100);
-          s1.put(rCur, 3, 14, 'formula', `B11*B${rCur}`, val);
-        } else {
-          const val = Math.round(ex.val * 100) / 100;
-          nonPctSumVal += val; nonPctRows.push(rCur);
-          s1.put(rCur, 2, 10, 'num', ex.val);
-          s1.put(rCur, 3, 14, 'formula', `B${rCur}`, val);
-        }
         rCur++;
+        s1.setHeight(rCur, 24);
+        const exLabel = ex.type === 'order' ? safeExcelText(ex.name) + ' (фикс)' : safeExcelText(ex.name);
+        s1.put(rCur, 1, 7, 'str', exLabel);
+        if (ex.type === 'unit') {
+          const valTot = Math.round(ex.val * scaleQty * 100) / 100;
+          s1.put(rCur, 2, 10, 'num', ex.val);
+          s1.put(rCur, 3, 14, 'formula', `B${rCur}*B8`, valTot);
+          nonPctRefs.push(`C${rCur}`);
+          nonPctSumVal += valTot;
+        } else if (ex.type === 'pct') {
+          const rDec = ex.val / 100;
+          const valTot = Math.round(scaleRevenue * rDec * 100) / 100;
+          s1.put(rCur, 2, 12, 'num', rDec);
+          s1.put(rCur, 3, 14, 'formula', `B11*B${rCur}`, valTot);
+          pctRateRefs.push(`B${rCur}`);
+          pctSumRate += rDec;
+        } else {
+          s1.put(rCur, 2, 10, 'num', ex.val);
+          s1.put(rCur, 3, 14, 'formula', `B${rCur}`, ex.val);
+          nonPctRefs.push(`C${rCur}`);
+          nonPctSumVal += ex.val;
+        }
       });
 
-      if (overheadOn && fixedMonthly > 0) {
-        const ohVal = Math.round((isMonth ? fixedMonthly : (fixedMonthly / overheadDivisor) * scaleQty) * 100) / 100;
-        nonPctSumVal += ohVal; nonPctRows.push(rCur);
-        s1.setHeight(rCur, 23);
-        s1.put(rCur, 1, 9, 'str', 'Доля аренды и рекламы (пост. расходы)');
-        s1.put(rCur, 2, 10, 'num', ohVal);
-        s1.put(rCur, 3, 14, 'formula', `B${rCur}`, ohVal);
+      if (c.overheadOn && c.fixedMonthly > 0) {
         rCur++;
+        s1.setHeight(rCur, 24);
+        const ovScale = Math.round((isMonth ? c.fixedMonthly : (c.fixedMonthly / c.overheadDivisor) * scaleQty) * 100) / 100;
+        s1.put(rCur, 1, 7, 'str', isMonth ? 'Постоянные расходы (месяц)' : 'Доля аренды и рекламы (пост.)');
+        s1.put(rCur, 2, 10, 'num', ovScale);
+        s1.put(rCur, 3, 14, 'formula', `B${rCur}`, ovScale);
+        nonPctRefs.push(`C${rCur}`);
+        nonPctSumVal += ovScale;
       }
 
-      const expEndRow = rCur - 1;
-      const totCostRow = rCur;
-      const pctCostVal = Math.round(scaleRevenue * pctSumRate * 100) / 100;
-      const totalCostNum = Math.round((nonPctSumVal + pctCostVal) * 100) / 100;
-      s1.setHeight(totCostRow, 25);
-      s1.put(totCostRow, 1, 8, 'str', 'ИТОГО СЕБЕСТОИМОСТЬ', null, [totCostRow, 2]);
-      s1.put(totCostRow, 3, 17, 'formula', `SUM(C15:C${expEndRow})`, totalCostNum);
+      const lastExpRow = rCur;
+      const totCostRow = lastExpRow + 1;
+      const totalCostNum = Math.round((nonPctSumVal + scaleRevenue * pctSumRate) * 100) / 100;
+      s1.setHeight(totCostRow, 26);
+      s1.put(totCostRow, 1, 8, 'str', 'ИТОГО СЕБЕСТОИМОСТЬ (₽)', null, [totCostRow, 2]);
+      s1.put(totCostRow, 3, 17, 'formula', `SUM(C15:C${lastExpRow})`, totalCostNum);
 
-      // Build exact formula expressions for non-percent costs and sum of % rates
-      const nonPctExpr = nonPctRows.length ? '(' + nonPctRows.map(rr => `C${rr}`).join('+') + ')' : '0';
-      const pctRateExpr = pctRows.length ? '(' + pctRows.map(rr => `B${rr}`).join('+') + ')' : '0';
-
-      // Left side: 3. Financial summary
-      const finHeadRow = totCostRow + 2;
-      s1.setHeight(finHeadRow, 26);
-      s1.put(finHeadRow, 1, 6, 'str', '3. ФИНАНСОВЫЙ ИТОГ (ЖИВЫЕ ФОРМУЛЫ)', null, [finHeadRow, 3]);
-
-      const taxRow = finHeadRow + 1;
-      const taxF = makeTaxExpr('B11', `C${totCostRow}`);
+      // Left side: 3. Financial Summary
+      const finHdr = totCostRow + 2;
+      const taxRow = finHdr + 1;
+      const profRow = finHdr + 2;
+      const margRow = finHdr + 3;
+      const mkupRow = finHdr + 4;
       const taxNum = Math.round(computeTax(scaleRevenue, totalCostNum) * 100) / 100;
-      s1.setHeight(taxRow, 23);
-      s1.put(taxRow, 1, 7, 'str', taxLabelText(), null, [taxRow, 2]);
-      s1.put(taxRow, 3, 14, 'formula', taxF, taxNum);
-
-      const profRow = taxRow + 1;
       const profNum = Math.round((scaleRevenue - totalCostNum - taxNum) * 100) / 100;
-      s1.setHeight(profRow, 30);
-      s1.put(profRow, 1, 8, 'str', 'ЧИСТАЯ ПРИБЫЛЬ ИТОГО', null, [profRow, 2]);
-      s1.put(profRow, 3, profNum < 0 ? 25 : 19, 'formula', `B11-C${totCostRow}-C${taxRow}`, profNum);
-
-      const uCostRow = profRow + 1;
-      s1.setHeight(uCostRow, 23);
-      s1.put(uCostRow, 1, 7, 'str', 'Полная себестоимость 1 ' + cat.unit, null, [uCostRow, 2]);
-      s1.put(uCostRow, 3, 14, 'formula', `IFERROR(C${totCostRow}/B8,0)`, Math.round((totalCostNum / scaleQty) * 100) / 100);
-
-      const uProfRow = uCostRow + 1;
-      s1.setHeight(uProfRow, 23);
-      s1.put(uProfRow, 1, 7, 'str', 'Чистая прибыль с 1 ' + cat.unit, null, [uProfRow, 2]);
-      s1.put(uProfRow, 3, 18, 'formula', `IFERROR(C${profRow}/B8,0)`, Math.round((profNum / scaleQty) * 100) / 100);
-
-      const margRow = uProfRow + 1;
       const margNum = scaleRevenue > 0 ? Math.round((profNum / scaleRevenue) * 10000) / 10000 : 0;
-      s1.setHeight(margRow, 23);
-      s1.put(margRow, 1, 7, 'str', 'Доля прибыли (маржа %)', null, [margRow, 2]);
-      s1.put(margRow, 3, 16, 'formula', `IFERROR(C${profRow}/B11,0)`, margNum);
-
-      const mkupRow = margRow + 1;
       const mkupNum = totalCostNum > 0 ? Math.round(((scaleRevenue - totalCostNum) / totalCostNum) * 10000) / 10000 : 0;
-      s1.setHeight(mkupRow, 23);
+
+      s1.setHeight(finHdr, 26); s1.setHeight(taxRow, 24); s1.setHeight(profRow, 32); s1.setHeight(margRow, 24); s1.setHeight(mkupRow, 24);
+      s1.put(finHdr, 1, 3, 'str', '3. ФИНАНСОВЫЙ ИТОГ', null, [finHdr, 3]);
+      s1.put(taxRow, 1, 7, 'str', taxLabelText(), null, [taxRow, 2]);
+      s1.put(taxRow, 3, 14, 'formula', makeTaxExpr('B11', `C${totCostRow}`), taxNum);
+      s1.put(profRow, 1, 8, 'str', 'ЧИСТАЯ ПРИБЫЛЬ ИТОГО (₽)', null, [profRow, 2]);
+      s1.put(profRow, 3, profNum < 0 ? 25 : 19, 'formula', `B11-C${totCostRow}-C${taxRow}`, profNum);
+      s1.put(margRow, 1, 7, 'str', 'Чистая маржа (%)', null, [margRow, 2]);
+      s1.put(margRow, 3, 16, 'formula', `IFERROR(C${profRow}/B11,0)`, margNum);
       s1.put(mkupRow, 1, 7, 'str', 'Наценка на себестоимость (%)', null, [mkupRow, 2]);
       s1.put(mkupRow, 3, 16, 'formula', `IFERROR((B11-C${totCostRow})/C${totCostRow},0)`, mkupNum);
 
-      // Right side (E:G): 1. Health & Red Price
+      // Right side (E:G): 4. Health & Red Price (NO single-cell merges!)
+      const nonPctExpr = `(${nonPctRefs.join('+')})`;
+      const pctRateExpr = pctRateRefs.length ? `(${pctRateRefs.join('+')})` : '0';
+
       s1.put(4, 5, 3, 'str', '4. ДИАГНОСТИКА ЦЕНЫ И МАРЖИ', null, [4, 7]);
-      const healthText = profNum < 0 ? '🔴 Убыток — поднимите цену!' : (margNum >= 0.25 ? '🟢 Отличная маржа (≥ 25%)' : (margNum >= 0.12 ? '🟡 Средняя маржа (12–25%)' : '🔴 Опасно низкая (< 12%)'));
-      s1.put(5, 5, 7, 'str', 'Статус прибыльности', null, [5, 5]);
-      s1.put(5, 6, 20, 'formula', `IF(C${profRow}<0,"🔴 Убыток — поднимите цену!",IF(C${margRow}>=0.25,"🟢 Отличная маржа (≥ 25%)",IF(C${margRow}>=0.12,"🟡 Средняя маржа (12–25%)","🔴 Опасно низкая (< 12%)")))`, healthText, [5, 7]);
+      s1.setHeight(5, 26); s1.setHeight(6, 30); s1.setHeight(7, 26);
+      const healthText = profNum < 0 ? 'УБЫТОК — поднимите цену!' : (margNum >= 0.25 ? 'Отличная маржа (≥ 25%)' : (margNum >= 0.12 ? 'Средняя маржа (12–25%)' : 'Опасно низкая (< 12%)'));
+      s1.put(5, 5, 7, 'str', 'Статус прибыльности');
+      s1.put(5, 6, profNum < 0 ? 25 : 20, 'formula', `IF(C${profRow}<0,"УБЫТОК — поднимите цену!",IF(C${margRow}>=0.25,"Отличная маржа (≥ 25%)",IF(C${margRow}>=0.12,"Средняя маржа (12–25%)","Опасно низкая (< 12%)")))`, healthText, [5, 7]);
 
       const denomBe = 1 - pctSumRate - taxOnRevRate;
       const minPriceNum = denomBe > 0 ? Math.round(((nonPctSumVal / scaleQty) / denomBe) * 100) / 100 : 0;
-      const minPriceFormula = `IFERROR((${nonPctExpr}/B8)/(1-${pctRateExpr}-${taxOnRevRate.toFixed(4)}),0)`;
-      s1.put(6, 5, 7, 'str', '«Красная цена» (точка нуля за 1 ед.)', null, [6, 5]);
+      const minPriceFormula = `IF((1-${pctRateExpr}-${taxOnRevRate.toFixed(4)})<=0,0,IFERROR((${nonPctExpr}/B8)/(1-${pctRateExpr}-${taxOnRevRate.toFixed(4)}),0))`;
+      s1.put(6, 5, 7, 'str', '«Красная цена» (ноль за 1 ед.)');
       s1.put(6, 6, 25, 'formula', minPriceFormula, minPriceNum, [6, 7]);
 
-      s1.put(7, 5, 7, 'str', 'Запас прочности от цены (%)', null, [7, 5]);
-      const safetyNum = effPrice > 0 ? Math.round(((effPrice - minPriceNum) / effPrice) * 10000) / 10000 : 0;
+      s1.put(7, 5, 7, 'str', 'Запас прочности цены (%)');
+      const safetyNum = kpUnitPrice > 0 ? Math.round(((kpUnitPrice - minPriceNum) / kpUnitPrice) * 10000) / 10000 : 0;
       s1.put(7, 6, 16, 'formula', 'IFERROR((B9-F6)/B9,0)', safetyNum, [7, 7]);
 
-      // Right side: 2. HONEST Matrix of Discounts & Price Increase (recalculates % fees AND tax!)
+      // Right side: 5. Honest Matrix of Discounts
       s1.setHeight(9, 26); s1.setHeight(10, 24);
       s1.put(9, 5, 3, 'str', '5. ЧЕСТНАЯ МАТРИЦА ЦЕН И СКИДОК (с пересчётом % комиссий)', null, [9, 7]);
       s1.put(10, 5, 5, 'str', 'Сценарий цены');
@@ -1277,20 +1475,19 @@ const STORAGE_KEY = 'marzha2_calc_v1';
         [15, 'Повышение цены +10%', 1.1]
       ];
       scenarios.forEach(([rr, lbl, mult]) => {
-        s1.setHeight(rr, 23);
+        s1.setHeight(rr, 24);
         const revRef = `F${rr}`;
-        const revF = `B11*${mult}`;
         const revVal = Math.round(scaleRevenue * mult * 100) / 100;
         const costF = `(${nonPctExpr}+${revRef}*${pctRateExpr})`;
         const costVal = nonPctSumVal + revVal * pctSumRate;
         const tF = makeTaxExpr(revRef, costF);
         const profVal = Math.round((revVal - costVal - computeTax(revVal, costVal)) * 100) / 100;
         s1.put(rr, 5, mult === 1.0 ? 8 : 7, 'str', lbl);
-        s1.put(rr, 6, 14, 'formula', revF, revVal);
+        s1.put(rr, 6, 14, 'formula', `B11*${mult}`, revVal);
         s1.put(rr, 7, profVal < 0 ? 25 : 18, 'formula', `${revRef}-${costF}-${tF}`, profVal);
       });
 
-      // Right side: 3. Raw Material Stress Test
+      // Right side: 6. Raw Material Stress Test
       s1.setHeight(17, 26); s1.setHeight(18, 24);
       s1.put(17, 5, 3, 'str', '6. СТРЕСС-ТЕСТ: ЕСЛИ СЫРЬЁ ПОДОРОЖАЕТ', null, [17, 7]);
       s1.put(18, 5, 5, 'str', 'Рост закупки / сырья');
@@ -1298,165 +1495,153 @@ const STORAGE_KEY = 'marzha2_calc_v1';
       s1.put(18, 7, 6, 'str', 'Прибыль останется');
 
       [[19, 'Сырьё вырастет на +10%', 0.1], [20, 'Сырьё вырастет на +20%', 0.2]].forEach(([rr, lbl, inc]) => {
-        s1.setHeight(rr, 23);
-        const deltaF = `C15*${inc}`;
+        s1.setHeight(rr, 24);
         const deltaVal = Math.round(baseTotal * inc * 100) / 100;
         const newCostF = `(C${totCostRow}+F${rr})`;
         const newCostVal = totalCostNum + deltaVal;
         const tF = makeTaxExpr('B11', newCostF);
         const pVal = Math.round((scaleRevenue - newCostVal - computeTax(scaleRevenue, newCostVal)) * 100) / 100;
         s1.put(rr, 5, 7, 'str', lbl);
-        s1.put(rr, 6, 14, 'formula', deltaF, deltaVal);
+        s1.put(rr, 6, 14, 'formula', `C15*${inc}`, deltaVal);
         s1.put(rr, 7, pVal < 0 ? 25 : 18, 'formula', `B11-${newCostF}-${tF}`, pVal);
       });
 
-      // Right side: Navigation cards (generous heights, zero clipped text!)
-      s1.setHeight(22, 26); s1.setHeight(23, 34); s1.setHeight(24, 34); s1.setHeight(25, 28);
+      // Navigation cards (includes Recipe tab mention if 4 tabs!)
+      s1.setHeight(22, 26); s1.setHeight(23, 40); s1.setHeight(24, 40); s1.setHeight(25, 28);
       s1.put(22, 5, 3, 'str', 'НАВИГАЦИЯ ПО КНИГЕ «МАРЖА 2.0»', null, [22, 7]);
-      s1.put(23, 5, 21, 'str', '📄 Вкладка «Смета для клиента (А4)» — готовый бланк КП без вашей себестоимости. Можно сразу сохранить в PDF и отправить заказчику!', null, [23, 7]);
-      s1.put(24, 5, 21, 'str', '🚀 Вкладка «Что внутри PRO» — сравнение с полной версией (6–7 листов), живой пример План-Факта и все 5 бизнес-моделей.', null, [24, 7]);
+      s1.put(23, 5, 21, 'str', (hasRecipe ? 'Вкладки «Ваша рецептура» и «Смета для клиента (А4)» — живой рецепт и чистый печатный бланк КП без вашей себестоимости.' : 'Вкладка «Смета для клиента (А4)» — чистый печатный бланк КП без вашей себестоимости. Сохраняйте в PDF и отправляйте заказчику!'), null, [23, 7]);
+      s1.put(24, 5, 21, 'str', 'Вкладка «Что внутри PRO» — сравнение с полной версией (до 150 позиций, цена от маржи % построчно, План-Факт на 200 заказов).', null, [24, 7]);
       s1.put(25, 5, 20, 'str', '1 модель PRO: 990 ₽   |   Все 5 моделей (ALL-IN): 2 490 ₽', null, [25, 7]);
 
-      if (SITE_URL) {
-        s1.setHeight(27, 26);
-        s1.put(27, 5, 21, 'str', 'Открыть полную версию на сайте: ' + SITE_URL + '?niche=' + cat.id, null, [27, 7]);
-      }
-
-      sheets.push({ name: '💰 Расчёт и Сценарии', xml: s1.toXml([36, 17, 18, 3, 30, 17, 19], { tab: '065F46' }) });
+      sheets.push({ name: 'Расчёт и Сценарии', xml: s1.toXml([36, 17, 18, 3, 30, 17, 19], { tab: '065F46', grid: false }) });
 
       if (hasRecipe) {
-        sheets.push({ name: '🧪 Ваша рецептура', xml: recSheetXml });
+        sheets.push({ name: 'Ваша рецептура', xml: recSheetXml });
       }
 
-      /* ===== TAB 2 (or 3): 📄 Смета для клиента (А4) — STYLISH COLORED MULTI-ROW KP ===== */
+      /* ===== TAB 2 (or 3): Смета для клиента (А4) — 100% CLEAN CLIENT PRINT AREA ===== */
       const sk = StyledXlsx.createSheetBuilder();
-      const kpIdx = sheets.length; // 0-based index for Print_Area
+      const kpIdx = sheets.length;
       const todayStr = new Date().toLocaleDateString('ru-RU');
-      sk.setHeight(1, 38); sk.setHeight(2, 26); sk.setHeight(3, 10);
-      sk.setHeight(4, 26); sk.setHeight(5, 26); sk.setHeight(6, 28); sk.setHeight(7, 28); sk.setHeight(8, 28); sk.setHeight(9, 10);
+      sk.setHeight(1, 38); sk.setHeight(2, 24); sk.setHeight(3, 10);
+      sk.setHeight(4, 26); sk.setHeight(5, 28); sk.setHeight(6, 34); sk.setHeight(7, 34); sk.setHeight(8, 34); sk.setHeight(9, 10);
       sk.setHeight(10, 30); sk.setHeight(11, 28); sk.setHeight(12, 25); sk.setHeight(13, 25); sk.setHeight(14, 25); sk.setHeight(15, 25);
-      sk.setHeight(16, 25); sk.setHeight(17, 28); sk.setHeight(18, 34); sk.setHeight(19, 12);
-      sk.setHeight(20, 26); sk.setHeight(21, 24); sk.setHeight(22, 24); sk.setHeight(23, 24); sk.setHeight(24, 24);
-      sk.setHeight(25, 12); sk.setHeight(26, 28); sk.setHeight(27, 12); sk.setHeight(28, 56);
+      sk.setHeight(16, 26); sk.setHeight(17, 30); sk.setHeight(18, 34); sk.setHeight(19, 12);
+      sk.setHeight(20, 26); sk.setHeight(21, 25); sk.setHeight(22, 25); sk.setHeight(23, 25); sk.setHeight(24, 25);
+      sk.setHeight(25, 12); sk.setHeight(26, 28); sk.setHeight(27, 12); sk.setHeight(28, 76);
 
-      // Branded dark banner with emerald bottom accent
-      sk.put(1, 1, 26, 'str', '  📄 КОММЕРЧЕСКОЕ ПРЕДЛОЖЕНИЕ И СМЕТА', null, [1, 6]);
-      sk.put(2, 1, 2, 'str', '  Готовый печатный бланк А4 · Ваша себестоимость и прибыль скрыты от клиента · Жёлтые поля можно дополнять прямо в Excel', null, [2, 6]);
+      // Clean client-facing banner (NO internal seller hints inside Print_Area A1:F26!)
+      sk.put(1, 1, 26, 'str', '  КОММЕРЧЕСКОЕ ПРЕДЛОЖЕНИЕ И СМЕТА', null, [1, 6]);
+      sk.put(2, 1, 2, 'formula', `"  Поставщик: "&'Расчёт и Сценарии'!B5&"   |   Дата: ${todayStr}"`, `  Поставщик: ${brand}   |   Дата: ${todayStr}`, [2, 6]);
 
-      // Two color-framed header blocks: Supplier (Emerald) | Client & Order (Slate + Amber)
-      sk.put(4, 1, 30, 'str', '1. ИСПОЛНИТЕЛЬ / ПРОДАВЕЦ', null, [4, 3]);
-      sk.put(4, 4, 3, 'str', '2. ЗАКАЗЧИК И ПАРАМЕТРЫ КП', null, [4, 6]);
+      sk.put(4, 1, 30, 'str', '1. ИСПОЛНИТЕЛЬ', null, [4, 3]);
+      sk.put(4, 4, 3, 'str', '2. ЗАКАЗЧИК И ПАРАМЕТРЫ', null, [4, 6]);
 
-      sk.put(5, 1, 27, 'str', 'Компания / мастер:', null, [5, 2]);
-      sk.put(5, 3, 31, 'formula', `'💰 Расчёт и Сценарии'!B5`, brand);
+      sk.put(5, 1, 34, 'str', 'Компания / мастер:', null, [5, 2]);
+      sk.put(5, 3, 8, 'formula', `'Расчёт и Сценарии'!B5`, brand);
       sk.put(5, 4, 34, 'str', 'Клиент / компания:');
-      sk.put(5, 5, 9, 'str', 'Введите имя или компанию клиента', null, [5, 6]);
+      sk.put(5, 5, 9, 'str', 'Укажите имя или компанию клиента', null, [5, 6]);
 
-      sk.put(6, 1, 27, 'str', 'Телефон / мессенджер:', null, [6, 2]);
-      sk.put(6, 3, 9, 'str', '+7 (999) 000-00-00 | Telegram');
+      sk.put(6, 1, 34, 'str', 'Телефон / мессенджер:', null, [6, 2]);
+      sk.put(6, 3, 9, 'str', '+7 (999) 000-00-00');
       sk.put(6, 4, 34, 'str', 'Дата и номер КП:');
       sk.put(6, 5, 9, 'str', todayStr);
       sk.put(6, 6, 9, 'str', '№ КП-001');
 
-      sk.put(7, 1, 27, 'str', 'ИНН / статус:', null, [7, 2]);
-      sk.put(7, 3, 9, 'str', 'Самозанятый / ИП (укажите ИНН)');
+      sk.put(7, 1, 34, 'str', 'ИНН / реквизиты:', null, [7, 2]);
+      sk.put(7, 3, 9, 'str', 'Самозанятый / ИП (ИНН)');
       sk.put(7, 4, 34, 'str', 'Срок действия КП:');
       sk.put(7, 5, 9, 'str', '14 календарных дней', null, [7, 6]);
 
-      sk.put(8, 1, 27, 'str', 'Формат расчёта:', null, [8, 2]);
-      sk.put(8, 3, 13, 'formula', `'💰 Расчёт и Сценарии'!B7`, modeName);
-      sk.put(8, 4, 34, 'str', 'Примечание к заказу:');
-      sk.put(8, 5, 9, 'str', 'Индивидуальный расчёт под запрос', null, [8, 6]);
+      sk.put(8, 1, 34, 'str', 'Формат заказа:', null, [8, 2]);
+      sk.put(8, 3, 13, 'str', modeName);
+      sk.put(8, 4, 34, 'str', 'Примечание:');
+      sk.put(8, 5, 9, 'str', 'Индивидуальный расчёт', null, [8, 6]);
 
-      // 5-row Specification Table (Row 1 auto-linked + 4 editable rows!)
+      // Clean client table headers
       sk.put(10, 1, 5, 'str', '№');
-      sk.put(10, 2, 5, 'str', 'Наименование товара / услуги (строки 2–5 можно дописать вручную)', null, [10, 3]);
-      sk.put(10, 4, 4, 'str', 'Кол-во (' + cat.unit + ')');
-      sk.put(10, 5, 4, 'str', 'Цена за 1 ' + cat.unit);
+      sk.put(10, 2, 5, 'str', 'Наименование товара / услуги', null, [10, 3]);
+      sk.put(10, 4, 5, 'str', 'Кол-во (' + cat.unit + ')');
+      sk.put(10, 5, 5, 'str', 'Цена за 1 ' + cat.unit);
       sk.put(10, 6, 6, 'str', 'Сумма (₽)');
 
-      // Row 11: Main product linked live to Tab 1 (mint highlight + emerald border)
-      sk.put(11, 1, 32, 'num', 1);
-      sk.put(11, 2, 31, 'formula', `'💰 Расчёт и Сценарии'!B6`, product, [11, 3]);
-      sk.put(11, 4, 32, 'formula', `'💰 Расчёт и Сценарии'!B8`, scaleQty);
-      sk.put(11, 5, 33, 'formula', `'💰 Расчёт и Сценарии'!B9`, effPrice);
-      sk.put(11, 6, 18, 'formula', 'IF(B11="","",D11*E11)', scaleRevenue);
+      const kpPriceStyle = cat.id === 'pvd' ? 15 : 14;
+      sk.put(11, 1, 24, 'num', 1);
+      sk.put(11, 2, 8, 'formula', `'Расчёт и Сценарии'!B6`, product, [11, 3]);
+      sk.put(11, 4, 24, 'formula', `'Расчёт и Сценарии'!B8`, scaleQty);
+      sk.put(11, 5, kpPriceStyle, 'formula', `'Расчёт и Сценарии'!B9`, kpUnitPrice);
+      sk.put(11, 6, 17, 'formula', 'IF(B11="","",D11*E11)', scaleRevenue);
 
-      // Rows 12–15: 4 extra editable yellow rows with live auto-number & auto-sum formulas!
       [12, 13, 14, 15].forEach((rr, idx) => {
         const posNum = idx + 2;
-        sk.put(rr, 1, 24, 'formula', `IF(B${rr}="","",${posNum})`, '');
+        sk.put(rr, 1, 23, 'formula', `IF(B${rr}="","",${posNum})`, '');
         sk.put(rr, 2, 9, 'str', '', null, [rr, 3]);
         sk.put(rr, 4, 35, 'str', '');
         sk.put(rr, 5, 10, 'str', '');
         sk.put(rr, 6, 14, 'formula', `IF(B${rr}="","",IFERROR(D${rr}*E${rr},0))`, '');
       });
 
-      // Totals block with colored borders & live extra discount %
-      sk.put(16, 1, 34, 'str', 'Подытог по всем позициям сметы:', null, [16, 5]);
+      sk.put(16, 1, 34, 'str', 'Подытог по позициям:', null, [16, 5]);
       sk.put(16, 6, 17, 'formula', 'SUM(F11:F15)', scaleRevenue);
 
-      sk.put(17, 1, 27, 'str', isBatch && batchDiscount > 0 ? `Доп. скидка на всё КП (в строке 1 уже учтена скидка партии ${batchDiscount}%) — укажите % справа:` : 'Скидка клиенту на всё КП (введите % в жёлтой ячейке справа):', null, [17, 4]);
+      sk.put(17, 1, 34, 'str', 'Дополнительная скидка на КП (%):', null, [17, 4]);
       sk.put(17, 5, 12, 'num', 0);
       sk.put(17, 6, 14, 'formula', 'F16*E17', 0);
 
-      sk.put(18, 1, 29, 'str', '  ИТОГО К ОПЛАТЕ ПО СМЕТЕ:', null, [18, 5]);
+      sk.put(18, 1, 29, 'str', '  ИТОГО К ОПЛАТЕ:', null, [18, 5]);
       sk.put(18, 6, 28, 'formula', 'F16-F17', scaleRevenue);
 
-      // Section 3: Colored Terms & Conditions block
-      sk.put(20, 1, 30, 'str', '3. УСЛОВИЯ ОПЛАТЫ, СРОКИ, ДОСТАВКА И ГАРАНТИЯ', null, [20, 6]);
-      sk.put(21, 1, 27, 'str', 'Условия оплаты:', null, [21, 2]);
+      sk.put(20, 1, 30, 'str', '3. УСЛОВИЯ ОПЛАТЫ, СРОКИ И ДОСТАВКА', null, [20, 6]);
+      sk.put(21, 1, 34, 'str', 'Условия оплаты:', null, [21, 2]);
       sk.put(21, 3, 9, 'str', 'Предоплата 50% при запуске, 50% перед отгрузкой / сдачей', null, [21, 6]);
-      sk.put(22, 1, 27, 'str', 'Срок выполнения:', null, [22, 2]);
+      sk.put(22, 1, 34, 'str', 'Срок выполнения:', null, [22, 2]);
       sk.put(22, 3, 9, 'str', '3–5 рабочих дней с момента согласования и предоплаты', null, [22, 6]);
-      sk.put(23, 1, 27, 'str', 'Доставка и упаковка:', null, [23, 2]);
+      sk.put(23, 1, 34, 'str', 'Доставка и упаковка:', null, [23, 2]);
       sk.put(23, 3, 9, 'str', 'Самовывоз, курьер или ТК (СДЭК / ПЭК) в защитной упаковке', null, [23, 6]);
-      sk.put(24, 1, 27, 'str', 'Гарантия / сервис:', null, [24, 2]);
+      sk.put(24, 1, 34, 'str', 'Гарантия:', null, [24, 2]);
       sk.put(24, 3, 9, 'str', 'Гарантия качества и замена при производственном браке', null, [24, 6]);
 
-      // Signatures with soft slate/emerald framing
       sk.put(26, 1, 34, 'str', 'Исполнитель: ______________________ / подпись', null, [26, 3]);
-      sk.put(26, 4, 27, 'str', 'Согласовано (Заказчик): ______________________', null, [26, 6]);
+      sk.put(26, 4, 34, 'str', 'Согласовано (Заказчик): ______________________', null, [26, 6]);
 
-      // Helpful note OUTSIDE Print_Area (won't show up in client PDF!)
-      sk.put(28, 1, 21, 'str', '📌 Как отправить клиенту в PDF: нажмите Файл → Печать → Сохранить как PDF (область печати A1:F26 уже настроена ровно на 1 лист А4, эта подсказка в PDF не попадёт!). В PRO-версии «Маржа 2.0» позиции выбираются из выпадающего списка прайса (до 10 строк), а справа автоматически считается ваша скрытая прибыль по сделке.', null, [28, 6]);
+      // Seller instructions STRICTLY OUTSIDE Print_Area A1:F26!
+      sk.put(28, 1, 21, 'str', 'Подсказка для вас (в PDF НЕ попадёт!): жёлтые ячейки выше (строки 2–5, реквизиты и доп. скидка E17) можно править прямо в Excel. Чтобы отправить клиенту: Файл → Печать → Сохранить как PDF (область A1:F26 уже выровнена на 1 лист А4, ваша себестоимость и прибыль скрыты).', null, [28, 6]);
 
-      sheets.push({ name: '📄 Смета для клиента (А4)', xml: sk.toXml([6, 24, 22, 18, 17, 19], { tab: '0F172A', grid: false, fitA4: true }) });
-      definedNames.push({ name: '_xlnm.Print_Area', localSheetId: kpIdx, ref: `'📄 Смета для клиента (А4)'!$A$1:$F$26` });
+      sheets.push({ name: 'Смета для клиента (А4)', xml: sk.toXml([6, 24, 28, 17, 17, 19], { tab: '0F172A', grid: false, fitA4: true }) });
+      definedNames.push({ name: '_xlnm.Print_Area', localSheetId: kpIdx, ref: `'Смета для клиента (А4)'!$A$1:$F$26` });
 
-      /* ===== FINAL TAB: 🚀 Что внутри PRO (Spacious Premium Showcase!) ===== */
+      /* ===== FINAL TAB: Что внутри PRO ===== */
       const sp = StyledXlsx.createSheetBuilder();
-      sp.setHeight(1, 34); sp.setHeight(2, 24); sp.setHeight(3, 10); sp.setHeight(4, 26); sp.setHeight(5, 26);
+      sp.setHeight(1, 34); sp.setHeight(2, 26); sp.setHeight(3, 10); sp.setHeight(4, 26); sp.setHeight(5, 26);
       sp.put(1, 1, 1, 'str', '  МАРЖА 2.0 PRO — ЧТО ОТКРОЕТСЯ В ПОЛНОЙ СИСТЕМЕ', null, [1, 6]);
-      sp.put(2, 1, 2, 'str', '  Готовый файл Microsoft Excel (.xlsx) без аккаунта Google — и полностью открывается в Google Таблицах', null, [2, 6]);
+      sp.put(2, 1, 2, 'str', '  Готовый файл Microsoft Excel (.xlsx) без макросов — работает на ПК и в Google Таблицах', null, [2, 6]);
 
-      sp.put(4, 1, 3, 'str', '1. СРАВНЕНИЕ: ВАШ БЕСПЛАТНЫЙ LITE VS ПОЛНАЯ PRO-СИСТЕМА', null, [4, 6]);
+      sp.put(4, 1, 3, 'str', '1. СРАВНЕНИЕ: БЕСПЛАТНЫЙ LITE VS ПОЛНАЯ PRO-СИСТЕМА', null, [4, 6]);
       sp.put(5, 1, 5, 'str', 'Возможность', null, [5, 2]);
       sp.put(5, 3, 4, 'str', 'Бесплатный Lite', null, [5, 4]);
       sp.put(5, 5, 6, 'str', 'Полная PRO-система «Маржа 2.0»', null, [5, 6]);
 
       const comp = [
-        ['Количество товаров в прайсе', '1 позиция за раз', 'Весь ассортимент (50–300+ позиций) на одном экране'],
-        ['База сырья / закупки / расходников', 'Нет — ввод руками', 'Есть! Поменяли цену 1 раз → пересчёт всех товаров и рецептов'],
-        ['Рецептуры (ТТК в г/мл или % + отходы)', 'Только по 1 товару', 'Отдельный 7-й лист на десятки техкарт с контролем 100%'],
-        ['Проверка опта (−10/−20/−30%) и акций WB', 'По 1 товару', 'Автоматически по всему прайсу + красная подсветка убытка'],
-        ['Бланк КП и Смета в PDF (А4)', 'Бланк А4 до 5 позиций', 'До 10 позиций из прайса, реквизиты + скрытая прибыль справа'],
-        ['Учёт заказов и План-Факт месяца', 'Нет', 'Журнал на 200 заказов, прогресс-бар к цели и ТОП товаров'],
-        ['Защита от ошибок и инструкция', 'Базовая разметка', 'Лист «Старт за 5 шагов» + защита всех расчётных формул'],
-        ['Формат и совместимость', 'Lite Excel (.xlsx)', 'PRO Excel (.xlsx) — работает на ПК и в Google Таблицах']
+        ['Количество позиций в прайсе', '1 основной товар', 'Весь ассортимент (до 150 позиций) на одном экране'],
+        ['База сырья / закупки / расходников', 'Ввод вручную', 'До 150 позиций! Поменяли цену 1 раз → пересчёт всего прайса'],
+        ['Способы задания цены', 'На 1 расчёт', 'Построчно в прайсе: Цена вручную, По марже % или По наценке %'],
+        ['Рецептуры (ТТК в г/мл или % + отходы)', 'По 1 товару (в режимах ТТК и ПВД)', 'Отдельный 7-й лист на десятки техкарт с контролем 100%'],
+        ['Проверка опта (−10/−20/−30%) и акций WB', 'По 1 товару', 'Автоматически по всем 150 позициям + красная подсветка убытка'],
+        ['Бланк КП и Смета в PDF (А4)', 'До 5 строк вручную', 'До 10 позиций из списка прайса + скрытый блок вашей прибыли'],
+        ['Учёт заказов и План-Факт месяца', 'Нет', 'Журнал на 200 заказов, налоговый щит УСН 15% и ТОП товаров'],
+        ['Формат и совместимость', 'Lite Excel (.xlsx)', 'PRO Excel (.xlsx) без макросов — ПК + Google Таблицы']
       ];
       comp.forEach(([f, l, p], i) => {
-        const rr = 6 + i; sp.setHeight(rr, 28);
+        const rr = 6 + i; sp.setHeight(rr, 32);
         sp.put(rr, 1, 8, 'str', f, null, [rr, 2]);
         sp.put(rr, 3, 13, 'str', l, null, [rr, 4]);
         sp.put(rr, 5, 21, 'str', p, null, [rr, 6]);
       });
 
-      // Live interactive Plan-Fact demo
       sp.setHeight(15, 26); sp.setHeight(16, 26); sp.setHeight(17, 30);
-      sp.put(15, 1, 3, 'str', '2. ЖИВОЙ ПРИМЕР ДАШБОРДА «ПЛАН-ФАКТ» ИЗ PRO (ПОПРОБУЙТЕ ПОМЕНЯТЬ ЦЕЛЬ В A17!)', null, [15, 6]);
+      sp.put(15, 1, 3, 'str', '2. ЖИВОЙ ПРИМЕР ДАШБОРДА «ПЛАН-ФАКТ» ИЗ PRO (ПОМЕНЯЙТЕ ЦЕЛЬ В A17!)', null, [15, 6]);
       sp.put(16, 1, 4, 'str', 'Цель прибыли на руки (жёлтая)', null, [16, 2]);
-      sp.put(16, 3, 6, 'str', 'Чистая прибыль факт (мятная)');
+      sp.put(16, 3, 6, 'str', 'Чистая прибыль факт');
       sp.put(16, 4, 5, 'str', 'Осталось до цели');
       sp.put(16, 5, 5, 'str', 'Прогресс к цели (живая формула)', null, [16, 6]);
       sp.put(17, 1, 10, 'num', 150000, null, [17, 2]);
@@ -1464,29 +1649,29 @@ const STORAGE_KEY = 'marzha2_calc_v1';
       sp.put(17, 4, 14, 'formula', 'MAX(0,A17-C17)', 41500);
       sp.put(17, 5, 22, 'formula', 'REPT("█",ROUND(MAX(0,MIN(1,IFERROR(C17/A17,0)))*12,0))&REPT("░",12-ROUND(MAX(0,MIN(1,IFERROR(C17/A17,0)))*12,0))&" "&ROUND(IFERROR(C17/A17,0)*100,0)&"%"', '█████████░░░ 72%', [17, 6]);
 
-      // All 5 models + Approved pricing (990 / 2490)
       sp.setHeight(19, 26);
       sp.put(19, 1, 3, 'str', '3. ВСЕ 5 ГОТОВЫХ БИЗНЕС-МОДЕЛЕЙ «МАРЖА 2.0» (ОПЛАТА 1 РАЗ, НАВСЕГДА)', null, [19, 6]);
       const models = [
-        ['1. Производство и крафт (6 листов)', 'База сырья, прайс, общие расходы на 1 шт., опт −10/−20/−30%, КП А4, План-Факт (200 заказов)', '990 ₽'],
-        ['2. Кондитерка и Общепит с ТТК (7 листов)', 'Техкарты в г/мл, точный пересчёт нетто/брутто и потерь, автоперенос в прайс и КП А4', '990 ₽'],
-        ['3. Маркетплейсы WB / Ozon (6 листов)', 'Закупка+ФФ, % выкупа, обратная логистика, комиссия, ДРР, ROI и проверка акций −15%', '990 ₽'],
-        ['4. Услуги, время и выезд (6 листов)', 'Длительность (ч), % мастеру, расходники, выезд, прибыль в час (₽/ч) и абонементы', '990 ₽'],
-        ['5. Плёнка ПВД и смеси % (7 листов)', 'Рецептура в % с контролем суммы 100%, % тех. отхода, переделы, расчёт в ₽/кг и КП А4', '990 ₽'],
-        ['★ БИБЛИОТЕКА ALL-IN (все 5 моделей сразу)', 'Все 5 файлов Excel (.xlsx), совместимых с Google Таблицами + будущие обновления (выгода 50%)', '2 490 ₽']
+        ['1. Производство и крафт (6 листов)', 'До 150 позиций, цена от маржи/наценки %, опт −10/−20/−30%, КП А4, План-Факт (200 заказов)', 990],
+        ['2. Кондитерка и Общепит с ТТК (7 листов)', 'Техкарты в г/мл, пересчёт нетто/брутто и потерь, автоперенос в прайс и КП А4', 990],
+        ['3. Маркетплейсы WB / Ozon (6 листов)', 'Закупка+ФФ, % выкупа, обратная логистика, комиссия, ДРР, ROI и проверка акций −15%', 990],
+        ['4. Услуги, время и выезд (6 листов)', 'Длительность (ч), % мастеру, расходники, выезд, прибыль в час (₽/ч) и абонементы', 990],
+        ['5. Плёнка ПВД и смеси % (7 листов)', 'Рецептура в % с контролем суммы 100%, % тех. отхода, переделы, расчёт ₽/кг и КП А4', 990],
+        ['★ БИБЛИОТЕКА ALL-IN (все 5 моделей сразу)', 'Все 5 файлов Excel (.xlsx) до 150 позиций + будущие обновления (выгода 50%)', 2490]
       ];
       models.forEach(([mn, md, mp], i) => {
         const rr = 20 + i; sp.setHeight(rr, 32);
         const isAll = i === 5;
         sp.put(rr, 1, isAll ? 21 : 8, 'str', mn, null, [rr, 2]);
         sp.put(rr, 3, isAll ? 21 : 7, 'str', md, null, [rr, 5]);
-        sp.put(rr, 6, isAll ? 20 : 17, 'str', mp);
+        sp.put(rr, 6, isAll ? 18 : 17, 'num', mp);
       });
 
-      sp.setHeight(27, 30);
-      sp.put(27, 1, 20, 'str', 'Аккаунт Google не обязателен: файл Microsoft Excel (.xlsx) работает на ПК без интернета и открывается в Google Таблицах!', null, [27, 6]);
+      const ctaUrl = (SITE_URL || 'https://marzha2.ru/') + '#pricing';
+      sp.setHeight(27, 32);
+      sp.put(27, 1, 20, 'formula', `HYPERLINK("${ctaUrl}","Открыть все PRO-модели на сайте: ${ctaUrl}")`, 'Открыть все PRO-модели на сайте: ' + ctaUrl, [27, 6]);
 
-      sheets.push({ name: '🚀 Что внутри PRO', xml: sp.toXml([24, 18, 22, 18, 24, 18], { tab: '047857' }) });
+      sheets.push({ name: 'Что внутри PRO', xml: sp.toXml([24, 18, 22, 18, 24, 18], { tab: '047857', grid: false }) });
 
       const xlsxBytes = StyledXlsx.buildWorkbook(sheets, definedNames);
       const blob = new Blob([xlsxBytes], { type: 'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet' });
@@ -1498,13 +1683,187 @@ const STORAGE_KEY = 'marzha2_calc_v1';
       a.click();
       document.body.removeChild(a);
       setTimeout(() => URL.revokeObjectURL(a.href), 2500);
-      showMsg(`Файл ${safeName} скачан (${sheets.length} вкладки: расчёт, смета А4 и обзор PRO).`);
+
+      const tabNames = hasRecipe ? '4 вкладки: расчёт, рецептура, смета А4 и обзор PRO' : '3 вкладки: расчёт, смета А4 и обзор PRO';
+      const btn = $('excelBtn');
+      const oldTxt = btn.textContent;
+      btn.textContent = '✓ Файл скачан!';
+      setTimeout(() => { btn.textContent = oldTxt; }, 2200);
+      showMsg(`Файл ${safeName} скачан (${tabNames}).`);
     }
 
-    /* ==================== STORAGE & EVENTS ==================== */
+    /* ==================== A4 PDF QUOTE MODAL (UP TO 3 POSITIONS) ==================== */
+    function openPdfModal() {
+      if (!state.lastCalc) calc(false);
+      const c = state.lastCalc;
+      lastFocusedEl = document.activeElement;
+      $('pdfSeller').value = ($('brandName').value || c.cat.brand).trim();
+      renderPdfEditorItems();
+      renderA4Preview();
+      document.body.classList.add('modal-open');
+      $('pdfModal').classList.add('open');
+      $('closePdfModalBtn').focus();
+    }
+
+    function closePdfModal() {
+      $('pdfModal').classList.remove('open');
+      document.body.classList.remove('modal-open');
+      if (lastFocusedEl && typeof lastFocusedEl.focus === 'function') lastFocusedEl.focus();
+    }
+
+    function renderPdfEditorItems() {
+      const c = state.lastCalc;
+      const box = $('pdfItemsBox');
+      box.innerHTML = '';
+      const mainUnitPrice = c.cat.id === 'pvd' ? Math.round(c.effPrice * 100) / 100 : Math.round(c.effPrice);
+      const mainName = ($('productName').value || c.cat.product).trim();
+
+      // Row 1: Locked live from calculator (zero cost exposure)
+      const mainCard = document.createElement('div');
+      mainCard.className = 'pdf-item-card';
+      mainCard.innerHTML = `
+        <div class="pdf-item-head">
+          <span>Позиция 1 (из калькулятора)</span>
+          <strong class="tnum" style="color:var(--brand);">${fmt(mainUnitPrice * c.scaleQty)}</strong>
+        </div>
+        <div style="font-size:0.82rem;font-weight:600;color:var(--ink);">${escHtml(mainName)}</div>
+        <div style="font-size:0.75rem;color:var(--muted);" class="tnum">${c.scaleQty} ${escHtml(c.cat.unit)} × ${c.cat.id === 'pvd' ? fmtDec(mainUnitPrice) : fmt(mainUnitPrice)}</div>
+      `;
+      box.appendChild(mainCard);
+
+      // Rows 2–3: Up to 2 optional extra positions
+      pdfExtraItems.forEach((it, idx) => {
+        const card = document.createElement('div');
+        card.className = 'pdf-item-card';
+        card.innerHTML = `
+          <div class="pdf-item-head">
+            <span>Позиция ${idx + 2} (дополнительная)</span>
+            <button type="button" class="btn-ghost" data-pdfdel="${idx}" style="color:var(--danger);padding:2px 6px;">Удалить ×</button>
+          </div>
+          <input type="text" placeholder="Например: Подарочная упаковка или доставка" value="${escHtml(it.name)}" data-pdfi="${idx}" data-pdfk="name" />
+          <div class="pdf-item-nums">
+            <label class="f">Кол-во
+              <input type="number" inputmode="decimal" min="1" step="1" value="${parseNum(it.qty, 1, 1e6)}" data-pdfi="${idx}" data-pdfk="qty" />
+            </label>
+            <label class="f">Цена за 1 ед. (₽)
+              <input type="number" inputmode="decimal" min="0" step="10" value="${parseNum(it.price, 0, 1e9)}" data-pdfi="${idx}" data-pdfk="price" />
+            </label>
+          </div>
+        `;
+        box.appendChild(card);
+      });
+
+      box.querySelectorAll('input').forEach(inp => {
+        inp.addEventListener('input', e => {
+          const i = Number(e.target.dataset.pdfi), k = e.target.dataset.pdfk;
+          if (!pdfExtraItems[i]) return;
+          pdfExtraItems[i][k] = k === 'name' ? e.target.value : parseNum(e.target.value, k === 'qty' ? 1 : 0, 1e9);
+          renderA4Preview();
+        });
+      });
+      box.querySelectorAll('[data-pdfdel]').forEach(btn => {
+        btn.addEventListener('click', () => {
+          pdfExtraItems.splice(Number(btn.dataset.pdfdel), 1);
+          renderPdfEditorItems();
+          renderA4Preview();
+        });
+      });
+
+      const count = 1 + pdfExtraItems.length;
+      $('pdfCountBadge').textContent = String(count);
+      const addBtn = $('addPdfItemBtn');
+      addBtn.disabled = count >= 3;
+      addBtn.textContent = count >= 3 ? 'Макс. 3 позиции' : `+ Добавить позицию (${count}/3)`;
+    }
+
+    function renderA4Preview() {
+      const c = state.lastCalc;
+      if (!c) return;
+      const seller = ($('pdfSeller').value || c.cat.brand).trim();
+      const phone = ($('pdfPhone').value || '').trim();
+      const client = ($('pdfClient').value || 'Заказчик').trim();
+      const num = ($('pdfNum').value || 'КП-001').trim();
+      const terms = ($('pdfTerms').value || '').trim();
+      const today = new Date().toLocaleDateString('ru-RU');
+
+      const mainUnitPrice = Math.round(c.effPrice * 100) / 100;
+      const mainHasCents = Math.abs(mainUnitPrice - Math.round(mainUnitPrice)) > 0.001;
+      const rows = [{
+        name: ($('productName').value || c.cat.product).trim(),
+        qty: c.scaleQty,
+        unit: c.cat.unit,
+        price: mainUnitPrice
+      }];
+      pdfExtraItems.forEach(it => {
+        if (it.name && it.name.trim()) {
+          rows.push({ name: it.name.trim(), qty: parseNum(it.qty, 1, 1e6), unit: 'шт.', price: parseNum(it.price, 0, 1e9) });
+        }
+      });
+
+      let total = 0;
+      const rowsHtml = rows.map((r, i) => {
+        const sum = Math.round(r.qty * r.price * 100) / 100;
+        total += sum;
+        const pStr = (i === 0 && (c.cat.id === 'pvd' || mainHasCents)) ? fmtDec(r.price) : fmt(r.price);
+        return `<tr>
+          <td>${i + 1}</td>
+          <td><strong>${escHtml(r.name)}</strong></td>
+          <td class="num">${r.qty.toLocaleString('ru-RU')} ${escHtml(r.unit)}</td>
+          <td class="num">${pStr}</td>
+          <td class="num"><strong>${fmt(sum)}</strong></td>
+        </tr>`;
+      }).join('');
+
+      $('a4PreviewSheet').innerHTML = `
+        <div class="a4-head">
+          <div>
+            <div class="a4-brand">${escHtml(seller)}</div>
+            <div style="font-size:11px;color:#475569;margin-top:2px;">${escHtml(phone)}</div>
+          </div>
+          <div class="a4-meta">
+            <strong>КОММЕРЧЕСКОЕ ПРЕДЛОЖЕНИЕ</strong>
+            <div>№ ${escHtml(num)} от ${escHtml(today)}</div>
+          </div>
+        </div>
+        <div class="a4-parties">
+          <div class="a4-party"><b>Исполнитель</b>${escHtml(seller)}${phone ? '<br/>' + escHtml(phone) : ''}</div>
+          <div class="a4-party"><b>Заказчик</b>${escHtml(client)}</div>
+        </div>
+        <table class="a4-table">
+          <thead><tr><th style="width:28px;">№</th><th>Наименование</th><th class="num">Кол-во</th><th class="num">Цена</th><th class="num">Сумма</th></tr></thead>
+          <tbody>${rowsHtml}</tbody>
+        </table>
+        <div class="a4-total tnum"><span>ИТОГО К ОПЛАТЕ:</span><span>${fmt(total)}</span></div>
+        ${terms ? `<div class="a4-terms"><strong>Условия:</strong> ${escHtml(terms)}</div>` : ''}
+        <div class="a4-sign">
+          <div>Исполнитель: ____________________ / ${escHtml(seller)}</div>
+          <div>Согласовано: ____________________</div>
+        </div>
+        <div class="a4-foot">Сформировано в калькуляторе Маржа 2.0 · marzha2.ru</div>
+      `;
+    }
+
+    function printA4Pdf() {
+      renderA4Preview();
+      const mount = $('pdfPrintMount');
+      mount.innerHTML = '';
+      mount.appendChild($('a4PreviewSheet').cloneNode(true));
+      document.body.classList.add('printing-pdf');
+      const cleanup = () => {
+        document.body.classList.remove('printing-pdf');
+        mount.innerHTML = '';
+        window.removeEventListener('afterprint', cleanup);
+      };
+      window.addEventListener('afterprint', cleanup);
+      window.print();
+      setTimeout(cleanup, 1500);
+    }
+
+    /* ==================== PER-NICHE STORAGE (SAFE & VALIDATED) ==================== */
     function saveToStorage(showToast) {
       const payload = {
         catId: state.catId, calcMode: state.calcMode, includeOverhead: state.includeOverhead,
+        priceMode: state.priceMode, targetPct: state.targetPct,
         taxMode: state.taxMode, customTaxRate: state.customTaxRate, customTaxBase: state.customTaxBase,
         brandName: $('brandName').value, productName: $('productName').value,
         baseCost: parseNum($('baseCost').value, 0, 1e9), price: parseNum($('price').value, 0, 1e9),
@@ -1514,48 +1873,101 @@ const STORAGE_KEY = 'marzha2_calc_v1';
         extras: state.extras, recipe: state.recipe, savedAt: new Date().toLocaleTimeString('ru-RU')
       };
       try {
-        localStorage.setItem(STORAGE_KEY, JSON.stringify(payload));
-        $('saveMeta').textContent = 'Сохранено в браузере в ' + payload.savedAt;
+        localStorage.setItem(storageKeyFor(state.catId), JSON.stringify(payload));
+        localStorage.setItem(STORAGE_PREFIX + 'last', state.catId);
+        $('saveMeta').textContent = 'Сохранено в ' + payload.savedAt;
         if (showToast) showMsg('Расчёт сохранён в вашем браузере.');
       } catch (e) {}
     }
 
-    function loadFromStorage() {
+    function loadFromStorage(forcedCatId) {
       try {
-        const raw = localStorage.getItem(STORAGE_KEY);
+        const targetId = forcedCatId || localStorage.getItem(STORAGE_PREFIX + 'last') || '';
+        if (!targetId) return false;
+        const raw = localStorage.getItem(storageKeyFor(targetId));
         if (!raw) return false;
         const d = JSON.parse(raw);
         if (!d || typeof d !== 'object') return false;
-        const validCat = CATEGORIES.find(c => c.id === d.catId) || CATEGORIES[0];
+        const validCat = CATEGORIES.find(c => c.id === (forcedCatId || d.catId)) || CATEGORIES[0];
         state.catId = validCat.id;
-        state.calcMode = ['unit', 'batch', 'month'].includes(d.calcMode) ? d.calcMode : 'batch';
+        state.calcMode = ['unit', 'batch', 'month'].includes(d.calcMode) ? d.calcMode : (validCat.defaultMode || 'batch');
+        state.priceMode = ['price', 'margin', 'markup'].includes(d.priceMode) ? d.priceMode : 'price';
+        state.targetPct = d.targetPct !== undefined ? parseNum(d.targetPct, 0, 5000) : 35;
         state.includeOverhead = Boolean(d.includeOverhead);
-        state.taxMode = ['4','6','15','custom'].includes(String(d.taxMode)) ? String(d.taxMode) : '4';
-        state.customTaxRate = parseNum(d.customTaxRate, 0, 100) || 6;
+        state.taxMode = ['4','6','15','custom'].includes(String(d.taxMode)) ? String(d.taxMode) : String(validCat.tax);
+        state.customTaxRate = d.customTaxRate !== undefined ? parseNum(d.customTaxRate, 0, 100) : 6;
         state.customTaxBase = d.customTaxBase === 'profit' ? 'profit' : 'revenue';
-        if (Array.isArray(d.extras) && d.extras.length) state.extras = d.extras;
-        if (Array.isArray(d.recipe)) state.recipe = d.recipe;
-        $('brandName').value = d.brandName || validCat.brand;
-        $('productName').value = d.productName || validCat.product;
-        $('baseCost').value = d.baseCost ?? validCat.baseCost;
-        $('price').value = d.price ?? validCat.price;
-        $('monthQty').value = d.monthQty ?? validCat.monthQty;
-        $('overheadDivisor').value = d.overheadDivisor ?? validCat.monthQty;
-        $('fixedMonthly').value = d.fixedMonthly ?? validCat.fixedMonthly;
-        $('batchQty').value = d.batchQty ?? validCat.batchQty;
-        $('batchDiscount').value = d.batchDiscount ?? validCat.batchDiscount;
-        if (d.savedAt) $('saveMeta').textContent = 'Последнее сохранение: ' + d.savedAt;
+        state.extras = sanitizeExtras(d.extras, validCat.extras);
+        state.recipe = sanitizeRecipe(d.recipe, validCat.recipe);
+        $('brandName').value = String(d.brandName || validCat.brand).slice(0, 120);
+        $('productName').value = String(d.productName || validCat.product).slice(0, 140);
+        $('baseCost').value = d.baseCost !== undefined ? parseNum(d.baseCost, 0, 1e9) : validCat.baseCost;
+        $('price').value = d.price !== undefined ? parseNum(d.price, 0, 1e9) : validCat.price;
+        $('monthQty').value = d.monthQty !== undefined ? parseNum(d.monthQty, 1, 1e9) : validCat.monthQty;
+        $('overheadDivisor').value = d.overheadDivisor !== undefined ? parseNum(d.overheadDivisor, 1, 1e9) : validCat.monthQty;
+        $('fixedMonthly').value = d.fixedMonthly !== undefined ? parseNum(d.fixedMonthly, 0, 1e10) : validCat.fixedMonthly;
+        $('batchQty').value = d.batchQty !== undefined ? parseNum(d.batchQty, 1, 1e9) : validCat.batchQty;
+        $('batchDiscount').value = d.batchDiscount !== undefined ? parseNum(d.batchDiscount, 0, 90) : validCat.batchDiscount;
+        if (d.savedAt) $('saveMeta').textContent = 'Восстановлено (' + d.savedAt + ')';
         renderCats(); renderRecipeUI(); renderModeUI(); renderTaxUI(); renderExtras(); renderPreviewSection(); calc(false);
         return true;
       } catch (e) { return false; }
     }
 
+    /* ==================== PRO MODAL (NO DEAD MAILTO + ACCESSIBLE) ==================== */
+    function closeModal() {
+      $('payModal').classList.remove('open');
+      document.body.classList.remove('modal-open');
+      if (lastFocusedEl && typeof lastFocusedEl.focus === 'function') lastFocusedEl.focus();
+    }
+    function openModal(mode) {
+      lastFocusedEl = document.activeElement;
+      activeModalMode = mode === 'bundle' ? 'bundle' : 'single';
+      const offer = activeModalMode === 'bundle' ? PRO_OFFERS.bundle : (PRO_OFFERS[state.catId] || PRO_OFFERS.craft);
+      $('modalTitle').textContent = offer.title;
+      $('modalFormatBadge').innerHTML = `<span class="pill">${escHtml(offer.format)}</span>`;
+      $('modalDesc').textContent = activeModalMode === 'bundle'
+        ? 'Полная библиотека из 5 бизнес-моделей: Крафт, Кондитерка ТТК, Маркетплейсы WB/Ozon, Услуги/час и Плёнка ПВД (%).'
+        : 'Готовая система из 6–7 связанных листов: База сырья и прайс до 150 позиций, 3 способа ценообразования, КП А4 и План-Факт на 200 заказов.';
+      $('modalPrice').textContent = offer.price;
+      $('modalEmailText').textContent = CONTACT_EMAIL;
+
+      const ready = SALES_OPEN && !offer.url.startsWith('#');
+      const payBtn = $('modalPayBtn');
+      const notice = $('modalNotice');
+      if (ready) {
+        payBtn.textContent = 'Перейти к безопасной оплате';
+        notice.textContent = 'Оплата 1 раз через Robokassa. Официальный чек «Мой налог» и ссылка придут на email.';
+      } else {
+        payBtn.textContent = 'Онлайн-оплата скоро откроется — скачать бесплатный Excel';
+        notice.textContent = 'Сейчас идёт финальная настройка приёма платежей. Бесплатный калькулятор, Excel и PDF-смета уже полностью открыты!';
+      }
+      document.body.classList.add('modal-open');
+      $('payModal').classList.add('open');
+      $('closeModalBtn').focus();
+    }
+
+    /* ==================== EVENT WIRING (100% CSP-SAFE, ZERO INLINE HANDLERS) ==================== */
     $('addIngredientBtn').addEventListener('click', () => {
       const cat = getCat();
       state.recipe.push({ name: cat.arch === 'recipe_pct' ? 'Новая добавка' : 'Новый ингредиент', unitPrice: 200, qty: cat.arch === 'recipe_pct' ? 5 : 50, loss: 3 });
       renderRecipeUI(); calc(true);
     });
     document.querySelectorAll('.mode-btn').forEach(b => b.addEventListener('click', () => { state.calcMode = b.dataset.mode; calc(true); }));
+    document.querySelectorAll('.price-seg-btn').forEach(b => b.addEventListener('click', () => {
+      const next = b.dataset.pmode;
+      if (next === state.priceMode) return;
+      state.priceMode = next;
+      if (next === 'margin') state.targetPct = state.catId === 'pvd' ? 22 : (state.catId === 'ecom' ? 25 : 35);
+      else if (next === 'markup') state.targetPct = state.catId === 'pvd' ? 55 : 120;
+      renderPriceModeUI();
+      calc(true);
+    }));
+    $('vasyaTipToggle').addEventListener('click', () => {
+      const hidden = $('vasyaTip').classList.toggle('hidden');
+      $('vasyaTipToggle').setAttribute('aria-expanded', String(!hidden));
+    });
+    $('targetPct').addEventListener('input', e => { state.targetPct = parseNum(e.target.value, 0, 5000); calc(true); });
     $('includeOverhead').addEventListener('change', e => { if (state.calcMode !== 'month') { state.includeOverhead = e.target.checked; calc(true); } });
     document.querySelectorAll('.tax-btn').forEach(b => b.addEventListener('click', () => { state.taxMode = b.dataset.tax; renderTaxUI(); calc(true); }));
     $('customTaxRate').addEventListener('input', e => { state.customTaxRate = parseNum(e.target.value, 0, 100); calc(true); });
@@ -1563,6 +1975,7 @@ const STORAGE_KEY = 'marzha2_calc_v1';
     ['baseCost', 'price', 'monthQty', 'overheadDivisor', 'fixedMonthly', 'batchQty', 'batchDiscount', 'brandName', 'productName'].forEach(id => $(id).addEventListener('input', () => calc(true)));
 
     $('excelBtn').addEventListener('click', exportStyledExcel);
+    $('pdfBtn').addEventListener('click', openPdfModal);
     $('saveBtn').addEventListener('click', () => saveToStorage(true));
     $('copyBtn').addEventListener('click', async () => {
       const txt = [
@@ -1574,71 +1987,107 @@ const STORAGE_KEY = 'marzha2_calc_v1';
         `${$('lblProfit').textContent}: ${$('kpiProfit').textContent}`,
         `Маржа: ${$('kpiMargin').textContent} | Наценка: ${$('kpiMarkup').textContent}`
       ].join('\n');
-      try { await navigator.clipboard.writeText(txt); showMsg('Смета скопирована в буфер обмена.'); }
+      try { await navigator.clipboard.writeText(txt); showMsg('Расчёт скопирован в буфер обмена.'); }
       catch { showMsg('Не удалось скопировать автоматически.'); }
     });
     $('resetBtn').addEventListener('click', () => {
-      try { localStorage.removeItem(STORAGE_KEY); } catch (e) {}
-      state.calcMode = 'batch'; state.includeOverhead = false;
-      selectCategory(state.catId, false);
+      try { localStorage.removeItem(storageKeyFor(state.catId)); } catch (e) {}
+      selectCategory(state.catId, false, false);
       showMsg('Сброшено к значениям по умолчанию.');
     });
 
-    /* ==================== MODAL (ACCESSIBLE & CLEAN) ==================== */
-    function closeModal() { $('payModal').classList.remove('open'); }
-    function openModal(mode) {
-      activeModalMode = mode === 'bundle' ? 'bundle' : 'single';
-      const offer = activeModalMode === 'bundle' ? PRO_OFFERS.bundle : (PRO_OFFERS[state.catId] || PRO_OFFERS.craft);
-      $('modalTitle').textContent = offer.title;
-      $('modalFormatBadge').innerHTML = `<span class="pill">${escHtml(offer.format)}</span>`;
-      $('modalDesc').textContent = activeModalMode === 'bundle'
-        ? 'Полная библиотека из 5 бизнес-моделей: Крафт, Кондитерка ТТК, Маркетплейсы WB/Ozon, Услуги/час и Плёнка ПВД (%).'
-        : 'Готовая система из 6–7 связанных листов: База сырья, прайс, проверка опта, бланк КП в PDF и План-Факт на 200 заказов.';
-      $('modalPrice').textContent = offer.price;
-      const ready = SALES_OPEN && !offer.url.startsWith('#');
-      const payBtn = $('modalPayBtn');
-      const notice = $('modalNotice');
-      if (ready) {
-        payBtn.textContent = 'Перейти к безопасной оплате';
-        notice.textContent = 'Оплата один раз через защищённую платёжную форму. Чек придёт на email.';
-      } else if (CONTACT_URL) {
-        payBtn.textContent = 'Написать и получить доступ';
-        notice.textContent = 'Сейчас идёт финальная настройка автооплаты — можете написать напрямую.';
-      } else {
-        payBtn.textContent = 'Скоро откроется приём оплат (пока качайте бесплатный Excel)';
-        notice.textContent = 'Мы заканчиваем финальную проверку таблиц перед запуском. Бесплатный Excel уже полностью работает!';
+    // Modal triggers (CSP-safe data-modal attributes!)
+    $('openProModalBtn').addEventListener('click', () => openModal('single'));
+    document.querySelectorAll('[data-modal]').forEach(btn => {
+      btn.addEventListener('click', () => openModal(btn.dataset.modal));
+    });
+    $('closeModalBtn').addEventListener('click', closeModal);
+    $('payModal').addEventListener('click', e => { if (e.target === $('payModal')) closeModal(); });
+    $('copyEmailBtn').addEventListener('click', async () => {
+      const btn = $('copyEmailBtn');
+      try {
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          await navigator.clipboard.writeText(CONTACT_EMAIL);
+        } else {
+          throw new Error('fallback');
+        }
+      } catch {
+        const ta = document.createElement('textarea');
+        ta.value = CONTACT_EMAIL; ta.style.position = 'fixed'; ta.style.opacity = '0';
+        document.body.appendChild(ta); ta.select();
+        try { document.execCommand('copy'); } catch (e) {}
+        document.body.removeChild(ta);
       }
-      $('payModal').classList.add('open');
-    }
-    window.openModal = openModal;
-
+      btn.textContent = '✓ Скопировано!';
+      setTimeout(() => { btn.textContent = 'Скопировать email'; }, 2200);
+    });
     $('modalPayBtn').addEventListener('click', () => {
       const offer = activeModalMode === 'bundle' ? PRO_OFFERS.bundle : (PRO_OFFERS[state.catId] || PRO_OFFERS.craft);
       const ready = SALES_OPEN && !offer.url.startsWith('#');
       if (ready) {
         window.open(offer.url, '_blank', 'noopener');
-      } else if (CONTACT_URL) {
-        window.open(CONTACT_URL, '_blank', 'noopener');
       } else {
         closeModal();
-        const calcEl = $('calculator');
-        if (calcEl) calcEl.scrollIntoView({ behavior: 'smooth' });
-        showMsg('Приём оплат откроется после финальной проверки. Пока протестируйте бесплатный Excel!');
+        exportStyledExcel();
       }
     });
 
-    $('bizPick').addEventListener('change', e => { if (e.target.value) selectCategory(e.target.value, true); });
-    $('openProModalBtn').addEventListener('click', () => openModal('single'));
-    $('closeModalBtn').addEventListener('click', closeModal);
-    $('payModal').addEventListener('click', e => { if (e.target === $('payModal')) closeModal(); });
-    document.addEventListener('keydown', e => { if (e.key === 'Escape' && $('payModal').classList.contains('open')) closeModal(); });
+    // PDF Modal wiring
+    $('closePdfModalBtn').addEventListener('click', closePdfModal);
+    $('pdfModal').addEventListener('click', e => { if (e.target === $('pdfModal')) closePdfModal(); });
+    $('addPdfItemBtn').addEventListener('click', () => {
+      if (pdfExtraItems.length < 2) {
+        pdfExtraItems.push({ name: pdfExtraItems.length === 0 ? 'Подарочная упаковка' : 'Доставка заказа', qty: 1, price: 500 });
+        renderPdfEditorItems();
+        renderA4Preview();
+      }
+    });
+    ['pdfSeller', 'pdfPhone', 'pdfClient', 'pdfNum', 'pdfTerms'].forEach(id => $(id).addEventListener('input', renderA4Preview));
+    $('printPdfBtn').addEventListener('click', printA4Pdf);
+    $('pdfGoProBtn').addEventListener('click', () => { closePdfModal(); openModal('single'); });
 
-    if (CONTACT_URL && CONTACT_LABEL) {
-      $('footerContactVal').innerHTML = `<a href="${escHtml(CONTACT_URL)}" target="_blank" rel="noopener" style="color:var(--brand);text-decoration:underline;">${escHtml(CONTACT_LABEL)}</a>`;
+    document.addEventListener('keydown', e => {
+      if (e.key === 'Escape') {
+        if ($('pdfModal').classList.contains('open')) closePdfModal();
+        else if ($('payModal').classList.contains('open')) closeModal();
+      }
+    });
+
+    $('bizPick').addEventListener('change', e => { if (e.target.value) selectCategory(e.target.value, true, false); });
+    $('mobGoSummaryBtn').addEventListener('click', () => {
+      $('summaryCard').scrollIntoView({ behavior: reduceMotion() ? 'auto' : 'smooth', block: 'start' });
+    });
+
+    // Mobile bar visibility observer (hides when #summaryCard is already in view!)
+    if ('IntersectionObserver' in window) {
+      const sumObs = new IntersectionObserver(entries => {
+        entries.forEach(en => {
+          $('mobKpiBar').classList.toggle('hidden-bar', en.isIntersecting);
+        });
+      }, { threshold: 0.22 });
+      sumObs.observe($('summaryCard'));
+
+      // Scroll reveal for sections below calculator
+      const revObs = new IntersectionObserver(entries => {
+        entries.forEach(en => {
+          if (en.isIntersecting) {
+            en.target.classList.add('in');
+            revObs.unobserve(en.target);
+          }
+        });
+      }, { threshold: 0.08 });
+      document.querySelectorAll('.reveal').forEach(el => revObs.observe(el));
+    } else {
+      document.querySelectorAll('.reveal').forEach(el => el.classList.add('in'));
     }
 
+    // Initialization: respect ?niche= -> body[data-default-niche] (WITH per-niche localStorage restore!) -> last saved -> craft
     const urlNiche = new URLSearchParams(window.location.search).get('niche');
-    const pageNiche = window.DEFAULT_NICHE || '';
-    if (urlNiche && CATEGORIES.some(c => c.id === urlNiche)) selectCategory(urlNiche, false);
-    else if (pageNiche && CATEGORIES.some(c => c.id === pageNiche)) selectCategory(pageNiche, false);
-    else if (!loadFromStorage()) selectCategory('craft', false);
+    const pageNiche = (document.body && document.body.dataset && document.body.dataset.defaultNiche) || '';
+    if (urlNiche && CATEGORIES.some(c => c.id === urlNiche)) {
+      selectCategory(urlNiche, false, true);
+    } else if (pageNiche && CATEGORIES.some(c => c.id === pageNiche)) {
+      selectCategory(pageNiche, false, true);
+    } else if (!loadFromStorage()) {
+      selectCategory('craft', false, false);
+    }
