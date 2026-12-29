@@ -1,4 +1,5 @@
-const STORAGE_PREFIX = 'marzha2_calc_v2_';
+document.documentElement.classList.add('js');
+    const STORAGE_PREFIX = 'marzha2_calc_v2_';
     const CONTACT_EMAIL = 'help@marzha2.ru';
     const SITE_URL = 'https://marzha2.ru/';      // Заполняется при релизной сборке: https://marzha2.ru/
     const SALES_OPEN = false; // Включим true после подключения Robokassa
@@ -112,7 +113,7 @@ const STORAGE_PREFIX = 'marzha2_calc_v2_';
     }
     function safeExcelText(s) {
       const str = String(s ?? '').replace(/^[\t\r\n]+/, '');
-      if (/^[=@]/.test(str) || /^[+-](?=[A-Za-zА-Яа-я(])/.test(str)) return ' ' + str;
+      if (/^[=@]/.test(str) || /^[+-](?=[A-Za-zА-Яа-я(])/.test(str) || /^[+-]\d.*[+\-*/|]/.test(str)) return ' ' + str;
       return str;
     }
     function translitFilename(str) {
@@ -387,6 +388,7 @@ const STORAGE_PREFIX = 'marzha2_calc_v2_';
     <xf numFmtId="0" fontId="8" fillId="13" borderId="3" xfId="0" applyFont="1" applyFill="1" applyBorder="1" applyAlignment="1"><alignment horizontal="left" vertical="center" wrapText="1"/></xf>
     <xf numFmtId="166" fontId="8" fillId="6" borderId="4" xfId="0" applyNumberFormat="1" applyFont="1" applyFill="1" applyBorder="1" applyAlignment="1"><alignment horizontal="center" vertical="center"/></xf>
   </cellXfs>
+  <cellStyles count="1"><cellStyle name="Normal" xfId="0" builtinId="0"/></cellStyles>
 </styleSheet>`;
 
       function makeZip(entries) {
@@ -508,7 +510,7 @@ const STORAGE_PREFIX = 'marzha2_calc_v2_';
       const isRecipePct = cat.arch === 'recipe_pct';
 
       const startTab = {
-        label: '🚀 Старт',
+        label: '01 Старт',
         html: `<table class="preview-table"><thead><tr><th>Шаг</th><th>Что сделать за 2 минуты</th></tr></thead><tbody>
           <tr><td><strong>1. Копия</strong></td><td>Сохраните оригинал про запас и работайте в своей рабочей копии (Excel или Google)</td></tr>
           <tr><td><strong>2. Настройки</strong></td><td>Укажите реквизиты, налог (НПД / УСН / Свой % с НДС), общие расходы и цель прибыли</td></tr>
@@ -518,7 +520,7 @@ const STORAGE_PREFIX = 'marzha2_calc_v2_';
       };
 
       const settingsTab = {
-        label: '⚙️ Настройки',
+        label: '02 Настройки',
         html: `<table class="preview-table"><thead><tr><th>Блок</th><th>Пример значения</th><th>На что влияет</th></tr></thead><tbody>
           <tr><td>1. Реквизиты</td><td>${escHtml(cat.brand)} · ИНН, контакты, условия</td><td>Автоподстановка в бланк КП (PDF)</td></tr>
           <tr><td>2. Налоговый режим</td><td>НПД 4%/6%, УСН 6%/15% или Свой % (УСН+НДС)</td><td>Пересчитывает налог во всей книге</td></tr>
@@ -527,7 +529,7 @@ const STORAGE_PREFIX = 'marzha2_calc_v2_';
         </tbody></table>`
       };
 
-      const rawLabel = cat.id === 'ecom' ? '📦 Закупка и ФФ' : (cat.id === 'beauty' ? '📦 База расходников' : '📦 База сырья');
+      const rawLabel = cat.id === 'ecom' ? '03 Закупка и ФФ' : (cat.id === 'beauty' ? '03 Расходники' : '03 База сырья');
       const rawTab = {
         label: rawLabel,
         html: isRecipePct
@@ -563,7 +565,7 @@ const STORAGE_PREFIX = 'marzha2_calc_v2_';
 
       const recipeTab = isRecipePct
         ? {
-            label: 'Рецептура (%)',
+            label: '04 Рецептура (%)',
             html: `<table class="preview-table"><thead><tr><th>Продукция</th><th>Компонент</th><th>Доля (%)</th><th>Отход (%)</th><th>Сумма на 1 кг</th></tr></thead><tbody>
               <tr><td>Плёнка ПВД 75 мкр</td><td>ПВД базовый LD 153</td><td>72%</td><td>4%</td><td>142,50 ₽</td></tr>
               <tr><td>Плёнка ПВД 75 мкр</td><td>Линейный полиэтилен LLDPE</td><td>20%</td><td>4%</td><td>33,75 ₽</td></tr>
@@ -572,7 +574,7 @@ const STORAGE_PREFIX = 'marzha2_calc_v2_';
             </tbody></table>`
           }
         : {
-            label: 'Рецептура (ТТК)',
+            label: '04 Рецептура (ТТК)',
             html: `<table class="preview-table"><thead><tr><th>Изделие / блюдо</th><th>Ингредиент</th><th>Нетто</th><th>Потери</th><th>Брутто</th><th>Сумма (₽)</th></tr></thead><tbody>
               <tr><td>Торт «Наполеон» (1 кг)</td><td>Сливки 33% натуральные</td><td>320 мл</td><td>5%</td><td>337 мл</td><td>229 ₽</td></tr>
               <tr><td>Торт «Наполеон» (1 кг)</td><td>Масло сливочное 82,5%</td><td>180 г</td><td>3%</td><td>186 г</td><td>213 ₽</td></tr>
@@ -581,8 +583,11 @@ const STORAGE_PREFIX = 'marzha2_calc_v2_';
             </tbody></table>`
           };
 
+      const priceNum = cat.arch === 'standard' ? '04' : '05';
+      const kpNum = cat.arch === 'standard' ? '05' : '06';
+      const pfNum = cat.arch === 'standard' ? '06' : '07';
       const priceTab = {
-        label: cat.id === 'ecom' ? '💰 Юнит-экономика' : (cat.id === 'beauty' ? '💰 Прайс услуг' : '💰 Прайс и Прибыль'),
+        label: cat.id === 'ecom' ? `${priceNum} Юнит-экономика` : (cat.id === 'beauty' ? `${priceNum} Прайс услуг` : `${priceNum} Прайс и Прибыль`),
         html: cat.id === 'ecom'
           ? `<table class="preview-table"><thead><tr><th>SKU (до 150)</th><th>Способ цены</th><th>Цена МП</th><th>Выкуп %</th><th>Прибыль</th><th>ROI %</th><th>Акция −15%</th></tr></thead><tbody>
               <tr><td>Органайзер для кухни</td><td>Цена вручную</td><td>1 290 ₽</td><td>88%</td><td style="color:var(--brand);font-weight:700;">Авто (мятный)</td><td>Авто %</td><td>Светофор</td></tr>
@@ -600,7 +605,7 @@ const STORAGE_PREFIX = 'marzha2_calc_v2_';
       };
 
       const kpTab = {
-        label: '📄 КП и Смета (PDF)',
+        label: cat.id === 'ecom' ? `${kpNum} Поставка (PDF)` : `${kpNum} КП и Смета (PDF)`,
         html: `<table class="preview-table"><thead><tr><th>Чистая зона печати А4 (клиенту)</th><th>Скрытый блок справа (только вам)</th></tr></thead><tbody>
           <tr><td>Выбор масштаба: <strong>На 1 ${escHtml(cat.unit)} / На партию / На месяц</strong></td><td>Реальная себестоимость и налог по смете</td></tr>
           <tr><td>До 10 позиций из прайса, скидка клиента, реквизиты, без лишних надписей</td><td><strong>Чистая прибыль по КП</strong> и маржа %</td></tr>
@@ -609,7 +614,7 @@ const STORAGE_PREFIX = 'marzha2_calc_v2_';
       };
 
       const pfTab = {
-        label: '📊 План-Факт (200 строк)',
+        label: `${pfNum} План-Факт (200)`,
         html: `<table class="preview-table"><thead><tr><th>Блок листа</th><th>Что показывает автоматически</th></tr></thead><tbody>
           <tr><td>Верхний дашборд (4 блока)</td><td>Цель · Чистая прибыль (с налоговым щитом УСН 15% и мин. 1%) · Чек · Прогресс-бар</td></tr>
           <tr><td>Журнал на 200 заказов</td><td>Выбираете позицию — статус «Отменён» автоматически обнуляется и исключается из итогов</td></tr>
@@ -627,9 +632,10 @@ const STORAGE_PREFIX = 'marzha2_calc_v2_';
       catId: 'craft', calcMode: 'batch', includeOverhead: false,
       priceMode: 'price', targetPct: 35,
       taxMode: '6', customTaxRate: 6, customTaxBase: 'revenue',
+      serviceHours: 1.5, wbLogTo: 85, wbLogBack: 50, wbBuyout: 88,
       extras: JSON.parse(JSON.stringify(CATEGORIES[0].extras)),
       recipe: [], activePreviewTab: 3,
-      lastCalc: null
+      lastCalc: null, isSharedView: false
     };
     let activeModalMode = 'single';
     let lastFocusedEl = null;
@@ -670,7 +676,7 @@ const STORAGE_PREFIX = 'marzha2_calc_v2_';
         b.type = 'button';
         b.className = 'cat-btn' + (c.id === state.catId ? ' active' : '');
         b.innerHTML = `<span>${escHtml(c.label)}</span><span class="cat-tag">${escHtml(c.tag)}</span>`;
-        b.addEventListener('click', () => selectCategory(c.id, true, false));
+        b.addEventListener('click', () => selectCategory(c.id, true, true));
         el.appendChild(b);
       });
       renderPricingChips();
@@ -684,7 +690,7 @@ const STORAGE_PREFIX = 'marzha2_calc_v2_';
         chip.type = 'button';
         chip.className = 'niche-chip' + (c.id === state.catId ? ' active' : '');
         chip.textContent = c.short;
-        chip.addEventListener('click', () => selectCategory(c.id, true, false));
+        chip.addEventListener('click', () => selectCategory(c.id, true, true));
         box.appendChild(chip);
       });
 
@@ -856,7 +862,9 @@ const STORAGE_PREFIX = 'marzha2_calc_v2_';
       $('fieldBatchQty').classList.toggle('hidden', !isBatch);
       $('fieldBatchDiscount').classList.toggle('hidden', !isBatch);
       $('fieldMonthQty').classList.toggle('hidden', !isMonth);
-      $('coreFieldsGrid').className = isMonth ? 'row2' : 'row2';
+      $('fieldServiceHours').classList.toggle('hidden', cat.id !== 'beauty');
+      $('wbLogisticsBox').classList.toggle('hidden', cat.id !== 'ecom');
+      $('pdfBtnLabel').textContent = cat.id === 'ecom' ? 'Отчёт SKU (PDF)' : 'Смета PDF (А4)';
       $('lblBatchQty').textContent = cat.id === 'ecom' ? `Количество в поставке (${cat.unit})` : `Количество в партии (${cat.unit})`;
       $('lblMonthQty').textContent = `План продаж в месяц (${cat.unit})`;
 
@@ -976,6 +984,9 @@ const STORAGE_PREFIX = 'marzha2_calc_v2_';
     }
 
     function selectCategory(id, shouldSave, tryRestore) {
+      pdfExtraItems = [];
+      state.isSharedView = false;
+      $('sharedLinkBanner').classList.add('hidden');
       const c = CATEGORIES.find(x => x.id === id) || CATEGORIES[0];
       if (tryRestore && loadFromStorage(c.id)) return;
       state.catId = c.id;
@@ -984,6 +995,8 @@ const STORAGE_PREFIX = 'marzha2_calc_v2_';
       state.targetPct = c.id === 'pvd' ? 22 : (c.id === 'ecom' ? 25 : 35);
       state.taxMode = String(c.tax);
       state.includeOverhead = false;
+      state.serviceHours = 1.5;
+      state.wbLogTo = 85; state.wbLogBack = 50; state.wbBuyout = 88;
       state.extras = JSON.parse(JSON.stringify(c.extras));
       state.recipe = c.recipe ? JSON.parse(JSON.stringify(c.recipe)) : [];
       state.activePreviewTab = c.arch === 'standard' ? 3 : 4;
@@ -992,6 +1005,8 @@ const STORAGE_PREFIX = 'marzha2_calc_v2_';
       $('monthQty').value = c.monthQty; $('overheadDivisor').value = c.monthQty;
       $('batchQty').value = c.batchQty; $('batchDiscount').value = c.batchDiscount;
       $('fixedMonthly').value = c.fixedMonthly;
+      $('serviceHours').value = state.serviceHours;
+      $('wbLogTo').value = state.wbLogTo; $('wbLogBack').value = state.wbLogBack; $('wbBuyout').value = state.wbBuyout;
       $('bizPick').value = '';
       renderCats(); renderRecipeUI(); renderModeUI(); renderTaxUI(); renderExtras(); renderPreviewSection();
       calc(shouldSave !== false);
@@ -1031,6 +1046,20 @@ const STORAGE_PREFIX = 'marzha2_calc_v2_';
       const scaleQty = isUnit ? 1 : (isBatch ? batchQty : monthQty);
       const discFactor = isBatch ? Math.max(0.05, 1 - batchDiscount / 100) : 1;
 
+      // 0. Niche live logistics buyout calculation for WB / Ozon
+      if (cat.id === 'ecom' && state.extras[0]) {
+        const lTo = parseNum($('wbLogTo').value, 0, 1e6);
+        const lBack = parseNum($('wbLogBack').value, 0, 1e6);
+        const buyPct = Math.max(5, Math.min(100, parseNum($('wbBuyout').value, 5, 100)));
+        state.wbLogTo = lTo; state.wbLogBack = lBack; state.wbBuyout = buyPct;
+        const pBuy = buyPct / 100;
+        const realLog = Math.round(lTo / pBuy + ((1 - pBuy) / pBuy) * lBack);
+        state.extras[0].val = realLog;
+        const logInp = document.querySelector('#exrow_0 .e-val');
+        if (logInp && document.activeElement !== logInp) logInp.value = realLog;
+        $('wbLogNote').innerHTML = `При выкупе ${buyPct}% реальная логистика на 1 выкупленный заказ: <b>${fmt(realLog)}</b> (вместо ${fmt(lTo)})`;
+      }
+
       // 1. Collect non-percentage fixed costs & percentage expense rates FIRST (no circularity!)
       let nonPctVarPerUnit = baseCost;
       let pctSumRate = 0;
@@ -1048,19 +1077,23 @@ const STORAGE_PREFIX = 'marzha2_calc_v2_';
       const fixedPlusNonPct = nonPctVarPerUnit * scaleQty + orderFixedTotal + overheadForScale;
       const fixedCostPerUnit = fixedPlusNonPct / scaleQty;
 
-      // 2. Solve active selling price according to 3-mode Pricing (price | margin | markup)
+      // 2. Solve active selling price according to 3-mode Pricing (with exact 1% min-tax handling for УСН 15% month!)
       const tp = getTaxParams();
       const taxOnRevRate = tp.kind === 'rev' ? tp.rate : 0;
       let basePrice = parseNum($('price').value, 0, 1e9);
-      let effPrice = isBatch ? basePrice * discFactor : basePrice;
+      let effPrice = Math.round((isBatch ? basePrice * discFactor : basePrice) * 100) / 100;
       let priceInvalidMsg = '';
       const roundPrice = v => cat.id === 'pvd' ? Math.round(v * 100) / 100 : Math.round(v);
 
       if (state.priceMode === 'margin') {
         const m = parseNum(state.targetPct, 0, 99.9) / 100;
+        const usesMinTax = Boolean(isMonth && tp.minRev && tp.rate > 0 && m < ((1 - tp.rate) * tp.minRev / tp.rate));
         let denom;
         let maxMarg;
-        if (tp.kind === 'prof') {
+        if (usesMinTax) {
+          denom = 1 - pctSumRate - tp.minRev - m;
+          maxMarg = Math.max(0, (1 - pctSumRate - tp.minRev) * 100);
+        } else if (tp.kind === 'prof') {
           denom = 1 - pctSumRate - (tp.rate < 1 ? m / (1 - tp.rate) : 1);
           maxMarg = Math.max(0, (1 - pctSumRate) * (1 - tp.rate) * 100);
         } else {
@@ -1116,15 +1149,16 @@ const STORAGE_PREFIX = 'marzha2_calc_v2_';
       const margin = scaleRevenue > 0 ? (profit / scaleRevenue) * 100 : 0;
       const markup = scaleCost > 0 ? ((scaleRevenue - scaleCost) / scaleCost) * 100 : 0;
 
-      // Update live price preview badge inside Pricing Panel
+      // Update live price preview badge + Markup Trap warning
       const prevBox = $('priceCalcPreview');
+      const hasCents = Math.abs(effPrice - Math.round(effPrice)) > 0.001;
       if (priceInvalidMsg) {
         prevBox.classList.add('invalid');
         $('pricePreviewLabel').textContent = priceInvalidMsg;
         $('pricePreviewVal').textContent = 'Снизьте %';
       } else {
         prevBox.classList.remove('invalid');
-        const pDisp = cat.id === 'pvd' ? fmtDec(effPrice) : fmt(effPrice);
+        const pDisp = (cat.id === 'pvd' || hasCents) ? fmtDec(effPrice) : fmt(effPrice);
         if (state.priceMode === 'margin') {
           $('pricePreviewLabel').textContent = isBatch && batchDiscount > 0
             ? `Цена в смете (розн. ${fmt(basePrice)}):`
@@ -1140,6 +1174,7 @@ const STORAGE_PREFIX = 'marzha2_calc_v2_';
           $('pricePreviewVal').textContent = pDisp;
         }
       }
+      $('markupTrapHint').classList.toggle('hidden', !(state.priceMode === 'markup' && profit < 0 && effPrice > 0));
 
       // 5. Update KPIs with smooth animated counters + pulse
       animateNumber($('kpiProfit'), profit, fmt);
@@ -1205,13 +1240,26 @@ const STORAGE_PREFIX = 'marzha2_calc_v2_';
         $('pctCost').textContent = '0%'; $('pctTax').textContent = '0%'; $('pctProf').textContent = '0%';
       }
 
-      // 7. Honest Breakeven (includes BOTH fixedMonthly AND orderFixedTotal in month mode!)
+      // 7. Honest Breakeven (includes 1% min-tax for УСН 15% month + niche KPIs: ROI / ₽/час / 1 тонна!)
+      const effZeroTax = (isMonth && tp.minRev) ? tp.minRev : taxOnRevRate;
       if (overheadOn && fixedMonthly > 0) {
-        const contribPerUnit = effPrice * (1 - pctSumRate - taxOnRevRate) - nonPctVarPerUnit;
+        const contribPerUnit = effPrice * (1 - pctSumRate - effZeroTax) - nonPctVarPerUnit;
         const fixedPool = fixedMonthly + (isMonth ? orderFixedTotal : 0);
         const bep = contribPerUnit > 0 ? Math.ceil(fixedPool / contribPerUnit) : 0;
         $('lblBottomMetric').textContent = 'Продаж в месяц для выхода в ноль:';
         $('kpiBottomMetric').textContent = contribPerUnit > 0 ? bep.toLocaleString('ru-RU') + ' ' + cat.unit : 'Цена ниже себестоимости';
+      } else if (cat.id === 'beauty') {
+        const hrs = Math.max(0.25, parseNum($('serviceHours').value, 0.25, 100));
+        state.serviceHours = hrs;
+        $('lblBottomMetric').textContent = `Чистая прибыль в час (${hrs} ч / усл.):`;
+        $('kpiBottomMetric').textContent = fmt(profitPerUnit / hrs) + '/ч';
+      } else if (cat.id === 'ecom' && baseCost > 0) {
+        const roi = (profitPerUnit / baseCost) * 100;
+        $('lblBottomMetric').textContent = 'ROI на вложения в закупку товара:';
+        $('kpiBottomMetric').textContent = roi.toFixed(0) + '%';
+      } else if (cat.id === 'pvd' && isUnit) {
+        $('lblBottomMetric').textContent = 'Чистая прибыль с 1 тонны (1 000 кг):';
+        $('kpiBottomMetric').textContent = fmt(profit * 1000);
       } else if (isBatch) {
         $('lblBottomMetric').textContent = `Чистая прибыль с 1 ${cat.unit} в партии:`;
         $('kpiBottomMetric').textContent = fmt(profitPerUnit);
@@ -1220,8 +1268,8 @@ const STORAGE_PREFIX = 'marzha2_calc_v2_';
         $('kpiBottomMetric').textContent = fmt(profit * 10);
       }
 
-      // 8. Quick Price Check & Stress-Test
-      const denomUnit = 1 - pctSumRate - taxOnRevRate;
+      // 8. Quick Price Check & Stress-Test (red loss emphasis + quiet PRO bridge!)
+      const denomUnit = 1 - pctSumRate - effZeroTax;
       const minEffUnitPrice = denomUnit > 0 ? fixedCostPerUnit / denomUnit : 0;
       const revDisc10 = scaleRevenue * 0.9;
       const costDisc10 = fixedPlusNonPct + revDisc10 * pctSumRate;
@@ -1231,16 +1279,19 @@ const STORAGE_PREFIX = 'marzha2_calc_v2_';
 
       $('hooks').innerHTML = effPrice > 0 && denomUnit > 0 ? `
         <strong>Быстрая проверка вашей цены</strong>
-        <p>• Красная цена (ноль): <b>${cat.id === 'pvd' ? fmtDec(minEffUnitPrice) : fmt(minEffUnitPrice)}</b> за 1 ${escHtml(cat.unit)}${tp.minRev ? ' (без учёта мин. 1%)' : ''}.</p>
-        <p>• Сырьё +10%: прибыль <b>${fmt(profRawUp10)}</b> · Доп. скидка −10%: <b>${fmt(profDisc10)}</b>.</p>
+        <p>• Красная цена (ноль): <b>${(cat.id === 'pvd' || hasCents) ? fmtDec(minEffUnitPrice) : fmt(minEffUnitPrice)}</b> за 1 ${escHtml(cat.unit)}.</p>
+        <p>• Сырьё +10%: <b class="${profRawUp10 < 0 ? 'loss-text' : ''}">${fmt(profRawUp10)}</b> · Доп. скидка −10%: <b class="${profDisc10 < 0 ? 'loss-text' : ''}">${fmt(profDisc10)}</b>.</p>
+        <p class="hooks-pro"><button type="button" class="link-btn" id="hooksProLink">В PRO эта проверка работает сразу на весь прайс (до 150 товаров) →</button></p>
       ` : '';
+      const hLink = $('hooksProLink');
+      if (hLink) hLink.addEventListener('click', () => { $('pro-preview').scrollIntoView({ behavior: reduceMotion() ? 'auto' : 'smooth' }); });
 
       state.lastCalc = {
         cat, baseCost, basePrice, effPrice, scaleQty, scaleRevenue, scaleCost, tax, profit, margin, markup,
-        batchQty, batchDiscount, monthQty, fixedMonthly, overheadDivisor, overheadOn, nonPctVarPerUnit, pctSumRate, orderFixedTotal, fixedPlusNonPct
+        batchQty, batchDiscount, monthQty, fixedMonthly, overheadDivisor, overheadOn, nonPctVarPerUnit, pctSumRate, orderFixedTotal, fixedPlusNonPct, effZeroTax
       };
 
-      if (shouldSave) saveToStorage(false);
+      if (shouldSave && !state.isSharedView) saveToStorage(false);
     }
 
     /* ==================== PREMIUM 3/4-TAB FREE EXCEL EXPORT (AUDIT-CLEAN) ==================== */
@@ -1252,8 +1303,9 @@ const STORAGE_PREFIX = 'marzha2_calc_v2_';
       const hasRecipe = cat.arch !== 'standard' && state.recipe.length > 0;
       const isPctRec = cat.arch === 'recipe_pct';
 
-      // Exact unit price rounded to 2 decimals for PVD, whole rubles for others -> guarantees Qty * Price === Sum in KP!
-      const kpUnitPrice = cat.id === 'pvd' ? Math.round(c.effPrice * 100) / 100 : Math.round(c.effPrice);
+      // Unified exact unit price (same to the kopeck across Site, PDF, and Free Excel!)
+      const kpUnitPrice = Math.round(c.effPrice * 100) / 100;
+      const kpHasCents = Math.abs(kpUnitPrice - Math.round(kpUnitPrice)) > 0.001;
       const scaleQty = c.scaleQty;
       const scaleRevenue = Math.round(scaleQty * kpUnitPrice * 100) / 100;
       const baseCost = Math.round(c.baseCost * 100) / 100;
@@ -1339,12 +1391,13 @@ const STORAGE_PREFIX = 'marzha2_calc_v2_';
       s1.put(2, 1, 2, 'str', '  Жёлтые ячейки — ваш ввод   |   Серые — живые формулы   |   Мятные — чистая прибыль', null, [2, 7]);
 
       s1.put(4, 1, 3, 'str', '1. ПАРАМЕТРЫ ВАШЕГО РАСЧЁТА', null, [4, 3]);
-      [5,6,7,8,9,10,11,12].forEach(r => s1.setHeight(r, 24));
+      [5,6,8,9,10,11,12].forEach(r => s1.setHeight(r, 24));
+      s1.setHeight(7, 30);
       s1.put(5, 1, 7, 'str', 'Компания / мастерская'); s1.put(5, 2, 9, 'str', brand, null, [5, 3]);
       s1.put(6, 1, 7, 'str', 'Товар / услуга'); s1.put(6, 2, 9, 'str', product, null, [6, 3]);
       s1.put(7, 1, 7, 'str', 'Режим и ценообразование'); s1.put(7, 2, 13, 'str', modeName + ' · ' + pricingModeLabel, null, [7, 3]);
       s1.put(8, 1, 8, 'str', 'Количество в смете (' + cat.unit + ')'); s1.put(8, 2, 11, 'num', scaleQty, null, [8, 3]);
-      s1.put(9, 1, 8, 'str', 'Цена продажи за 1 ' + cat.unit + ' (₽)'); s1.put(9, 2, 10, 'num', kpUnitPrice, null, [9, 3]);
+      s1.put(9, 1, 8, 'str', 'Цена продажи за 1 ' + cat.unit + ' (₽)'); s1.put(9, 2, (cat.id === 'pvd' || kpHasCents) ? 15 : 10, 'num', kpUnitPrice, null, [9, 3]);
       s1.put(10, 1, 7, 'str', hasRecipe ? 'Сырьё по рецептуре (₽ / ' + cat.unit + ')' : 'Сырьё / закупка за 1 ' + cat.unit + ' (₽)');
       if (hasRecipe) {
         s1.put(10, 2, 15, 'formula', `'Ваша рецептура'!E${recTotalRow}`, baseCost, [10, 3]);
@@ -1450,9 +1503,10 @@ const STORAGE_PREFIX = 'marzha2_calc_v2_';
       s1.put(5, 5, 7, 'str', 'Статус прибыльности');
       s1.put(5, 6, profNum < 0 ? 25 : 20, 'formula', `IF(C${profRow}<0,"УБЫТОК — поднимите цену!",IF(C${margRow}>=0.25,"Отличная маржа (≥ 25%)",IF(C${margRow}>=0.12,"Средняя маржа (12–25%)","Опасно низкая (< 12%)")))`, healthText, [5, 7]);
 
-      const denomBe = 1 - pctSumRate - taxOnRevRate;
+      const effZeroTax = c.effZeroTax !== undefined ? c.effZeroTax : taxOnRevRate;
+      const denomBe = 1 - pctSumRate - effZeroTax;
       const minPriceNum = denomBe > 0 ? Math.round(((nonPctSumVal / scaleQty) / denomBe) * 100) / 100 : 0;
-      const minPriceFormula = `IF((1-${pctRateExpr}-${taxOnRevRate.toFixed(4)})<=0,0,IFERROR((${nonPctExpr}/B8)/(1-${pctRateExpr}-${taxOnRevRate.toFixed(4)}),0))`;
+      const minPriceFormula = `IF((1-${pctRateExpr}-${effZeroTax.toFixed(4)})<=0,0,IFERROR((${nonPctExpr}/B8)/(1-${pctRateExpr}-${effZeroTax.toFixed(4)}),0))`;
       s1.put(6, 5, 7, 'str', '«Красная цена» (ноль за 1 ед.)');
       s1.put(6, 6, 25, 'formula', minPriceFormula, minPriceNum, [6, 7]);
 
@@ -1511,7 +1565,8 @@ const STORAGE_PREFIX = 'marzha2_calc_v2_';
       s1.put(22, 5, 3, 'str', 'НАВИГАЦИЯ ПО КНИГЕ «МАРЖА 2.0»', null, [22, 7]);
       s1.put(23, 5, 21, 'str', (hasRecipe ? 'Вкладки «Ваша рецептура» и «Смета для клиента (А4)» — живой рецепт и чистый печатный бланк КП без вашей себестоимости.' : 'Вкладка «Смета для клиента (А4)» — чистый печатный бланк КП без вашей себестоимости. Сохраняйте в PDF и отправляйте заказчику!'), null, [23, 7]);
       s1.put(24, 5, 21, 'str', 'Вкладка «Что внутри PRO» — сравнение с полной версией (до 150 позиций, цена от маржи % построчно, План-Факт на 200 заказов).', null, [24, 7]);
-      s1.put(25, 5, 20, 'str', '1 модель PRO: 990 ₽   |   Все 5 моделей (ALL-IN): 2 490 ₽', null, [25, 7]);
+      const ctaUrl = (SITE_URL || 'https://marzha2.ru/') + '#pricing';
+      s1.put(25, 5, 29, 'formula', `HYPERLINK("${ctaUrl}","→ Полная PRO-версия (150 позиций): 990 ₽ | ALL-IN: 2 490 ₽")`, '→ Полная PRO-версия (150 позиций): 990 ₽ | ALL-IN: 2 490 ₽', [25, 7]);
 
       sheets.push({ name: 'Расчёт и Сценарии', xml: s1.toXml([36, 17, 18, 3, 30, 17, 19], { tab: '065F46', grid: false }) });
 
@@ -1565,7 +1620,7 @@ const STORAGE_PREFIX = 'marzha2_calc_v2_';
       sk.put(10, 5, 5, 'str', 'Цена за 1 ' + cat.unit);
       sk.put(10, 6, 6, 'str', 'Сумма (₽)');
 
-      const kpPriceStyle = cat.id === 'pvd' ? 15 : 14;
+      const kpPriceStyle = (cat.id === 'pvd' || kpHasCents) ? 15 : 14;
       sk.put(11, 1, 24, 'num', 1);
       sk.put(11, 2, 8, 'formula', `'Расчёт и Сценарии'!B6`, product, [11, 3]);
       sk.put(11, 4, 24, 'formula', `'Расчёт и Сценарии'!B8`, scaleQty);
@@ -1667,9 +1722,8 @@ const STORAGE_PREFIX = 'marzha2_calc_v2_';
         sp.put(rr, 6, isAll ? 18 : 17, 'num', mp);
       });
 
-      const ctaUrl = (SITE_URL || 'https://marzha2.ru/') + '#pricing';
-      sp.setHeight(27, 32);
-      sp.put(27, 1, 20, 'formula', `HYPERLINK("${ctaUrl}","Открыть все PRO-модели на сайте: ${ctaUrl}")`, 'Открыть все PRO-модели на сайте: ' + ctaUrl, [27, 6]);
+      sp.setHeight(27, 34);
+      sp.put(27, 1, 29, 'formula', `HYPERLINK("${ctaUrl}","  → Открыть все 5 PRO-моделей на marzha2.ru (оплата 1 раз, навсегда без подписок)")`, '  → Открыть все 5 PRO-моделей на marzha2.ru (оплата 1 раз, навсегда без подписок)', [27, 6]);
 
       sheets.push({ name: 'Что внутри PRO', xml: sp.toXml([24, 18, 22, 18, 24, 18], { tab: '047857', grid: false }) });
 
@@ -1685,11 +1739,22 @@ const STORAGE_PREFIX = 'marzha2_calc_v2_';
       setTimeout(() => URL.revokeObjectURL(a.href), 2500);
 
       const tabNames = hasRecipe ? '4 вкладки: расчёт, рецептура, смета А4 и обзор PRO' : '3 вкладки: расчёт, смета А4 и обзор PRO';
-      const btn = $('excelBtn');
-      const oldTxt = btn.textContent;
-      btn.textContent = '✓ Файл скачан!';
-      setTimeout(() => { btn.textContent = oldTxt; }, 2200);
+      const btnSpan = $('excelBtn').querySelector('span');
+      if (btnSpan) {
+        const oldTxt = btnSpan.textContent;
+        btnSpan.textContent = '✓ Файл скачан!';
+        setTimeout(() => { btnSpan.textContent = oldTxt; }, 2200);
+      }
       showMsg(`Файл ${safeName} скачан (${tabNames}).`);
+      showPostExportBridge(safeName, c);
+    }
+
+    function showPostExportBridge(fileName, c) {
+      try { if (sessionStorage.getItem('marzha2_hide_bridge') === '1') return; } catch (e) {}
+      const prodName = ($('productName').value || c.cat.product).trim();
+      $('postExportTitle').textContent = `✓ Готово: ${fileName}`;
+      $('postExportBody').innerHTML = `Вы посчитали <strong>1 позицию</strong> («${escHtml(prodName.slice(0, 42))}», маржа <strong>${c.margin.toFixed(1)}%</strong>). В PRO-системе «${escHtml(c.cat.label)}» до <strong>150 позиций</strong> пересчитываются за 1 клик при росте цен сырья + План-Факт на 200 заказов.`;
+      $('postExportCard').classList.remove('hidden');
     }
 
     /* ==================== A4 PDF QUOTE MODAL (UP TO 3 POSITIONS) ==================== */
@@ -1715,19 +1780,20 @@ const STORAGE_PREFIX = 'marzha2_calc_v2_';
       const c = state.lastCalc;
       const box = $('pdfItemsBox');
       box.innerHTML = '';
-      const mainUnitPrice = c.cat.id === 'pvd' ? Math.round(c.effPrice * 100) / 100 : Math.round(c.effPrice);
+      const mainUnitPrice = Math.round(c.effPrice * 100) / 100;
+      const mainHasCents = Math.abs(mainUnitPrice - Math.round(mainUnitPrice)) > 0.001;
       const mainName = ($('productName').value || c.cat.product).trim();
 
-      // Row 1: Locked live from calculator (zero cost exposure)
+      // Row 1: Locked live from calculator (zero cost exposure, exact match with A4 & Excel!)
       const mainCard = document.createElement('div');
       mainCard.className = 'pdf-item-card';
       mainCard.innerHTML = `
         <div class="pdf-item-head">
           <span>Позиция 1 (из калькулятора)</span>
-          <strong class="tnum" style="color:var(--brand);">${fmt(mainUnitPrice * c.scaleQty)}</strong>
+          <strong class="tnum" style="color:var(--brand);">${fmt(Math.round(mainUnitPrice * c.scaleQty * 100) / 100)}</strong>
         </div>
         <div style="font-size:0.82rem;font-weight:600;color:var(--ink);">${escHtml(mainName)}</div>
-        <div style="font-size:0.75rem;color:var(--muted);" class="tnum">${c.scaleQty} ${escHtml(c.cat.unit)} × ${c.cat.id === 'pvd' ? fmtDec(mainUnitPrice) : fmt(mainUnitPrice)}</div>
+        <div style="font-size:0.75rem;color:var(--muted);" class="tnum">${c.scaleQty} ${escHtml(c.cat.unit)} × ${(c.cat.id === 'pvd' || mainHasCents) ? fmtDec(mainUnitPrice) : fmt(mainUnitPrice)}</div>
       `;
       box.appendChild(mainCard);
 
@@ -1849,14 +1915,99 @@ const STORAGE_PREFIX = 'marzha2_calc_v2_';
       mount.innerHTML = '';
       mount.appendChild($('a4PreviewSheet').cloneNode(true));
       document.body.classList.add('printing-pdf');
+      let cleaned = false;
+      const mql = window.matchMedia ? window.matchMedia('print') : null;
       const cleanup = () => {
+        if (cleaned) return;
+        cleaned = true;
         document.body.classList.remove('printing-pdf');
         mount.innerHTML = '';
         window.removeEventListener('afterprint', cleanup);
+        if (mql && mql.removeEventListener) mql.removeEventListener('change', onMql);
       };
+      const onMql = e => { if (!e.matches) cleanup(); };
       window.addEventListener('afterprint', cleanup);
+      if (mql && mql.addEventListener) mql.addEventListener('change', onMql);
       window.print();
-      setTimeout(cleanup, 1500);
+    }
+
+    /* ==================== PRIVATE SHARE LINK (#calc=v1.<base64url>, 0 SERVER!) ==================== */
+    function toBase64Url(bytes) {
+      let bin = '';
+      for (let i = 0; i < bytes.length; i++) bin += String.fromCharCode(bytes[i]);
+      return btoa(bin).replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, '');
+    }
+    function fromBase64Url(str) {
+      const pad = '='.repeat((4 - (str.length % 4)) % 4);
+      const bin = atob(str.replace(/-/g, '+').replace(/_/g, '/') + pad);
+      const out = new Uint8Array(bin.length);
+      for (let i = 0; i < bin.length; i++) out[i] = bin.charCodeAt(i);
+      return out;
+    }
+    function buildShareHash() {
+      const cleanStr = s => String(s ?? '').replace(/[\x00-\x1F\x7F]/g, '').slice(0, 80);
+      const data = {
+        v: 1, c: state.catId, m: state.calcMode, pm: state.priceMode, tp: state.targetPct,
+        tx: state.taxMode, tr: state.customTaxRate, tb: state.customTaxBase, oh: state.includeOverhead ? 1 : 0,
+        bc: parseNum($('baseCost').value, 0, 1e9), p: parseNum($('price').value, 0, 1e9),
+        bq: parseNum($('batchQty').value, 1, 1e9), bd: parseNum($('batchDiscount').value, 0, 90),
+        mq: parseNum($('monthQty').value, 1, 1e9), fm: parseNum($('fixedMonthly').value, 0, 1e10),
+        od: parseNum($('overheadDivisor').value, 1, 1e9), sh: state.serviceHours,
+        wl: [state.wbLogTo, state.wbLogBack, state.wbBuyout],
+        bn: cleanStr($('brandName').value), pn: cleanStr($('productName').value),
+        ex: state.extras.slice(0, 15).map(e => [e.on ? 1 : 0, cleanStr(e.name), e.type, e.val]),
+        rc: state.recipe.slice(0, 15).map(r => [cleanStr(r.name), r.unitPrice, r.qty, r.loss])
+      };
+      return '#calc=v1.' + toBase64Url(new TextEncoder().encode(JSON.stringify(data)));
+    }
+    function loadFromShareHash() {
+      try {
+        const h = window.location.hash || '';
+        if (!h.startsWith('#calc=v1.') || h.length > 4096) return false;
+        const jsonStr = new TextDecoder().decode(fromBase64Url(h.slice(9)));
+        const d = JSON.parse(jsonStr);
+        if (!d || typeof d !== 'object' || d.v !== 1) return false;
+        const has = k => Object.prototype.hasOwnProperty.call(d, k);
+        const validCat = CATEGORIES.find(c => c.id === d.c);
+        if (!validCat) return false;
+        const cleanStr = s => String(s ?? '').replace(/[\x00-\x1F\x7F]/g, '').slice(0, 100);
+        state.catId = validCat.id;
+        state.isSharedView = true;
+        state.calcMode = ['unit', 'batch', 'month'].includes(d.m) ? d.m : (validCat.defaultMode || 'batch');
+        state.priceMode = ['price', 'margin', 'markup'].includes(d.pm) ? d.pm : 'price';
+        state.targetPct = has('tp') ? parseNum(d.tp, 0, 5000) : 35;
+        state.taxMode = ['4', '6', '15', 'custom'].includes(String(d.tx)) ? String(d.tx) : String(validCat.tax);
+        state.customTaxRate = has('tr') ? parseNum(d.tr, 0, 100) : 6;
+        state.customTaxBase = d.tb === 'profit' ? 'profit' : 'revenue';
+        state.includeOverhead = Boolean(d.oh);
+        state.serviceHours = has('sh') ? parseNum(d.sh, 0.25, 100) : 1.5;
+        if (Array.isArray(d.wl) && d.wl.length === 3) {
+          state.wbLogTo = parseNum(d.wl[0], 0, 1e6);
+          state.wbLogBack = parseNum(d.wl[1], 0, 1e6);
+          state.wbBuyout = parseNum(d.wl[2], 5, 100);
+        }
+        state.extras = Array.isArray(d.ex) && d.ex.length
+          ? d.ex.slice(0, 15).map(e => ({ on: Boolean(e && e[0]), name: cleanStr(e && e[1]), type: ['unit','pct','order'].includes(e && e[2]) ? e[2] : 'unit', val: parseNum(e && e[3], 0, 1e9) }))
+          : JSON.parse(JSON.stringify(validCat.extras));
+        state.recipe = Array.isArray(d.rc)
+          ? d.rc.slice(0, 15).map(r => ({ name: cleanStr(r && r[0]), unitPrice: parseNum(r && r[1], 0, 1e9), qty: parseNum(r && r[2], 0, 1e9), loss: parseNum(r && r[3], 0, 95) }))
+          : (validCat.recipe ? JSON.parse(JSON.stringify(validCat.recipe)) : []);
+        $('brandName').value = has('bn') ? cleanStr(d.bn) : validCat.brand;
+        $('productName').value = has('pn') ? cleanStr(d.pn) : validCat.product;
+        $('baseCost').value = has('bc') ? parseNum(d.bc, 0, 1e9) : validCat.baseCost;
+        $('price').value = has('p') ? parseNum(d.p, 0, 1e9) : validCat.price;
+        $('batchQty').value = has('bq') ? parseNum(d.bq, 1, 1e9) : validCat.batchQty;
+        $('batchDiscount').value = has('bd') ? parseNum(d.bd, 0, 90) : validCat.batchDiscount;
+        $('monthQty').value = has('mq') ? parseNum(d.mq, 1, 1e9) : validCat.monthQty;
+        $('fixedMonthly').value = has('fm') ? parseNum(d.fm, 0, 1e10) : validCat.fixedMonthly;
+        $('overheadDivisor').value = has('od') ? parseNum(d.od, 1, 1e9) : validCat.monthQty;
+        $('serviceHours').value = state.serviceHours;
+        $('wbLogTo').value = state.wbLogTo; $('wbLogBack').value = state.wbLogBack; $('wbBuyout').value = state.wbBuyout;
+        $('sharedLinkBanner').classList.remove('hidden');
+        renderCats(); renderRecipeUI(); renderModeUI(); renderTaxUI(); renderExtras(); renderPreviewSection();
+        calc(false); // Never overwrite recipient's localStorage automatically!
+        return true;
+      } catch (e) { return false; }
     }
 
     /* ==================== PER-NICHE STORAGE (SAFE & VALIDATED) ==================== */
@@ -1972,11 +2123,44 @@ const STORAGE_PREFIX = 'marzha2_calc_v2_';
     document.querySelectorAll('.tax-btn').forEach(b => b.addEventListener('click', () => { state.taxMode = b.dataset.tax; renderTaxUI(); calc(true); }));
     $('customTaxRate').addEventListener('input', e => { state.customTaxRate = parseNum(e.target.value, 0, 100); calc(true); });
     $('customTaxBase').addEventListener('change', e => { state.customTaxBase = e.target.value; calc(true); });
-    ['baseCost', 'price', 'monthQty', 'overheadDivisor', 'fixedMonthly', 'batchQty', 'batchDiscount', 'brandName', 'productName'].forEach(id => $(id).addEventListener('input', () => calc(true)));
+    ['baseCost', 'price', 'monthQty', 'overheadDivisor', 'fixedMonthly', 'batchQty', 'batchDiscount', 'brandName', 'productName', 'serviceHours', 'wbLogTo', 'wbLogBack', 'wbBuyout'].forEach(id => $(id).addEventListener('input', () => calc(true)));
 
     $('excelBtn').addEventListener('click', exportStyledExcel);
     $('pdfBtn').addEventListener('click', openPdfModal);
-    $('saveBtn').addEventListener('click', () => saveToStorage(true));
+    $('saveBtn').addEventListener('click', () => { state.isSharedView = false; $('sharedLinkBanner').classList.add('hidden'); saveToStorage(true); });
+    $('shareBtn').addEventListener('click', async () => {
+      const shareUrl = window.location.origin + window.location.pathname + buildShareHash();
+      if (shareUrl.length > 2048) { showMsg('Слишком длинный расчёт для ссылки — используйте выгрузку Excel.'); return; }
+      try {
+        if (navigator.clipboard && navigator.clipboard.writeText) await navigator.clipboard.writeText(shareUrl);
+        else throw new Error('fallback');
+      } catch {
+        const ta = document.createElement('textarea');
+        ta.value = shareUrl; ta.style.position = 'fixed'; ta.style.opacity = '0';
+        document.body.appendChild(ta); ta.select();
+        try { document.execCommand('copy'); } catch (e) {}
+        document.body.removeChild(ta);
+      }
+      showMsg('Приватная ссылка скопирована — цифры зашиты в ссылку и не уходят на сервер.');
+    });
+    $('saveSharedBtn').addEventListener('click', () => {
+      state.isSharedView = false;
+      $('sharedLinkBanner').classList.add('hidden');
+      try { history.replaceState(null, '', window.location.pathname + window.location.search); } catch (e) {}
+      saveToStorage(true);
+    });
+    $('exitSharedBtn').addEventListener('click', () => {
+      try { history.replaceState(null, '', window.location.pathname + window.location.search); } catch (e) {}
+      selectCategory(state.catId, false, true);
+    });
+    $('closePostExportBtn').addEventListener('click', () => {
+      $('postExportCard').classList.add('hidden');
+      try { sessionStorage.setItem('marzha2_hide_bridge', '1'); } catch (e) {}
+    });
+    $('postExportPreviewBtn').addEventListener('click', () => {
+      $('pro-preview').scrollIntoView({ behavior: reduceMotion() ? 'auto' : 'smooth' });
+    });
+    $('postExportProBtn').addEventListener('click', () => openModal('single'));
     $('copyBtn').addEventListener('click', async () => {
       const txt = [
         `Маржа 2.0 — ${$('brandName').value} (${$('productName').value})`,
@@ -2081,13 +2265,28 @@ const STORAGE_PREFIX = 'marzha2_calc_v2_';
       document.querySelectorAll('.reveal').forEach(el => el.classList.add('in'));
     }
 
-    // Initialization: respect ?niche= -> body[data-default-niche] (WITH per-niche localStorage restore!) -> last saved -> craft
+    // Initialization: #calc=v1 share link -> ?niche= -> body[data-default-niche] -> clean homepage craft (+ optional restore chip for other niche!)
     const urlNiche = new URLSearchParams(window.location.search).get('niche');
     const pageNiche = (document.body && document.body.dataset && document.body.dataset.defaultNiche) || '';
-    if (urlNiche && CATEGORIES.some(c => c.id === urlNiche)) {
+    if (loadFromShareHash()) {
+      // Opened via private share link (#calc=v1....)
+    } else if (urlNiche && CATEGORIES.some(c => c.id === urlNiche)) {
       selectCategory(urlNiche, false, true);
     } else if (pageNiche && CATEGORIES.some(c => c.id === pageNiche)) {
       selectCategory(pageNiche, false, true);
-    } else if (!loadFromStorage()) {
-      selectCategory('craft', false, false);
+    } else {
+      if (!loadFromStorage('craft')) selectCategory('craft', false, false);
+      try {
+        const lastId = localStorage.getItem(STORAGE_PREFIX + 'last');
+        if (lastId && lastId !== 'craft' && CATEGORIES.some(c => c.id === lastId) && localStorage.getItem(storageKeyFor(lastId))) {
+          const otherCat = CATEGORIES.find(c => c.id === lastId);
+          $('restoreOtherText').textContent = `У вас есть сохранённый расчёт: ${otherCat.label}`;
+          $('restoreOtherChip').classList.remove('hidden');
+          $('restoreOtherBtn').addEventListener('click', () => {
+            $('restoreOtherChip').classList.add('hidden');
+            selectCategory(lastId, false, true);
+          });
+          $('dismissOtherBtn').addEventListener('click', () => $('restoreOtherChip').classList.add('hidden'));
+        }
+      } catch (e) {}
     }
