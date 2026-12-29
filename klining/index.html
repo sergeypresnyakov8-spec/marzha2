@@ -17,7 +17,7 @@
   <meta property="og:image:height" content="630" />
   <meta name="twitter:card" content="summary_large_image" />
   <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='8' fill='%23056046'/><path d='M7 22L13 15L17.5 18.5L25 10' stroke='%23ffffff' stroke-width='2.6' stroke-linecap='round' stroke-linejoin='round' fill='none'/><circle cx='25' cy='10' r='2.3' fill='%236ee7b7'/></svg>" />
-  <link rel="stylesheet" href="../assets/styles.css?v=7" />
+  <link rel="stylesheet" href="../assets/styles.css?v=8" />
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
@@ -106,7 +106,7 @@
           <div class="v2-step">
             <div class="v2-step-top">
               <span class="v2-step-lbl" id="lblBaseCost">1. Сырьё / закупка (₽)</span>
-              <span class="v2-prod-chip" id="v2ProductChip" title="Товар или услуга">Свеча соевая</span>
+              <span class="v2-prod-chip" id="v2ProductChip" title="Товар или услуга">Генеральная уборка 2-комн. кв. (55 м²)</span>
             </div>
             <div class="v2-big-input-wrap">
               <input type="number" class="v2-big-input tnum" inputmode="decimal" id="baseCost" min="0" step="1" value="480" aria-label="Сырьё или закупка на 1 единицу" />
@@ -176,7 +176,7 @@
             <input type="range" id="profitSlider" class="fintech-slider" min="400" max="3000" step="10" value="1290" aria-label="Ползунок цены, маржи или наценки" />
 
             <div class="v2-inline-price-row">
-              <span class="tnum" style="font-size:0.71rem;color:#044c38;" id="sliderMinLbl">400 ₽</span>
+              <span class="tnum v2-slider-tick" id="sliderMinLbl">400 ₽</span>
               <label class="v2-inline-num" id="wrapManualPrice" title="Точная цена продажи">
                 <input type="number" inputmode="decimal" id="price" min="0" step="1" value="7900" />
                 <span>₽</span>
@@ -185,7 +185,7 @@
                 <input type="number" inputmode="decimal" id="targetPct" min="0" max="5000" step="1" value="35" />
                 <span>%</span>
               </label>
-              <span class="tnum" style="font-size:0.71rem;color:#044c38;" id="sliderMaxLbl">3 000 ₽</span>
+              <span class="tnum v2-slider-tick" id="sliderMaxLbl">3 000 ₽</span>
             </div>
           </div>
         </div>
@@ -596,16 +596,6 @@
           <p>В PRO-таблице «Услуги, ремонт и выезд» есть журнал План-Факт на 200 заказов в месяц: видите выполнение плана, вычет рекламы/аренды, налог и самые прибыльные типы уборок.</p>
         </div>
       </div>
-
-      <div class="author-card">
-        <div class="author-icon" aria-hidden="true">
-          <svg width="22" height="22" viewBox="0 0 24 24" fill="none"><path d="M9 12l2 2 4-4m6 2a9 9 0 1 1-18 0 9 9 0 0 1 18 0z" stroke="#6ee7b7" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
-        </div>
-        <div>
-          <strong>Спроектировано практикующим производственным экономистом — не шаблон от нейросетей</strong>
-          <p>В основе лежат реальные цеховые техкарты, переделы, партии и налоги РФ 2026–2027 гг.: честная формула брутто через (1 − % потерь), пересчёт % комиссий при скидках, налоговый щит УСН 15% с минимальным налогом 1% и учёт НДС 5%/7% — на чистых формулах Excel без макросов.</p>
-        </div>
-      </div>
     </section>
 
     <section class="reveal">
@@ -698,7 +688,7 @@
         <button type="button" class="btn btn-outline btn-sm" id="copyEmailBtn">Скопировать email</button>
       </div>
       <button type="button" id="modalPayBtn" class="btn btn-primary w-full" style="margin-bottom:8px;">Перейти к оплате</button>
-      <div class="modal-legal">Нажимая кнопку оплаты, вы принимаете <a href="offer.html" target="_blank" rel="noopener">Публичную оферту</a> и <a href="privacy.html" target="_blank" rel="noopener">Политику ПДн</a>.</div>
+      <div class="modal-legal" id="modalLegalRow">Нажимая кнопку оплаты, вы принимаете <a href="../offer.html" target="_blank" rel="noopener">Публичную оферту</a> и <a href="../privacy.html" target="_blank" rel="noopener">Политику ПДн</a>.</div>
       <div id="modalNotice" style="font-size:0.77rem;color:var(--muted);text-align:center;"></div>
     </div>
   </div>
@@ -764,6 +754,6 @@
   <!-- Dedicated Top-Level Print Mount (prevents browser fixed-modal clipping!) -->
   <div id="pdfPrintMount" aria-hidden="true"></div>
 
-  <script src="../assets/app.js?v=7"></script>
+  <script src="../assets/app.js?v=8"></script>
 </body>
 </html>

@@ -1231,6 +1231,8 @@
       font-size: 1.85rem !important; font-weight: 800 !important; line-height: 1.12 !important;
       letter-spacing: -0.03em; color: var(--ink) !important;
     }
+    input[readonly].v2-big-input { cursor: pointer; color: var(--brand) !important; }
+    .v2-slider-tick { font-size: 0.71rem; font-weight: 600; color: var(--brand); opacity: 0.85; }
     .v2-big-suffix { font-size: 1.2rem; font-weight: 800; color: var(--muted); flex-shrink: 0; }
     html[data-theme="dark"] .v2-big-input-wrap { border-bottom-color: rgba(148,163,184,0.24); }
 

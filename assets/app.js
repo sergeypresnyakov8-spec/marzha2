@@ -748,9 +748,9 @@ document.documentElement.classList.add('js');
               <tr><td>Сложная услуга + выезд</td><td class="xl-in">Цена вручную</td><td class="xl-in">1 900 ₽</td><td class="xl-ok">+180 ₽ (9,5%)</td><td>90 ₽/ч</td><td class="xl-warn">−34 ₽ ⚠</td></tr>
             </tbody></table>`
           : `<table class="preview-table"><thead><tr><th>Позиция (до 150)</th><th>Способ цены</th><th>Итоговая цена</th><th>Себест.</th><th>Чистая прибыль</th><th>Опт −20%</th></tr></thead><tbody>
-              <tr><td>${escHtml(cat.product)}</td><td class="xl-in">Цена вручную</td><td class="xl-in">${cat.price.toLocaleString('ru-RU')} ₽</td><td>Авто + Настройки</td><td class="xl-ok">Зелёный (авто)</td><td class="xl-ok">В плюсе ✓</td></tr>
-              <tr><td>Позиция №2 (серия)</td><td class="xl-in">По марже 35%</td><td>Авто-расчёт</td><td>Авто из базы</td><td class="xl-ok">Точно 35,0%</td><td class="xl-ok">В плюсе ✓</td></tr>
-              <tr><td>Позиция №3 (акция)</td><td class="xl-in">По наценке 40%</td><td>Авто-расчёт</td><td>Авто из базы</td><td>Низкая маржа</td><td class="xl-warn">Убыток ⚠</td></tr>
+              <tr><td>${escHtml(cat.product)}</td><td class="xl-in">Цена вручную</td><td class="xl-in">${cat.price.toLocaleString('ru-RU')} ₽</td><td>${Math.round(cat.baseCost * 1.35).toLocaleString('ru-RU')} ₽</td><td class="xl-ok">+${Math.round(cat.price * 0.28).toLocaleString('ru-RU')} ₽ (28%)</td><td class="xl-ok">В плюсе ✓</td></tr>
+              <tr><td>Серийная модель №2</td><td class="xl-in">По марже 35%</td><td>${Math.round(cat.price * 1.18).toLocaleString('ru-RU')} ₽</td><td>${Math.round(cat.baseCost * 1.35).toLocaleString('ru-RU')} ₽</td><td class="xl-ok">+${Math.round(cat.price * 1.18 * 0.35).toLocaleString('ru-RU')} ₽ (35%)</td><td class="xl-ok">В плюсе ✓</td></tr>
+              <tr><td>Акционная позиция №3</td><td class="xl-in">По наценке 40%</td><td>${Math.round(cat.baseCost * 1.4).toLocaleString('ru-RU')} ₽</td><td>${Math.round(cat.baseCost * 1.25).toLocaleString('ru-RU')} ₽</td><td>+9% маржа</td><td class="xl-warn">Убыток ⚠</td></tr>
             </tbody></table>`
       };
 
@@ -1088,18 +1088,20 @@ document.documentElement.classList.add('js');
         $('lblUnitCost').textContent = 'Сырьё + допрасходы'; $('lblTax').textContent = `Налог с 1 ${cat.unit}`;
       } else if (isBatch) {
         const bq = parseNum($('batchQty').value, 1, 1e9);
+        const bd = parseNum($('batchDiscount').value, 0, 90);
         $('modeHint').textContent = 'Расчёт партии или заказа — видны только нужные поля для сметы клиенту.';
         $('extraModePill').textContent = `Партия: ${bq} ${cat.unit}`; $('extraColHead').textContent = 'На партию';
-        $('summaryTitle').textContent = `Смета: ${bq} ${cat.unit}`;
+        $('summaryTitle').textContent = bd > 0 ? `${bq} ${cat.unit} · скидка ${bd}%` : `Смета: ${bq} ${cat.unit}`;
         $('lblProfit').textContent = `Чистая прибыль (${bq} ${cat.unit})`;
         $('lblCost').textContent = overheadOn ? 'Полная себест. партии' : 'Расходы на партию';
-        $('lblRevenue').textContent = 'Сумма сметы (клиенту)';
+        $('lblRevenue').textContent = bd > 0 ? `Сумма (со скидкой ${bd}%)` : 'Сумма сметы (клиенту)';
         $('lblUnitCost').textContent = `Себестоимость 1 ${cat.unit}`; $('lblTax').textContent = 'Налог по партии';
       } else {
         const mq = parseNum($('monthQty').value, 1, 1e9);
+        const fm = parseNum($('fixedMonthly').value, 0, 1e10);
         $('modeHint').textContent = 'План на месяц: объём продаж, аренда, реклама и честная точка окупаемости.';
         $('extraModePill').textContent = `План: ${mq} ${cat.unit}/мес`; $('extraColHead').textContent = 'В месяц';
-        $('summaryTitle').textContent = `План на месяц: ${mq} ${cat.unit}`;
+        $('summaryTitle').textContent = fm > 0 ? `${mq} ${cat.unit}/мес · аренда ${fmt(fm)}` : `План: ${mq} ${cat.unit}/мес`;
         $('lblProfit').textContent = 'Чистая прибыль в месяц';
         $('lblCost').textContent = 'Все расходы в месяц';
         $('lblRevenue').textContent = 'Выручка в месяц';
@@ -1175,10 +1177,10 @@ document.documentElement.classList.add('js');
       const formulas = [
         ['B4', '=ГИПЕРССЫЛКА("#\'02 Настройки\'!A1"; "→ Перейти к настройке налога и реквизитов")'],
         ['C14', '=ЕСЛИ(C10="УСН 6%"; 0,06; ЕСЛИ(C10="УСН 15%"; 0,15; C11))'],
-        ['E5', '=ОКРУГЛ(C5/D5; 2)  /* Автопересчёт цены за 1 ед. сырья во всех 150 строках */'],
+        ['E5', '=ЕСЛИОШИБКА(ОКРУГЛ(C5/D5; 2); 0)'],
         ['F5', cat.arch === 'recipe_pct' ? '=(C5/100)/(1-D5/100)*ВПР(B5;База_сырья!$B$5:$F$154;5;0)' : '=(C5/1000)/(1-D5/100)*ВПР(B5;База_сырья!$B$5:$F$154;5;0)'],
         ['G5', '=ЕСЛИ(C5="По марже %"; ОКРУГЛ(F5/(1-D5-Настройки!$C$14);0); ЕСЛИ(C5="По наценке %"; F5*(1+D5); E5))'],
-        ['F18', '=СУММ(F12:F21)  /* Чистое КП на 1 лист А4 — ваша себестоимость скрыта справа */'],
+        ['F18', '=СУММ(F12:F21)'],
         ['E4', '=МАКС(СУММ(G10:G209)*0,01; (СУММ(G10:G209)-СУММ(H10:H209)-Настройки!$C$18)*0,15)']
       ];
       const fIdx = Math.min(formulas.length - 1, cat.arch === 'standard' && state.activePreviewTab >= 3 ? state.activePreviewTab + 1 : state.activePreviewTab);
@@ -1242,13 +1244,13 @@ document.documentElement.classList.add('js');
         maxV = Math.max(15, Math.min(80, Math.floor(maxMargRaw - 2)));
         stepV = 1;
         curV = Math.min(maxV, Math.max(minV, Math.round(state.targetPct)));
-        badgeTxt = `Маржа ${state.targetPct}%`;
+        badgeTxt = `${state.targetPct}% → ${fmt(basePrice)}`;
         minTxt = minV + '%';
         maxTxt = maxV + '%';
       } else if (pm === 'markup') {
         minV = 10; maxV = 350; stepV = 5;
         curV = Math.min(maxV, Math.max(minV, Math.round(state.targetPct)));
-        badgeTxt = `Наценка +${state.targetPct}%`;
+        badgeTxt = `+${state.targetPct}% → ${fmt(basePrice)}`;
         minTxt = '+10%'; maxTxt = '+350%';
       } else {
         const refCost = Math.max(10, fixedCostPerUnit || 100);
@@ -2299,6 +2301,7 @@ document.documentElement.classList.add('js');
         monthQty: parseNum($('monthQty').value, 1, 1e9), overheadDivisor: parseNum($('overheadDivisor').value, 1, 1e9),
         fixedMonthly: parseNum($('fixedMonthly').value, 0, 1e10), batchQty: parseNum($('batchQty').value, 1, 1e9),
         batchDiscount: parseNum($('batchDiscount').value, 0, 90),
+        serviceHours: state.serviceHours, wbLogTo: state.wbLogTo, wbLogBack: state.wbLogBack, wbBuyout: state.wbBuyout,
         extras: state.extras, recipe: state.recipe, savedAt: new Date().toLocaleTimeString('ru-RU')
       };
       try {
@@ -2326,8 +2329,14 @@ document.documentElement.classList.add('js');
         state.taxMode = ['4','6','15','custom'].includes(String(d.taxMode)) ? String(d.taxMode) : String(validCat.tax);
         state.customTaxRate = d.customTaxRate !== undefined ? parseNum(d.customTaxRate, 0, 100) : 6;
         state.customTaxBase = d.customTaxBase === 'profit' ? 'profit' : 'revenue';
+        state.serviceHours = d.serviceHours !== undefined ? parseNum(d.serviceHours, 0.25, 100) : 1.5;
+        state.wbLogTo = d.wbLogTo !== undefined ? parseNum(d.wbLogTo, 0, 1e6) : 85;
+        state.wbLogBack = d.wbLogBack !== undefined ? parseNum(d.wbLogBack, 0, 1e6) : 50;
+        state.wbBuyout = d.wbBuyout !== undefined ? parseNum(d.wbBuyout, 5, 100) : 88;
         state.extras = sanitizeExtras(d.extras, validCat.extras);
         state.recipe = sanitizeRecipe(d.recipe, validCat.recipe);
+        $('serviceHours').value = state.serviceHours;
+        $('wbLogTo').value = state.wbLogTo; $('wbLogBack').value = state.wbLogBack; $('wbBuyout').value = state.wbBuyout;
         $('brandName').value = String(d.brandName || validCat.brand).slice(0, 120);
         $('productName').value = String(d.productName || validCat.product).slice(0, 140);
         $('baseCost').value = d.baseCost !== undefined ? parseNum(d.baseCost, 0, 1e9) : validCat.baseCost;
@@ -2364,6 +2373,7 @@ document.documentElement.classList.add('js');
       const ready = SALES_OPEN && !offer.url.startsWith('#');
       const payBtn = $('modalPayBtn');
       const notice = $('modalNotice');
+      if ($('modalLegalRow')) $('modalLegalRow').classList.toggle('hidden', !ready);
       if (ready) {
         payBtn.textContent = 'Перейти к безопасной оплате';
         notice.textContent = 'Оплата 1 раз через Robokassa. Официальный чек «Мой налог» и ссылка придут на email.';
@@ -2393,9 +2403,15 @@ document.documentElement.classList.add('js');
     document.querySelectorAll('.mode-btn').forEach(b => b.addEventListener('click', () => { state.calcMode = b.dataset.mode; calc(true); }));
     function switchPriceMode(next) {
       if (next === state.priceMode) return;
+      const cur = state.lastCalc;
       state.priceMode = next;
-      if (next === 'margin') state.targetPct = state.catId === 'pvd' ? 22 : (state.catId === 'ecom' ? 25 : 35);
-      else if (next === 'markup') state.targetPct = state.catId === 'pvd' ? 55 : 120;
+      if (next === 'margin') {
+        const curM = cur && Number.isFinite(cur.margin) && cur.margin >= 5 && cur.margin <= 75 ? Math.round(cur.margin) : (state.catId === 'pvd' ? 22 : (state.catId === 'ecom' ? 25 : 35));
+        state.targetPct = curM;
+      } else if (next === 'markup') {
+        const curK = cur && Number.isFinite(cur.markup) && cur.markup >= 10 && cur.markup <= 350 ? Math.round(cur.markup) : (state.catId === 'pvd' ? 55 : 120);
+        state.targetPct = curK;
+      }
       renderPriceModeUI();
       calc(true);
     }
@@ -2405,6 +2421,7 @@ document.documentElement.classList.add('js');
       const endDrag = () => { isSliderDragging = false; };
       profitSliderEl.addEventListener('pointerdown', () => { isSliderDragging = true; });
       profitSliderEl.addEventListener('pointerup', endDrag);
+      profitSliderEl.addEventListener('pointercancel', endDrag);
       profitSliderEl.addEventListener('change', endDrag);
       profitSliderEl.addEventListener('input', e => {
         const val = parseNum(e.target.value, 0, 1e9);
@@ -2417,6 +2434,13 @@ document.documentElement.classList.add('js');
         calc(true);
       });
     }
+    $('baseCost').addEventListener('click', () => {
+      if ($('baseCost').readOnly) {
+        setDrawerOpen(true, false);
+        if ($('recipeCard')) $('recipeCard').scrollIntoView({ behavior: reduceMotion() ? 'auto' : 'smooth', block: 'nearest' });
+        showMsg('Сырьё считается из рецептуры — редактируйте состав ниже.');
+      }
+    });
     document.querySelectorAll('#quickPresets .preset-pill').forEach(btn => {
       btn.addEventListener('click', () => applyQuickPreset(btn.dataset.preset, true));
     });
