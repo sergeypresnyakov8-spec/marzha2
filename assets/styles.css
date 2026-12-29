@@ -569,9 +569,56 @@
     .cta-banner .btn-light { background: #fff; color: var(--ink); font-weight: 700; }
     .cta-banner .btn-light:hover { background: #e6f4ee; }
 
-    /* Scroll reveal ONLY below calculator */
-    .reveal { opacity: 0; transform: translateY(14px); transition: opacity 0.45s ease, transform 0.45s cubic-bezier(0.22, 1, 0.36, 1); }
-    .reveal.in { opacity: 1; transform: none; }
+    /* Scroll reveal ONLY below calculator (content stays visible if JS is off!) */
+    .reveal { transition: opacity 0.45s ease, transform 0.45s cubic-bezier(0.22, 1, 0.36, 1); }
+    .js .reveal:not(.in) { opacity: 0; transform: translateY(14px); }
+
+    /* v3: niche micro-blocks, chips, post-export bridge, author card */
+    .niche-box {
+      margin: 0 0 12px; padding: 11px 12px; border-radius: 12px;
+      background: #f2f9f6; border: 1px solid var(--brand-border);
+    }
+    .niche-box-head { font-size: 0.8rem; font-weight: 700; color: var(--ink); margin-bottom: 8px; }
+    .niche-box-note { font-size: 0.76rem; color: var(--ink-2); margin-top: 7px; }
+    .niche-box-note b { color: var(--brand); }
+    .trap-hint {
+      font-size: 0.76rem; line-height: 1.42; padding: 8px 11px; border-radius: 9px;
+      background: var(--warn-bg); border: 1px solid var(--warn-border); color: var(--warn);
+    }
+    .info-chip {
+      display: flex; align-items: center; justify-content: space-between; gap: 8px; flex-wrap: wrap;
+      margin: 0 0 10px; padding: 8px 11px; border-radius: 10px;
+      background: var(--brand-soft); border: 1px solid var(--brand-border); font-size: 0.79rem; color: var(--ink-2);
+    }
+    .info-chip-actions { display: flex; gap: 6px; align-items: center; }
+    .link-btn {
+      background: none; border: none; padding: 0; color: var(--brand); font: 700 0.78rem inherit;
+      text-decoration: underline; text-underline-offset: 3px; cursor: pointer; text-align: left;
+    }
+    .post-export-card {
+      margin-top: 9px; padding: 11px 12px; border-radius: 12px;
+      background: linear-gradient(145deg, #ecfdf5 0%, #ffffff 100%);
+      border: 1px solid var(--brand-border); font-size: 0.78rem; color: var(--ink-2);
+      animation: slideFadeIn 0.28s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .post-export-top { display: flex; justify-content: space-between; align-items: center; gap: 8px; margin-bottom: 4px; font-weight: 700; color: var(--brand); }
+    .post-export-actions { display: flex; gap: 6px; flex-wrap: wrap; margin-top: 8px; }
+    @keyframes slideFadeIn { from { opacity: 0; transform: translateY(-6px); } to { opacity: 1; transform: none; } }
+    .hooks .loss-text { color: var(--danger); }
+    .hooks-pro { margin-top: 6px !important; padding-top: 6px; border-top: 1px dashed var(--brand-border); }
+    .author-card {
+      margin-top: 14px; padding: 16px 18px; border-radius: var(--radius);
+      background: var(--surface); border: 1px solid var(--border); box-shadow: var(--shadow-sm);
+      display: grid; grid-template-columns: 44px minmax(0, 1fr); gap: 14px; align-items: start;
+    }
+    .author-icon { width: 44px; height: 44px; border-radius: 12px; background: linear-gradient(145deg, #065f46, #0f172a); display: grid; place-items: center; }
+    .author-card strong { display: block; color: var(--ink); font-size: 0.95rem; margin-bottom: 4px; }
+    .author-card p { margin: 0; font-size: 0.85rem; color: var(--ink-2); }
+    .old-price { font-size: 0.95rem; font-weight: 600; color: var(--muted); text-decoration: line-through; margin-right: 6px; }
+    .price-anchor { font-size: 0.78rem; color: var(--muted); margin-top: 4px; }
+    .modal-legal { font-size: 0.74rem; color: var(--muted); text-align: center; margin-bottom: 8px; }
+    .modal-legal a { color: var(--brand); text-decoration: underline; }
+    @media (max-width: 600px) { .hero-actions { display: none; } }
 
     /* Footer */
     footer {
@@ -693,7 +740,7 @@
     @media print {
       @page { size: A4 portrait; margin: 12mm 14mm; }
       body.printing-pdf > *:not(#pdfPrintMount) { display: none !important; }
-      body.printing-pdf { background: #fff !important; margin: 0 !important; padding: 0 !important; }
+      body.printing-pdf { background: #fff !important; margin: 0 !important; padding: 0 !important; overflow: visible !important; height: auto !important; }
       body.printing-pdf #pdfPrintMount {
         display: block !important; position: static !important; width: 100% !important;
         -webkit-print-color-adjust: exact; print-color-adjust: exact;
@@ -714,7 +761,7 @@
     @media (prefers-reduced-motion: reduce) {
       html { scroll-behavior: auto; }
       *, *::before, *::after { transition-duration: 0.01ms !important; animation-duration: 0.01ms !important; }
-      .reveal { opacity: 1; transform: none; }
+      .js .reveal:not(.in) { opacity: 1; transform: none; }
     }
 
 /* SEO niche nav strip, guide & legal document cards */
