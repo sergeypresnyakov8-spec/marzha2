@@ -637,6 +637,7 @@ document.documentElement.classList.add('js');
       recipe: [], activePreviewTab: 3,
       lastCalc: null, isSharedView: false
     };
+    const MAX_FREE_RECIPE = 8;
     let activeModalMode = 'single';
     let lastFocusedEl = null;
     let pdfExtraItems = []; // up to 2 extra user items (row 1 comes live from calculator!)
@@ -660,7 +661,7 @@ document.documentElement.classList.add('js');
     }
     function sanitizeRecipe(arr, fallback) {
       if (!Array.isArray(arr)) return fallback ? JSON.parse(JSON.stringify(fallback)) : [];
-      return arr.slice(0, 30).map(item => ({
+      return arr.slice(0, MAX_FREE_RECIPE).map(item => ({
         name: String(item && item.name || 'Компонент').slice(0, 120),
         unitPrice: parseNum(item && item.unitPrice, 0, 1e9),
         qty: parseNum(item && item.qty, 0, 1e9),
@@ -754,9 +755,10 @@ document.documentElement.classList.add('js');
 
       const list = $('recipeList');
       list.innerHTML = '';
+      if (state.recipe.length > MAX_FREE_RECIPE) state.recipe = state.recipe.slice(0, MAX_FREE_RECIPE);
       state.recipe.forEach((item, idx) => {
         const up = parseNum(item.unitPrice, 0, 1e9);
-        const qt = parseNum(item.qty, 0, 1e9);
+        const qt = parseNum(item.qty, 0, isPct ? 100 : 1e9);
         const ls = parseNum(item.loss, 0, 95);
         const row = document.createElement('div');
         row.className = 'recipe-row';
@@ -771,7 +773,7 @@ document.documentElement.classList.add('js');
           </div>
           <div>
             <span class="recipe-field-label">${escHtml(lblA)}</span>
-            <input type="number" inputmode="decimal" min="0" step="1" value="${qt}" data-ri="${idx}" data-rk="qty" />
+            <input type="number" inputmode="decimal" min="0"${isPct ? ' max="100"' : ''} step="1" value="${qt}" data-ri="${idx}" data-rk="qty" />
           </div>
           <div>
             <span class="recipe-field-label">${escHtml(lblL)}</span>
@@ -785,12 +787,21 @@ document.documentElement.classList.add('js');
         list.appendChild(row);
       });
 
+      const atLimit = state.recipe.length >= MAX_FREE_RECIPE;
+      const addBtn = $('addIngredientBtn');
+      addBtn.disabled = atLimit;
+      addBtn.textContent = atLimit
+        ? `Лимит (${MAX_FREE_RECIPE} из ${MAX_FREE_RECIPE})`
+        : `+ Добавить компонент (${state.recipe.length}/${MAX_FREE_RECIPE})`;
+      $('recipeProNudge').classList.toggle('hidden', !atLimit);
+
       list.querySelectorAll('input').forEach(el => {
         el.addEventListener('input', e => {
           const i = Number(e.target.dataset.ri), k = e.target.dataset.rk;
           if (!state.recipe[i]) return;
           if (k === 'name') state.recipe[i][k] = e.target.value;
           else if (k === 'loss') state.recipe[i][k] = parseNum(e.target.value, 0, 95);
+          else if (k === 'qty' && isPct) state.recipe[i][k] = parseNum(e.target.value, 0, 100);
           else state.recipe[i][k] = parseNum(e.target.value, 0, 1e9);
           calc(true);
         });
@@ -1956,7 +1967,7 @@ document.documentElement.classList.add('js');
         wl: [state.wbLogTo, state.wbLogBack, state.wbBuyout],
         bn: cleanStr($('brandName').value), pn: cleanStr($('productName').value),
         ex: state.extras.slice(0, 15).map(e => [e.on ? 1 : 0, cleanStr(e.name), e.type, e.val]),
-        rc: state.recipe.slice(0, 15).map(r => [cleanStr(r.name), r.unitPrice, r.qty, r.loss])
+        rc: state.recipe.slice(0, MAX_FREE_RECIPE).map(r => [cleanStr(r.name), r.unitPrice, r.qty, r.loss])
       };
       return '#calc=v1.' + toBase64Url(new TextEncoder().encode(JSON.stringify(data)));
     }
@@ -1990,7 +2001,7 @@ document.documentElement.classList.add('js');
           ? d.ex.slice(0, 15).map(e => ({ on: Boolean(e && e[0]), name: cleanStr(e && e[1]), type: ['unit','pct','order'].includes(e && e[2]) ? e[2] : 'unit', val: parseNum(e && e[3], 0, 1e9) }))
           : JSON.parse(JSON.stringify(validCat.extras));
         state.recipe = Array.isArray(d.rc)
-          ? d.rc.slice(0, 15).map(r => ({ name: cleanStr(r && r[0]), unitPrice: parseNum(r && r[1], 0, 1e9), qty: parseNum(r && r[2], 0, 1e9), loss: parseNum(r && r[3], 0, 95) }))
+          ? d.rc.slice(0, MAX_FREE_RECIPE).map(r => ({ name: cleanStr(r && r[0]), unitPrice: parseNum(r && r[1], 0, 1e9), qty: parseNum(r && r[2], 0, validCat.arch === 'recipe_pct' ? 100 : 1e9), loss: parseNum(r && r[3], 0, 95) }))
           : (validCat.recipe ? JSON.parse(JSON.stringify(validCat.recipe)) : []);
         $('brandName').value = has('bn') ? cleanStr(d.bn) : validCat.brand;
         $('productName').value = has('pn') ? cleanStr(d.pn) : validCat.product;
@@ -2100,10 +2111,18 @@ document.documentElement.classList.add('js');
 
     /* ==================== EVENT WIRING (100% CSP-SAFE, ZERO INLINE HANDLERS) ==================== */
     $('addIngredientBtn').addEventListener('click', () => {
+      if (state.recipe.length >= MAX_FREE_RECIPE) {
+        showMsg(`В бесплатном калькуляторе до ${MAX_FREE_RECIPE} компонентов. В PRO — до 150 позиций сырья.`);
+        return;
+      }
       const cat = getCat();
-      state.recipe.push({ name: cat.arch === 'recipe_pct' ? 'Новая добавка' : 'Новый ингредиент', unitPrice: 200, qty: cat.arch === 'recipe_pct' ? 5 : 50, loss: 3 });
+      const isPct = cat.arch === 'recipe_pct';
+      const usedPct = isPct ? state.recipe.reduce((s, r) => s + parseNum(r.qty, 0, 100), 0) : 0;
+      const defaultQty = isPct ? Math.max(0, Math.round((100 - usedPct) * 10) / 10) : 50;
+      state.recipe.push({ name: isPct ? 'Новая добавка' : 'Новый ингредиент', unitPrice: 200, qty: defaultQty, loss: 3 });
       renderRecipeUI(); calc(true);
     });
+    $('recipeProNudgeBtn').addEventListener('click', () => openModal('single'));
     document.querySelectorAll('.mode-btn').forEach(b => b.addEventListener('click', () => { state.calcMode = b.dataset.mode; calc(true); }));
     document.querySelectorAll('.price-seg-btn').forEach(b => b.addEventListener('click', () => {
       const next = b.dataset.pmode;
