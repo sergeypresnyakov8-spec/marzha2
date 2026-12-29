@@ -17,7 +17,7 @@
   <meta property="og:image:height" content="630" />
   <meta name="twitter:card" content="summary_large_image" />
   <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='8' fill='%23065f46'/><path d='M7 22L13 15L17.5 18.5L25 10' stroke='%23ffffff' stroke-width='2.6' stroke-linecap='round' stroke-linejoin='round' fill='none'/><circle cx='25' cy='10' r='2.3' fill='%236ee7b7'/></svg>" />
-  <link rel="stylesheet" href="assets/styles.css?v=3" />
+  <link rel="stylesheet" href="assets/styles.css?v=4" />
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
@@ -147,6 +147,9 @@
               <div style="font-size:0.85rem;color:var(--ink-2);">
                 Сырьё по рецепту: <strong class="tnum" style="color:var(--brand);font-size:0.98rem;" id="recipeTotalText">0 ₽</strong> <span id="recipeUnitLabel">/ шт.</span>
               </div>
+            </div>
+            <div class="pdf-pro-nudge hidden" id="recipeProNudge" style="margin-top:10px;">
+              В бесплатном калькуляторе до <strong>8 компонентов</strong> в рецепте. Для базы до 150 видов сырья и сложных техкарт — <button type="button" id="recipeProNudgeBtn">смотрите PRO-таблицу →</button>
             </div>
           </div>
 
@@ -733,6 +736,6 @@
   <!-- Dedicated Top-Level Print Mount (prevents browser fixed-modal clipping!) -->
   <div id="pdfPrintMount" aria-hidden="true"></div>
 
-  <script src="assets/app.js?v=3"></script>
+  <script src="assets/app.js?v=4"></script>
 </body>
 </html>
