@@ -1,4 +1,34 @@
 document.documentElement.classList.add('js');
+    // Theme management: Dark Fintech default, optional Light toggle persisted in localStorage
+    function applyTheme(mode) {
+      const isLight = mode === 'light';
+      if (isLight) document.documentElement.dataset.theme = 'light';
+      else delete document.documentElement.dataset.theme;
+      const meta = document.querySelector('meta[name="theme-color"]');
+      if (meta) meta.setAttribute('content', isLight ? '#f3f6f4' : '#080d14');
+      const sun = document.getElementById('themeIconSun');
+      const moon = document.getElementById('themeIconMoon');
+      const btn = document.getElementById('themeToggleBtn');
+      if (sun && moon) {
+        sun.classList.toggle('hidden', isLight);
+        moon.classList.toggle('hidden', !isLight);
+      }
+      if (btn) btn.title = isLight ? 'Включить тёмную тему' : 'Включить светлую тему';
+    }
+    try {
+      const savedTheme = localStorage.getItem('marzha2_theme');
+      if (savedTheme === 'light' || savedTheme === 'dark') applyTheme(savedTheme);
+      else applyTheme('dark');
+    } catch (e) { applyTheme('dark'); }
+    const _tBtn = document.getElementById('themeToggleBtn');
+    if (_tBtn) {
+      _tBtn.addEventListener('click', () => {
+        const next = document.documentElement.dataset.theme === 'light' ? 'dark' : 'light';
+        applyTheme(next);
+        try { localStorage.setItem('marzha2_theme', next); } catch (e) {}
+      });
+    }
+
     const STORAGE_PREFIX = 'marzha2_calc_v2_';
     const CONTACT_EMAIL = 'help@marzha2.ru';
     const SITE_URL = 'https://marzha2.ru/';      // Заполняется при релизной сборке: https://marzha2.ru/
