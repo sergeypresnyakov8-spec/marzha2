@@ -1,31 +1,31 @@
 document.documentElement.classList.add('js');
-    // Theme management: Dark Fintech default, optional Light toggle persisted in localStorage
+    // Theme management: Light Air (Вариант 2) default, optional Dark toggle persisted in localStorage
     function applyTheme(mode) {
-      const isLight = mode === 'light';
-      if (isLight) document.documentElement.dataset.theme = 'light';
+      const isDark = mode === 'dark';
+      if (isDark) document.documentElement.dataset.theme = 'dark';
       else delete document.documentElement.dataset.theme;
       const meta = document.querySelector('meta[name="theme-color"]');
-      if (meta) meta.setAttribute('content', isLight ? '#f3f6f4' : '#080d14');
+      if (meta) meta.setAttribute('content', isDark ? '#080d14' : '#f5f7f6');
       const sun = document.getElementById('themeIconSun');
       const moon = document.getElementById('themeIconMoon');
       const btn = document.getElementById('themeToggleBtn');
       if (sun && moon) {
-        sun.classList.toggle('hidden', isLight);
-        moon.classList.toggle('hidden', !isLight);
+        sun.classList.toggle('hidden', !isDark);
+        moon.classList.toggle('hidden', isDark);
       }
-      if (btn) btn.title = isLight ? 'Включить тёмную тему' : 'Включить светлую тему';
+      if (btn) btn.title = isDark ? 'Включить светлую тему' : 'Включить тёмную тему';
     }
     try {
-      const savedTheme = localStorage.getItem('marzha2_theme');
-      if (savedTheme === 'light' || savedTheme === 'dark') applyTheme(savedTheme);
-      else applyTheme('dark');
-    } catch (e) { applyTheme('dark'); }
+      const savedTheme = localStorage.getItem('marzha2_theme_v2');
+      if (savedTheme === 'dark') applyTheme('dark');
+      else applyTheme('light');
+    } catch (e) { applyTheme('light'); }
     const _tBtn = document.getElementById('themeToggleBtn');
     if (_tBtn) {
       _tBtn.addEventListener('click', () => {
-        const next = document.documentElement.dataset.theme === 'light' ? 'dark' : 'light';
+        const next = document.documentElement.dataset.theme === 'dark' ? 'light' : 'dark';
         applyTheme(next);
-        try { localStorage.setItem('marzha2_theme', next); } catch (e) {}
+        try { localStorage.setItem('marzha2_theme_v2', next); } catch (e) {}
       });
     }
 
@@ -831,8 +831,8 @@ document.documentElement.classList.add('js');
       CATEGORIES.forEach(c => {
         const b = document.createElement('button');
         b.type = 'button';
-        b.className = 'cat-btn' + (c.id === state.catId ? ' active' : '');
-        b.innerHTML = `<span class="cat-ico" aria-hidden="true">${CAT_ICONS[c.id] || ''}</span><span class="cat-meta"><span>${escHtml(c.label)}</span><span class="cat-tag">${escHtml(c.tag)}</span></span>`;
+        b.className = 'v2-cat-pill' + (c.id === state.catId ? ' active' : '');
+        b.innerHTML = `${CAT_ICONS[c.id] || ''}<span>${escHtml(c.label)}</span>`;
         b.addEventListener('click', () => { activePresetKey = ''; renderPresetPills(); selectCategory(c.id, true, true); });
         el.appendChild(b);
       });
@@ -1458,6 +1458,14 @@ document.documentElement.classList.add('js');
       pBox.classList.toggle('neg', profit < 0);
       pulseEl(pBox, 'kpi-pulse');
       $('profitStatusChip').textContent = profit < 0 ? 'Убыток!' : (margin >= 25 ? 'Здоровая маржа' : (margin >= 12 ? 'Средняя маржа' : 'Низкая маржа'));
+      if ($('v2ProductChip')) $('v2ProductChip').textContent = $('productName').value || cat.product;
+      if ($('v2QtyUnit')) $('v2QtyUnit').textContent = cat.unit;
+      if ($('openDetailsFromCost')) {
+        const activeExtras = state.extras.filter(x => x.on).length;
+        $('openDetailsFromCost').textContent = cat.arch !== 'standard'
+          ? `Рецептура (${state.recipe.length}) и статьи ▾`
+          : (cat.id === 'ecom' ? `Выкуп ${state.wbBuyout}% · Статьи ▾` : (cat.id === 'beauty' ? `${state.serviceHours} ч · Статьи ▾` : `Статьи (${activeExtras}) и скидка ▾`));
+      }
       syncProfitSlider(basePrice, fixedCostPerUnit, pctSumRate, taxOnRevRate, tp, isMonth, margin);
 
       // Mobile sticky bar sync
@@ -2412,6 +2420,33 @@ document.documentElement.classList.add('js');
     document.querySelectorAll('#quickPresets .preset-pill').forEach(btn => {
       btn.addEventListener('click', () => applyQuickPreset(btn.dataset.preset, true));
     });
+    function setDrawerOpen(open, scrollToIt) {
+      const dr = $('detailsDrawer');
+      if (!dr) return;
+      dr.classList.toggle('hidden', !open);
+      if ($('toggleDetailsBtn')) $('toggleDetailsBtn').setAttribute('aria-expanded', String(open));
+      if ($('toggleDetailsText')) $('toggleDetailsText').textContent = open
+        ? 'Скрыть детальные настройки ▴'
+        : 'Детальные настройки: статьи, рецептура, скидка ▾';
+      if (open && scrollToIt) dr.scrollIntoView({ behavior: reduceMotion() ? 'auto' : 'smooth', block: 'nearest' });
+    }
+    if ($('toggleDetailsBtn')) {
+      $('toggleDetailsBtn').addEventListener('click', () => {
+        const isClosed = $('detailsDrawer').classList.contains('hidden');
+        setDrawerOpen(isClosed, isClosed);
+      });
+    }
+    if ($('openDetailsFromCost')) {
+      $('openDetailsFromCost').addEventListener('click', () => setDrawerOpen(true, true));
+    }
+    if ($('toggleMoreNiches')) {
+      $('toggleMoreNiches').addEventListener('click', () => {
+        const hidden = $('quickPresets').classList.toggle('hidden');
+        $('toggleMoreNiches').classList.toggle('open', !hidden);
+        $('toggleMoreNiches').setAttribute('aria-expanded', String(!hidden));
+        $('toggleMoreNiches').textContent = hidden ? 'Ещё 6 сфер ▾' : 'Скрыть пресеты ▴';
+      });
+    }
     $('vasyaTipToggle').addEventListener('click', () => {
       const hidden = $('vasyaTip').classList.toggle('hidden');
       $('vasyaTipToggle').setAttribute('aria-expanded', String(!hidden));

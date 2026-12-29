@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
-  <meta name="theme-color" content="#080d14" />
+  <meta name="theme-color" content="#f5f7f6" />
   <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://mc.yandex.ru; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data: https://mc.yandex.ru; connect-src 'self' https://mc.yandex.ru; frame-src 'self' https://mc.yandex.ru; object-src 'none'; base-uri 'self'; form-action 'self';" />
   <title>Калькулятор себестоимости торта и блюд (ТТК) онлайн + Excel и PDF — Маржа 2.0</title>
   <meta name="description" content="Бесплатный калькулятор техкарт (ТТК) для кондитеров, пекарен и кафе: нетто/брутто с % ужарки и потерь, упаковка, работа, ползунок маржи % и налог. Скачайте Excel с рецептурой или смету А4 в PDF." />
@@ -17,7 +17,7 @@
   <meta property="og:image:height" content="630" />
   <meta name="twitter:card" content="summary_large_image" />
   <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='8' fill='%23056046'/><path d='M7 22L13 15L17.5 18.5L25 10' stroke='%23ffffff' stroke-width='2.6' stroke-linecap='round' stroke-linejoin='round' fill='none'/><circle cx='25' cy='10' r='2.3' fill='%236ee7b7'/></svg>" />
-  <link rel="stylesheet" href="../assets/styles.css?v=6" />
+  <link rel="stylesheet" href="../assets/styles.css?v=7" />
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
@@ -51,86 +51,229 @@
         <a href="#faq">Вопросы</a>
       </div>
       <div class="nav-cta-group">
-        <button type="button" class="theme-btn" id="themeToggleBtn" title="Переключить тему (Тёмная / Светлая)" aria-label="Переключить тему">
-          <svg id="themeIconSun" width="17" height="17" viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="12" cy="12" r="4" stroke="currentColor" stroke-width="2"/><path d="M12 2v2.5M12 19.5V22M4.93 4.93l1.77 1.77M17.3 17.3l1.77 1.77M2 12h2.5M19.5 12H22M4.93 19.07l1.77-1.77M17.3 6.7l1.77-1.77" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
-          <svg id="themeIconMoon" class="hidden" width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        <button type="button" class="theme-btn" id="themeToggleBtn" title="Включить тёмную тему" aria-label="Переключить тему">
+          <svg id="themeIconSun" class="hidden" width="17" height="17" viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="12" cy="12" r="4" stroke="currentColor" stroke-width="2"/><path d="M12 2v2.5M12 19.5V22M4.93 4.93l1.77 1.77M17.3 17.3l1.77 1.77M2 12h2.5M19.5 12H22M4.93 19.07l1.77-1.77M17.3 6.7l1.77-1.77" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+          <svg id="themeIconMoon" width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
         </button>
-        <a href="#calculator" class="btn btn-outline btn-nav nav-cta-sec">Бесплатная смета</a>
-        <a href="#pricing" class="btn btn-primary btn-nav">Смотреть PRO</a>
+        <a href="#pricing" class="btn btn-dark btn-nav">PRO · 990 ₽</a>
       </div>
     </div>
   </nav>
 
-  <header class="hero">
+  <header class="hero v2-hero">
     <div class="container">
-      <div class="hero-top">
-        <div class="hero-copy">
-          <h1>Калькулятор <span>себестоимости торта и блюд (ТТК)</span> + Excel и PDF</h1>
-          <p class="hero-lead">Соберите состав рецепта в г/мл с учётом % ужарки и потерь, покрутите ползунок маржи % — и скачайте Excel с отдельной вкладкой рецептуры либо распечатайте смету А4 в PDF.</p>
-        </div>
-        <div class="hero-actions">
-          <a href="#free-vs-pro" class="btn btn-outline">Что даёт PRO? →</a>
-        </div>
-      </div>
-      <div class="trust-ribbon">
-        <span class="trust-ribbon-item"><span class="trust-dot">✓</span><strong>Без макросов (VBA):</strong> чистые формулы Excel (.xlsx) и Google Таблиц</span>
-        <span class="trust-ribbon-item"><span class="trust-dot">✓</span><strong>Цена от маржи или наценки %:</strong> точный расчёт без ошибок</span>
-        <span class="trust-ribbon-item"><span class="trust-dot">✓</span><strong>Приватно:</strong> ваши цифры не уходят на сервер</span>
-      </div>
+      <h1>Калькулятор <span>себестоимости торта и блюд (ТТК)</span> + Excel и PDF</h1>
+      <p class="hero-lead">Соберите состав рецепта в г/мл с учётом % ужарки и потерь, покрутите ползунок маржи % — и скачайте Excel с отдельной вкладкой рецептуры либо распечатайте смету А4 в PDF.</p>
     </div>
   </header>
 
   <main class="container">
-    <section id="calculator" style="padding-top:8px;">
-      <div class="calc-shell">
-        <div class="calc-left">
-          <div class="card">
-            <h2>
-              <span>1. Выберите вашу сферу бизнеса</span>
-              <span class="pill" id="archBadge">7 листов · техкарты ТТК и ужарка</span>
-            </h2>
-            <div class="info-chip hidden" id="sharedLinkBanner">
-              <span>Открыт расчёт по ссылке · ваши сохранённые данные не затронуты</span>
-              <div class="info-chip-actions">
-                <button type="button" class="link-btn" id="saveSharedBtn">Сохранить к себе</button>
-                <button type="button" class="btn-ghost" id="exitSharedBtn" style="padding:2px 6px;">Сбросить</button>
-              </div>
+    <section id="calculator" style="padding-top:4px;">
+      <!-- SINGLE ELEVATED CALM CARD (Вариант 2 — Светлый Воздух) -->
+      <div class="v2-stage" id="summaryCard">
+        <div class="info-chip hidden" id="sharedLinkBanner">
+          <span>Открыт расчёт по ссылке · ваши сохранённые данные не затронуты</span>
+          <div class="info-chip-actions">
+            <button type="button" class="link-btn" id="saveSharedBtn">Сохранить к себе</button>
+            <button type="button" class="btn-ghost" id="exitSharedBtn" style="padding:2px 6px;">Сбросить</button>
+          </div>
+        </div>
+        <div class="info-chip hidden" id="restoreOtherChip">
+          <span id="restoreOtherText">Есть сохранённый расчёт</span>
+          <div class="info-chip-actions">
+            <button type="button" class="link-btn" id="restoreOtherBtn">Открыть →</button>
+            <button type="button" class="btn-ghost" id="dismissOtherBtn" aria-label="Скрыть" style="padding:2px 6px;">×</button>
+          </div>
+        </div>
+
+        <div class="v2-niche-wrap">
+          <div class="v2-cats" id="cats"></div>
+          <button type="button" class="v2-more-btn" id="toggleMoreNiches" aria-expanded="false">Ещё 6 сфер ▾</button>
+        </div>
+
+        <div class="preset-strip hidden" id="quickPresets">
+          <span class="preset-label">Быстрые пресеты:</span>
+          <button type="button" class="preset-pill" data-preset="remont">Ремонт / стройка</button>
+          <button type="button" class="preset-pill" data-preset="poshiv">Пошив / ателье</button>
+          <button type="button" class="preset-pill" data-preset="kafe">Кофейня / пекарня</button>
+          <button type="button" class="preset-pill" data-preset="klining">Клининг</button>
+          <button type="button" class="preset-pill" data-preset="print3d">3D-печать / лазер</button>
+          <button type="button" class="preset-pill" data-preset="auto">Автосервис / детейлинг</button>
+        </div>
+
+        <div class="v2-tri-grid">
+          <!-- Step 1: Cost -->
+          <div class="v2-step">
+            <div class="v2-step-top">
+              <span class="v2-step-lbl" id="lblBaseCost">1. Сырьё / закупка (₽)</span>
+              <span class="v2-prod-chip" id="v2ProductChip" title="Товар или услуга">Свеча соевая</span>
             </div>
-            <div class="info-chip hidden" id="restoreOtherChip">
-              <span id="restoreOtherText">Есть сохранённый расчёт</span>
-              <div class="info-chip-actions">
-                <button type="button" class="link-btn" id="restoreOtherBtn">Открыть →</button>
-                <button type="button" class="btn-ghost" id="dismissOtherBtn" aria-label="Скрыть" style="padding:2px 6px;">×</button>
-              </div>
+            <div class="v2-big-input-wrap">
+              <input type="number" class="v2-big-input tnum" inputmode="decimal" id="baseCost" min="0" step="1" value="629" aria-label="Сырьё или закупка на 1 единицу" />
+              <span class="v2-big-suffix">₽</span>
             </div>
-            <p class="sub-hint">Выберите свою сферу — подставятся реальные статьи расходов. Для общепита и смесей (%) откроется конструктор рецептуры.</p>
-            <div class="cats" id="cats"></div>
-            <div class="preset-strip" id="quickPresets">
-              <span class="preset-label">Ещё сферы:</span>
-              <button type="button" class="preset-pill" data-preset="remont">Ремонт / стройка</button>
-              <button type="button" class="preset-pill" data-preset="poshiv">Пошив / ателье</button>
-              <button type="button" class="preset-pill" data-preset="kafe">Кофейня / пекарня</button>
-              <button type="button" class="preset-pill" data-preset="klining">Клининг</button>
-              <button type="button" class="preset-pill" data-preset="print3d">3D-печать / лазер</button>
-              <button type="button" class="preset-pill" data-preset="auto">Автосервис / детейлинг</button>
-            </div>
-            <div class="row2">
-              <label class="f">Название компании / мастерской
-                <input type="text" id="brandName" value="Кондитерская «Ваниль»" />
-              </label>
-              <label class="f">Товар, блюдо или услуга
-                <input type="text" id="productName" value="Торт «Наполеон» (1 кг)" />
-              </label>
+            <div class="v2-sub-row">
+              <span>Полная себест.: <strong class="tnum" id="kpiUnitCost">1 355 ₽</strong></span>
+              <button type="button" class="v2-link-action" id="openDetailsFromCost">Статьи (5) ▾</button>
             </div>
           </div>
 
+          <!-- Step 2: Tax & Scale -->
+          <div class="v2-step">
+            <div class="v2-step-top">
+              <span class="v2-step-lbl">2. Ваш налог и масштаб</span>
+              <span class="v2-prod-chip tnum" id="summaryTitle">Смета: 30 шт.</span>
+            </div>
+            <div class="v2-tax-row" id="taxBtns">
+              <button type="button" class="tax-btn" data-tax="4" title="Самозанятый (НПД): 4% с продаж физлицам">4%</button>
+              <button type="button" class="tax-btn active" data-tax="6" title="УСН 6% с выручки или НПД с юрлицами">6%</button>
+              <button type="button" class="tax-btn" data-tax="15" title="УСН 15% Доходы − Расходы (мин. 1%)">15%</button>
+              <button type="button" class="tax-btn" data-tax="custom" title="Своя ставка: УСН+НДС 5%/7% и др.">Свой</button>
+            </div>
+            <div class="custom-tax-box" id="customTaxBox" style="margin:0;padding:7px;">
+              <label class="f">Ставка (%)
+                <input type="number" inputmode="decimal" id="customTaxRate" min="0" max="100" step="0.5" value="6" />
+              </label>
+              <label class="f">База
+                <select id="customTaxBase">
+                  <option value="revenue">С выручки</option>
+                  <option value="profit">С прибыли</option>
+                </select>
+              </label>
+            </div>
+            <div class="v2-scale-row">
+              <div class="v2-mode-mini" id="modeBar">
+                <button type="button" class="mode-btn" data-mode="unit">1 ед.<span></span></button>
+                <button type="button" class="mode-btn active" data-mode="batch">Партия<span></span></button>
+                <button type="button" class="mode-btn" data-mode="month">Месяц<span></span></button>
+              </div>
+              <label class="v2-qty-mini" id="fieldBatchQty" title="Количество в партии">
+                <input type="number" inputmode="numeric" id="batchQty" min="1" step="1" value="10" />
+                <span id="v2QtyUnit">шт.</span>
+              </label>
+              <label class="v2-qty-mini hidden" id="fieldMonthQty" title="План продаж в месяц">
+                <input type="number" inputmode="numeric" id="monthQty" min="1" step="1" value="80" />
+                <span>/мес</span>
+              </label>
+            </div>
+            <div class="v2-sub-row">
+              <span id="v2TaxShort">Налог: <strong class="tnum" id="kpiTax">1 368 ₽</strong></span>
+              <span id="archBadge" style="font-size:0.71rem;color:var(--muted);">6 листов PRO</span>
+            </div>
+          </div>
+
+          <!-- Step 3: Desired Margin / Price Slider -->
+          <div class="v2-step mint" id="sliderDeck">
+            <div class="v2-mint-head">
+              <div class="v2-c-seg" role="group" aria-label="Как задать цену">
+                <button type="button" class="c-seg-btn" data-pmode="margin">Маржа %</button>
+                <button type="button" class="c-seg-btn" data-pmode="markup">Наценка %</button>
+                <button type="button" class="c-seg-btn active" data-pmode="price">Цена ₽</button>
+              </div>
+              <span class="v2-slider-big tnum" id="sliderValBadge">1 290 ₽</span>
+            </div>
+
+            <input type="range" id="profitSlider" class="fintech-slider" min="400" max="3000" step="10" value="1290" aria-label="Ползунок цены, маржи или наценки" />
+
+            <div class="v2-inline-price-row">
+              <span class="tnum" style="font-size:0.71rem;color:#044c38;" id="sliderMinLbl">400 ₽</span>
+              <label class="v2-inline-num" id="wrapManualPrice" title="Точная цена продажи">
+                <input type="number" inputmode="decimal" id="price" min="0" step="1" value="2400" />
+                <span>₽</span>
+              </label>
+              <label class="v2-inline-num hidden" id="wrapTargetPct" title="Точный процент">
+                <input type="number" inputmode="decimal" id="targetPct" min="0" max="5000" step="1" value="35" />
+                <span>%</span>
+              </label>
+              <span class="tnum" style="font-size:0.71rem;color:#044c38;" id="sliderMaxLbl">3 000 ₽</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="trap-hint hidden" id="markupTrapHint" style="margin-top:12px;">
+          <strong>Ловушка наценки:</strong> наценка сейчас не покрывает % комиссий и налог. Переключите шаг 3 на <strong>«Маржа %»</strong>, чтобы гарантировать чистую прибыль.
+        </div>
+
+        <!-- Bottom: SIGNATURE DARK RESULT STRIP -->
+        <div class="v2-result-strip" id="kpiProfitBox">
+          <div class="v2-kpi-trio">
+            <div class="v2-kpi">
+              <span class="v2-kpi-lbl"><span id="lblProfit">Чистая прибыль</span> <span class="status-chip" id="profitStatusChip">В плюсе</span></span>
+              <span class="v2-kpi-val mint tnum" id="kpiProfit">7 880 ₽</span>
+            </div>
+            <div class="v2-kpi">
+              <span class="v2-kpi-lbl" id="lblRevenue">Сумма клиенту</span>
+              <span class="v2-kpi-val tnum" id="kpiRevenue">22 800 ₽</span>
+            </div>
+            <div class="v2-kpi">
+              <span class="v2-kpi-lbl" id="lblV2Third">Чистая маржа</span>
+              <span class="v2-kpi-val soft tnum" id="kpiMargin">34,6%</span>
+            </div>
+          </div>
+
+          <div class="v2-actions">
+            <button type="button" class="btn btn-primary" id="excelBtn">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z" stroke="currentColor" stroke-width="2.2"/><path d="M14 2v6h6M8 13h8M8 17h5" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg>
+              <span>Скачать Excel</span>
+            </button>
+            <button type="button" class="btn btn-glass" id="pdfBtn">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M6 9V2h12v7M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2" stroke="currentColor" stroke-width="2"/><rect x="6" y="14" width="12" height="8" stroke="currentColor" stroke-width="2"/></svg>
+              <span id="pdfBtnLabel">Смета PDF (А4)</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- Quiet Card Footer -->
+        <div class="v2-card-foot">
+          <div class="v2-split-inline">
+            <button type="button" class="v2-drawer-toggle" id="toggleDetailsBtn" aria-expanded="false">
+              <span id="toggleDetailsText">Детальные настройки: статьи, рецептура, скидка ▾</span>
+            </button>
+            <div class="v2-split-mini-bar" aria-label="Структура цены">
+              <div class="split-cost" id="barCost" style="width:55%"></div>
+              <div class="split-tax" id="barTax" style="width:6%"></div>
+              <div class="split-prof" id="barProf" style="width:39%"></div>
+              <div class="split-loss hidden" id="barLoss" style="width:0%"></div>
+            </div>
+            <div class="v2-legend-inline tnum">
+              <span><i class="dot-c"></i>Расходы <b id="pctCost">0%</b></span>
+              <span><i class="dot-t"></i>Налог <b id="pctTax">0%</b></span>
+              <span id="legendProfWrap"><i class="dot-p" id="dotProf"></i><span id="lblProfPct">Прибыль</span> <b id="pctProf">0%</b></span>
+            </div>
+          </div>
+
+          <div style="display:flex;align-items:center;gap:4px;flex-wrap:wrap;">
+            <button type="button" class="btn-ghost" id="saveBtn">Сохранить</button>
+            <button type="button" class="btn-ghost" id="shareBtn" title="Скопировать приватную ссылку с вашими цифрами">Поделиться</button>
+            <button type="button" class="btn-ghost" id="copyBtn">Скопировать</button>
+            <button type="button" class="btn-ghost" id="resetBtn">Сбросить</button>
+            <span class="save-meta" id="saveMeta" style="margin-left:4px;"></span>
+          </div>
+        </div>
+
+        <div class="post-export-card hidden" id="postExportCard">
+          <div class="post-export-top">
+            <span id="postExportTitle">✓ Файл готов!</span>
+            <button type="button" class="btn-ghost" id="closePostExportBtn" aria-label="Скрыть" style="padding:1px 6px;">×</button>
+          </div>
+          <div id="postExportBody"></div>
+          <div class="post-export-actions">
+            <button type="button" class="btn btn-outline btn-sm" id="postExportPreviewBtn">Внутрь PRO ↓</button>
+            <button type="button" class="btn btn-primary btn-sm" id="postExportProBtn">Смотреть PRO · 990 ₽</button>
+          </div>
+        </div>
+        <div class="msg" id="msg" role="status" aria-live="polite"></div>
+      </div>
+
+      <!-- EXPANDABLE FULL DETAILS DRAWER -->
+      <div class="v2-drawer hidden" id="detailsDrawer">
+        <div class="v2-drawer-col">
           <div class="recipe-card" id="recipeCard">
             <h2>
               <span id="recipeCardTitle">Рецептура (Техкарта): состав и потери</span>
               <span class="pill" id="recipeStatusPill">Итого сырья: 0 ₽</span>
             </h2>
-            <p class="sub-hint" id="recipeCardHint">Меняйте цену сырья, расход или % потерь — себестоимость 1 ед. подставится ниже и выгрузится отдельным листом в Excel.</p>
-
+            <p class="sub-hint" id="recipeCardHint">Меняйте цену сырья, расход или % потерь — себестоимость 1 ед. подставится выше и выгрузится отдельным листом в Excel.</p>
             <div class="recipe-head">
               <span>Ингредиент / компонент</span>
               <span id="rhPrice">Цена за 1 кг/л</span>
@@ -140,7 +283,6 @@
               <span></span>
             </div>
             <div class="recipe-list" id="recipeList"></div>
-
             <div class="recipe-footer">
               <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;">
                 <button type="button" class="btn btn-outline btn-sm" id="addIngredientBtn">+ Добавить компонент</button>
@@ -156,95 +298,11 @@
           </div>
 
           <div class="card">
-            <h2>2. Масштаб и ценообразование</h2>
-            <p class="sub-hint" id="modeHint">Составляете смету на заказ — видны только нужные поля без лишнего планирования на месяц.</p>
-
-            <div class="mode-bar" id="modeBar">
-              <button type="button" class="mode-btn" data-mode="unit">
-                На 1 ед. / 1 кг
-                <span>Чистая маржа единицы</span>
-              </button>
-              <button type="button" class="mode-btn active" data-mode="batch">
-                Смета / Партия
-                <span>Расчёт заказа и КП</span>
-              </button>
-              <button type="button" class="mode-btn" data-mode="month">
-                План на месяц
-                <span>Объём, аренда, окупаемость</span>
-              </button>
-            </div>
-
-            <div class="row2" id="coreFieldsGrid">
-              <label class="f"><span id="lblBaseCost">Сырьё / закупка на 1 шт. (₽)</span>
-                <input type="number" inputmode="decimal" id="baseCost" min="0" step="1" value="629" />
-                <small id="baseCostHint">Материалы или оптовая закупка</small>
-              </label>
-
-              <label class="f" id="fieldBatchQty"><span id="lblBatchQty">Количество в партии (шт.)</span>
-                <input type="number" inputmode="numeric" id="batchQty" min="1" step="1" value="10" />
-                <small>Сколько заказывает клиент</small>
-              </label>
-
-              <label class="f" id="fieldBatchDiscount">Скидка клиенту на партию (%)
-                <input type="number" inputmode="decimal" id="batchDiscount" min="0" max="90" step="0.5" value="5" />
-                <small>0 — если без оптовой скидки</small>
-              </label>
-
-              <label class="f hidden" id="fieldMonthQty"><span id="lblMonthQty">План продаж в месяц (шт.)</span>
-                <input type="number" inputmode="numeric" id="monthQty" min="1" step="1" value="80" />
-                <small>Сколько планируете продать за месяц</small>
-              </label>
-
-              <label class="f hidden" id="fieldServiceHours"><span>Длительность услуги (часов)</span>
-                <input type="number" inputmode="decimal" id="serviceHours" min="0.25" max="100" step="0.25" value="1.5" />
-                <small>Покажем реальную чистую прибыль в час (₽/ч)</small>
-              </label>
-
-              <!-- 3-Mode Pricing Panel (Цена ₽ | Маржа % | Наценка %) -->
-              <div class="price-mode-panel">
-                <div class="price-mode-head">
-                  <span>Как задать цену продажи?</span>
-                  <button type="button" class="tip-toggle-btn" id="vasyaTipToggle" aria-expanded="false">? Чем маржа отличается от наценки</button>
-                </div>
-                <div class="price-seg" id="priceModeSeg" role="group" aria-label="Способ расчёта цены">
-                  <button type="button" class="price-seg-btn active" data-pmode="price">Цена (₽)</button>
-                  <button type="button" class="price-seg-btn" data-pmode="margin">Маржа (%)</button>
-                  <button type="button" class="price-seg-btn" data-pmode="markup">Наценка (%)</button>
-                </div>
-
-                <div class="price-input-grid">
-                  <label class="f" id="wrapManualPrice"><span id="lblPrice">Цена для клиента (₽ / шт.)</span>
-                    <input type="number" inputmode="decimal" id="price" min="0" step="1" value="2400" />
-                    <small>Базовая розничная цена</small>
-                  </label>
-                  <label class="f hidden" id="wrapTargetPct"><span id="lblTargetPct">Целевая чистая маржа (%)</span>
-                    <input type="number" inputmode="decimal" id="targetPct" min="0" max="5000" step="1" value="35" />
-                    <small id="targetPctHint">Какую долю выручки хотите оставить чистыми</small>
-                  </label>
-
-                  <div class="price-calc-preview tnum" id="priceCalcPreview">
-                    <span id="pricePreviewLabel">В смете (со скидкой 5%):</span>
-                    <strong id="pricePreviewVal">1 225,50 ₽</strong>
-                  </div>
-                </div>
-
-                <div class="trap-hint hidden" id="markupTrapHint">
-                  <strong>Ловушка наценки:</strong> наценка на прямые расходы сейчас не покрывает % комиссий и налог. Переключитесь на <strong>«Маржа (%)»</strong>, чтобы гарантировать чистую прибыль.
-                </div>
-
-                <div class="vasya-tip hidden" id="vasyaTip">
-                  <strong>Просто о разнице:</strong> <em>наценка</em> — сколько % вы накидываете сверху на свои расходы, а <em>маржа</em> — какая доля от цены клиента остаётся у вас чистыми после всех комиссий и налога. Пример: расходы 500 ₽, цена 1 000 ₽ → наценка <strong>+100%</strong>, а маржа <strong>50%</strong> (и ещё ниже после налога и комиссий).
-                </div>
-              </div>
-            </div>
-          </div>
-
-          <div class="card">
             <h2>
-              <span>3. Расходы на товар и заказ</span>
+              <span>Статьи расходов на товар и заказ</span>
               <span class="pill" id="extraModePill">Партия: 30 шт.</span>
             </h2>
-            <p class="sub-hint">Прямые расходы по товару или заказу: упаковка, работа, эквайринг, комиссия площадки, брак, доставка партии.</p>
+            <p class="sub-hint">Упаковка, работа, комиссия площадки, эквайринг, брак и доставка партии.</p>
             <div class="niche-box hidden" id="wbLogisticsBox">
               <div class="niche-box-head">Пересчёт логистики WB / Ozon с учётом % выкупа и возвратов</div>
               <div class="row3">
@@ -277,7 +335,6 @@
                 </span>
                 <span class="pill" id="overheadBadge">Не мешает смете</span>
               </label>
-
               <div class="overhead-fields hidden" id="overheadFields">
                 <div class="row2">
                   <label class="f">Постоянные расходы в месяц (₽)
@@ -295,145 +352,68 @@
           </div>
         </div>
 
-        <!-- DARK OBSIDIAN-EMERALD FINTECH CONSOLE (Profit + Live Slider + Export Above the Fold!) -->
-        <aside class="summary-sticky" id="summaryCard">
-          <div class="fintech-console" id="kpiProfitBox">
-            <div class="fc-head">
-              <span class="fc-title" id="summaryTitle">Смета: 30 шт.</span>
-              <span class="status-chip" id="profitStatusChip">Здоровая маржа</span>
+        <div class="v2-drawer-col">
+          <div class="card">
+            <h2>Параметры для сметы и КП</h2>
+            <p class="sub-hint" id="modeHint">Укажите название компании, товара, скидку и длительность — всё попадёт в Excel и PDF.</p>
+            <div class="row2">
+              <label class="f">Название компании / мастерской
+                <input type="text" id="brandName" value="Кондитерская «Ваниль»" />
+              </label>
+              <label class="f">Товар, блюдо или услуга
+                <input type="text" id="productName" value="Торт «Наполеон» (1 кг)" />
+              </label>
+              <label class="f" id="fieldBatchDiscount">Скидка клиенту на партию (%)
+                <input type="number" inputmode="decimal" id="batchDiscount" min="0" max="90" step="0.5" value="5" />
+                <small>0 — если без оптовой скидки</small>
+              </label>
+              <label class="f hidden" id="fieldServiceHours"><span>Длительность услуги (часов)</span>
+                <input type="number" inputmode="decimal" id="serviceHours" min="0.25" max="100" step="0.25" value="1.5" />
+                <small>Покажем реальную прибыль в ₽/час</small>
+              </label>
             </div>
-
-            <div class="fc-hero">
-              <div class="fc-hero-lbl" id="lblProfit">Чистая прибыль (30 шт.)</div>
-              <div class="fc-hero-val tnum" id="kpiProfit">7 880 ₽</div>
-              <div class="fc-pair">
-                <div class="fc-pill-stat">
-                  <span id="lblRevenue">Клиенту</span>
-                  <strong class="tnum" id="kpiRevenue">22 800 ₽</strong>
-                </div>
-                <div class="fc-pill-stat">
-                  <span>Чистая маржа</span>
-                  <strong class="tnum accent" id="kpiMargin">34,6%</strong>
-                </div>
-              </div>
+            <div class="price-calc-preview tnum" id="priceCalcPreview" style="margin-top:11px;">
+              <span id="pricePreviewLabel">Цена в смете (со скидкой 5%):</span>
+              <strong id="pricePreviewVal">1 225,50 ₽</strong>
             </div>
-
-            <!-- Interactive Profit Slider Deck -->
-            <div class="slider-deck" id="sliderDeck">
-              <div class="slider-deck-top">
-                <div class="c-seg" role="group" aria-label="Режим ползунка">
-                  <button type="button" class="c-seg-btn" data-pmode="margin">Маржа %</button>
-                  <button type="button" class="c-seg-btn" data-pmode="markup">Наценка %</button>
-                  <button type="button" class="c-seg-btn active" data-pmode="price">Цена ₽</button>
-                </div>
-                <span class="slider-val-badge tnum" id="sliderValBadge">1 290 ₽</span>
-              </div>
-              <input type="range" id="profitSlider" class="fintech-slider" min="400" max="3000" step="10" value="1290" aria-label="Ползунок цены, маржи или наценки" />
-              <div class="slider-ticks tnum">
-                <span id="sliderMinLbl">400 ₽</span>
-                <span class="slider-hint-lbl">← Потяните, чтобы поиграть с прибылью →</span>
-                <span id="sliderMaxLbl">3 000 ₽</span>
-              </div>
-
-              <div class="split-wrap" aria-label="Структура цены">
-                <div class="split-bar">
-                  <div class="split-cost" id="barCost" style="width:55%"></div>
-                  <div class="split-tax" id="barTax" style="width:5%"></div>
-                  <div class="split-prof" id="barProf" style="width:40%"></div>
-                  <div class="split-loss hidden" id="barLoss" style="width:0%"></div>
-                </div>
-                <div class="split-legend tnum">
-                  <span><i class="dot-c"></i>Расходы <b id="pctCost">0%</b></span>
-                  <span><i class="dot-t"></i>Налог <b id="pctTax">0%</b></span>
-                  <span id="legendProfWrap"><i class="dot-p" id="dotProf"></i><span id="lblProfPct">Прибыль</span> <b id="pctProf">0%</b></span>
-                </div>
+            <div style="margin-top:8px;">
+              <button type="button" class="tip-toggle-btn" id="vasyaTipToggle" aria-expanded="false">? Чем маржа отличается от наценки</button>
+              <div class="vasya-tip hidden" id="vasyaTip" style="margin-top:6px;">
+                <strong>Просто о разнице:</strong> <em>наценка</em> — сколько % вы накидываете сверху на свои расходы, а <em>маржа</em> — какая доля от цены клиента остаётся у вас чистыми после всех комиссий и налога.
               </div>
             </div>
+          </div>
 
-            <!-- Export Buttons RIGHT ABOVE THE FOLD -->
-            <div class="export-row">
-              <button type="button" class="btn btn-primary" id="excelBtn">
-                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z" stroke="currentColor" stroke-width="2.2"/><path d="M14 2v6h6M8 13h8M8 17h5" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg>
-                <span>Скачать Excel (.xlsx)</span>
-              </button>
-              <button type="button" class="btn btn-glass" id="pdfBtn">
-                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M6 9V2h12v7M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2" stroke="currentColor" stroke-width="2"/><rect x="6" y="14" width="12" height="8" stroke="currentColor" stroke-width="2"/></svg>
-                <span id="pdfBtnLabel">Смета PDF (А4)</span>
-              </button>
-            </div>
-
-            <div class="util-row">
-              <div>
-                <button type="button" class="btn-ghost" id="saveBtn">Сохранить</button>
-                <button type="button" class="btn-ghost" id="copyBtn">Скопировать</button>
-                <button type="button" class="btn-ghost" id="shareBtn" title="Скопировать приватную ссылку с вашими цифрами">Поделиться</button>
-                <button type="button" class="btn-ghost" id="resetBtn">Сбросить</button>
-              </div>
-              <span class="save-meta" id="saveMeta">Автосохранение</span>
-            </div>
-
-            <div class="post-export-card hidden" id="postExportCard">
-              <div class="post-export-top">
-                <span id="postExportTitle">✓ Файл готов!</span>
-                <button type="button" class="btn-ghost" id="closePostExportBtn" aria-label="Скрыть" style="padding:1px 6px;">×</button>
-              </div>
-              <div id="postExportBody"></div>
-              <div class="post-export-actions">
-                <button type="button" class="btn btn-outline btn-sm" id="postExportPreviewBtn">Внутрь PRO ↓</button>
-                <button type="button" class="btn btn-primary btn-sm" id="postExportProBtn">Смотреть PRO · 990 ₽</button>
-              </div>
-            </div>
-            <div class="msg" id="msg" role="status" aria-live="polite"></div>
-
-            <!-- Secondary Breakdown & Tax Switcher -->
-            <div class="fc-details-grid">
-              <div class="fc-mini">
+          <div class="card">
+            <h2>Подробная финансовая сводка</h2>
+            <p class="sub-hint" id="taxCaption" style="margin-bottom:10px;">УСН 6% — ИП/ООО с выручки (или НПД 6% для работы с юрлицами).</p>
+            <div class="v2-mini-stats">
+              <div class="v2-mini-stat">
                 <div class="l" id="lblCost">Расходы на партию</div>
                 <div class="v tnum" id="kpiScaleCost">13 552 ₽</div>
               </div>
-              <div class="fc-mini">
-                <div class="l" id="lblUnitCost">Себестоимость 1 ед.</div>
-                <div class="v tnum" id="kpiUnitCost">1 355 ₽</div>
-              </div>
-              <div class="fc-mini">
-                <div class="l" id="lblTax">Налог по партии</div>
-                <div class="v tnum" id="kpiTax">1 368 ₽</div>
-              </div>
-              <div class="fc-mini">
+              <div class="v2-mini-stat">
                 <div class="l">Наценка на себест.</div>
                 <div class="v tnum" id="kpiMarkup">68,2%</div>
               </div>
-              <div class="fc-mini full-row">
+              <div class="v2-mini-stat full">
                 <span class="l" id="lblBottomMetric">Чистая прибыль с 1 ед.:</span>
-                <span class="v tnum" style="margin:0;color:#6ee7b7;" id="kpiBottomMetric">0 ₽</span>
+                <span class="v tnum" style="margin:0;color:var(--brand);" id="kpiBottomMetric">0 ₽</span>
               </div>
             </div>
-
-            <div class="fc-tax-block">
-              <div class="tax-row" id="taxBtns">
-                <button type="button" class="tax-btn" data-tax="4" title="Самозанятый (НПД): 4% с продаж физлицам">НПД 4%</button>
-                <button type="button" class="tax-btn active" data-tax="6" title="ИП / ООО УСН «Доходы» 6% или НПД с юрлицами">УСН 6%</button>
-                <button type="button" class="tax-btn" data-tax="15" title="УСН «Доходы минус расходы» 15% (мин. налог 1%)">УСН 15%</button>
-                <button type="button" class="tax-btn" data-tax="custom" title="Любая ставка: НДС 5%/7%, УСН+НДС, региональная ставка">Свой %</button>
-              </div>
-              <div class="tax-caption" id="taxCaption">УСН 6% — ИП/ООО с выручки (или НПД 6% для работы с юрлицами).</div>
-              <div class="custom-tax-box" id="customTaxBox">
-                <label class="f">Ставка налога (%)
-                  <input type="number" inputmode="decimal" id="customTaxRate" min="0" max="100" step="0.5" value="6" />
-                </label>
-                <label class="f">База расчёта
-                  <select id="customTaxBase">
-                    <option value="revenue">С выручки</option>
-                    <option value="profit">С прибыли (Доход − Расход)</option>
-                  </select>
-                </label>
-              </div>
-            </div>
-
-            <div class="hooks" id="hooks" aria-live="polite"></div>
+            <div class="hooks" id="hooks" aria-live="polite" style="margin-top:10px;background:var(--brand-soft);border-color:var(--brand-border);color:var(--ink-2);"></div>
           </div>
-        </aside>
+        </div>
       </div>
+
+      <span class="hidden" id="lblBatchQty"></span>
+      <span class="hidden" id="lblMonthQty"></span>
+      <span class="hidden" id="lblPrice"></span>
+      <span class="hidden" id="lblTargetPct"></span>
+      <span class="hidden" id="targetPctHint"></span>
+      <span class="hidden" id="baseCostHint"></span>
+      <span class="hidden" id="lblUnitCost"></span>
+      <span class="hidden" id="lblTax"></span>
 
       <!-- Wide PRO Bridge Card (below calculator, clean & spacious) -->
       <div class="pro-bridge reveal">
@@ -784,6 +764,6 @@
   <!-- Dedicated Top-Level Print Mount (prevents browser fixed-modal clipping!) -->
   <div id="pdfPrintMount" aria-hidden="true"></div>
 
-  <script src="../assets/app.js?v=6"></script>
+  <script src="../assets/app.js?v=7"></script>
 </body>
 </html>
