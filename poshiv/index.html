@@ -1,0 +1,785 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="theme-color" content="#f3f6f4" />
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://mc.yandex.ru; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data: https://mc.yandex.ru; connect-src 'self' https://mc.yandex.ru; frame-src 'self' https://mc.yandex.ru; object-src 'none'; base-uri 'self'; form-action 'self';" />
+  <title>Калькулятор себестоимости пошива одежды и ателье онлайн + Excel и PDF — Маржа 2.0</title>
+  <meta name="description" content="Бесплатный калькулятор себестоимости пошива одежды, штор и текстиля: ткань, фурнитура, работа швеи, раскрой, брак, ползунок маржи % и налог. Скачайте Excel (.xlsx) или смету А4 в PDF." />
+  <link rel="canonical" href="https://marzha2.ru/poshiv/" />
+  <meta property="og:title" content="Калькулятор себестоимости пошива одежды и ателье онлайн + Excel и PDF — Маржа 2.0" />
+  <meta property="og:description" content="Бесплатный калькулятор себестоимости пошива одежды, штор и текстиля: ткань, фурнитура, работа швеи, раскрой, брак, ползунок маржи % и налог. Скачайте Excel (.xlsx) или смету А4 в PDF." />
+  <meta property="og:url" content="https://marzha2.ru/poshiv/" />
+  <meta property="og:type" content="website" />
+  <meta property="og:image" content="https://marzha2.ru/assets/og-marzha2.png" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='8' fill='%23056046'/><path d='M7 22L13 15L17.5 18.5L25 10' stroke='%23ffffff' stroke-width='2.6' stroke-linecap='round' stroke-linejoin='round' fill='none'/><circle cx='25' cy='10' r='2.3' fill='%236ee7b7'/></svg>" />
+  <link rel="stylesheet" href="../assets/styles.css?v=5" />
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "WebApplication",
+    "name": "Калькулятор себестоимости пошива одежды и ателье онлайн + Excel и PDF — Маржа 2.0",
+    "url": "https://marzha2.ru/poshiv/",
+    "applicationCategory": "BusinessApplication",
+    "operatingSystem": "All",
+    "offers": { "@type": "Offer", "price": "0", "priceCurrency": "RUB" },
+    "description": "Бесплатный калькулятор себестоимости пошива одежды, штор и текстиля: ткань, фурнитура, работа швеи, раскрой, брак, ползунок маржи % и налог. Скачайте Excel (.xlsx) или смету А4 в PDF."
+  }
+  </script>
+</head>
+<body data-default-preset="poshiv">
+  <nav class="nav">
+    <div class="container nav-inner">
+      <a href="../" class="brand">
+        <span class="brand-mark" aria-hidden="true">
+          <svg width="17" height="17" viewBox="0 0 24 24" fill="none">
+            <path d="M4 18L9.5 11.5L13.5 14.5L20 7" stroke="#ffffff" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+            <circle cx="20" cy="7" r="2.2" fill="#6ee7b7"/>
+          </svg>
+        </span>
+        <span>Маржа <span class="brand-ver">2.0</span></span>
+      </a>
+      <div class="nav-links">
+        <a href="#calculator">Калькулятор</a>
+        <a href="#free-vs-pro">Бесплатно vs PRO</a>
+        <a href="#pro-preview">Что внутри PRO</a>
+        <a href="#pricing">Тарифы</a>
+        <a href="#faq">Вопросы</a>
+      </div>
+      <div class="nav-cta-group">
+        <a href="#calculator" class="btn btn-outline btn-nav nav-cta-sec">Бесплатная смета</a>
+        <a href="#pricing" class="btn btn-primary btn-nav">Смотреть PRO</a>
+      </div>
+    </div>
+  </nav>
+
+  <header class="hero">
+    <div class="container">
+      <div class="hero-top">
+        <div class="hero-copy">
+          <h1>Калькулятор себестоимости <span>пошива одежды и ателье</span> + Excel и PDF</h1>
+          <p class="hero-lead">Учтите ткань, фурнитуру, работу швеи, упаковку, брак и оптовую скидку — подберите цену ползунком маржи % и выгрузите готовый Excel или PDF-смету А4.</p>
+        </div>
+        <div class="hero-actions">
+          <a href="#free-vs-pro" class="btn btn-outline">Что даёт PRO? →</a>
+        </div>
+      </div>
+      <div class="trust-ribbon">
+        <span class="trust-ribbon-item"><span class="trust-dot">✓</span><strong>Без макросов (VBA):</strong> чистые формулы Excel (.xlsx) и Google Таблиц</span>
+        <span class="trust-ribbon-item"><span class="trust-dot">✓</span><strong>Цена от маржи или наценки %:</strong> точный расчёт без ошибок</span>
+        <span class="trust-ribbon-item"><span class="trust-dot">✓</span><strong>Приватно:</strong> ваши цифры не уходят на сервер</span>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <section id="calculator" style="padding-top:8px;">
+      <div class="calc-shell">
+        <div class="calc-left">
+          <div class="card">
+            <h2>
+              <span>1. Выберите вашу сферу бизнеса</span>
+              <span class="pill" id="archBadge">Производство · 6 листов</span>
+            </h2>
+            <div class="info-chip hidden" id="sharedLinkBanner">
+              <span>Открыт расчёт по ссылке · ваши сохранённые данные не затронуты</span>
+              <div class="info-chip-actions">
+                <button type="button" class="link-btn" id="saveSharedBtn">Сохранить к себе</button>
+                <button type="button" class="btn-ghost" id="exitSharedBtn" style="padding:2px 6px;">Сбросить</button>
+              </div>
+            </div>
+            <div class="info-chip hidden" id="restoreOtherChip">
+              <span id="restoreOtherText">Есть сохранённый расчёт</span>
+              <div class="info-chip-actions">
+                <button type="button" class="link-btn" id="restoreOtherBtn">Открыть →</button>
+                <button type="button" class="btn-ghost" id="dismissOtherBtn" aria-label="Скрыть" style="padding:2px 6px;">×</button>
+              </div>
+            </div>
+            <p class="sub-hint">Выберите свою сферу — подставятся реальные статьи расходов. Для общепита и смесей (%) откроется конструктор рецептуры.</p>
+            <div class="cats" id="cats"></div>
+            <div class="preset-strip" id="quickPresets">
+              <span class="preset-label">Ещё сферы:</span>
+              <button type="button" class="preset-pill" data-preset="remont">Ремонт / стройка</button>
+              <button type="button" class="preset-pill" data-preset="poshiv">Пошив / ателье</button>
+              <button type="button" class="preset-pill" data-preset="kafe">Кофейня / пекарня</button>
+              <button type="button" class="preset-pill" data-preset="klining">Клининг</button>
+              <button type="button" class="preset-pill" data-preset="print3d">3D-печать / лазер</button>
+              <button type="button" class="preset-pill" data-preset="auto">Автосервис / детейлинг</button>
+            </div>
+            <div class="row2">
+              <label class="f">Название компании / мастерской
+                <input type="text" id="brandName" value="Ателье «Нить и Лён»" />
+              </label>
+              <label class="f">Товар, блюдо или услуга
+                <input type="text" id="productName" value="Платье льняное миди (пошив партии)" />
+              </label>
+            </div>
+          </div>
+
+          <div class="recipe-card hidden" id="recipeCard">
+            <h2>
+              <span id="recipeCardTitle">Рецептура (Техкарта): состав и потери</span>
+              <span class="pill" id="recipeStatusPill">Итого сырья: 0 ₽</span>
+            </h2>
+            <p class="sub-hint" id="recipeCardHint">Меняйте цену сырья, расход или % потерь — себестоимость 1 ед. подставится ниже и выгрузится отдельным листом в Excel.</p>
+
+            <div class="recipe-head">
+              <span>Ингредиент / компонент</span>
+              <span id="rhPrice">Цена за 1 кг/л</span>
+              <span id="rhAmount">Расход (г/мл)</span>
+              <span id="rhLoss">Потери (%)</span>
+              <span style="text-align:right;">В рецепте</span>
+              <span></span>
+            </div>
+            <div class="recipe-list" id="recipeList"></div>
+
+            <div class="recipe-footer">
+              <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;">
+                <button type="button" class="btn btn-outline btn-sm" id="addIngredientBtn">+ Добавить компонент</button>
+                <span class="pill pill-warn hidden" id="pctWarnPill">Сумма состава: 100%</span>
+              </div>
+              <div style="font-size:0.85rem;color:var(--ink-2);">
+                Сырьё по рецепту: <strong class="tnum" style="color:var(--brand);font-size:0.98rem;" id="recipeTotalText">0 ₽</strong> <span id="recipeUnitLabel">/ шт.</span>
+              </div>
+            </div>
+            <div class="pdf-pro-nudge hidden" id="recipeProNudge" style="margin-top:10px;">
+              В бесплатном калькуляторе до <strong>8 компонентов</strong> в рецепте. Для базы до 150 видов сырья и сложных техкарт — <button type="button" id="recipeProNudgeBtn">смотрите PRO-таблицу →</button>
+            </div>
+          </div>
+
+          <div class="card">
+            <h2>2. Масштаб и ценообразование</h2>
+            <p class="sub-hint" id="modeHint">Составляете смету на заказ — видны только нужные поля без лишнего планирования на месяц.</p>
+
+            <div class="mode-bar" id="modeBar">
+              <button type="button" class="mode-btn" data-mode="unit">
+                На 1 ед. / 1 кг
+                <span>Чистая маржа единицы</span>
+              </button>
+              <button type="button" class="mode-btn active" data-mode="batch">
+                Смета / Партия
+                <span>Расчёт заказа и КП</span>
+              </button>
+              <button type="button" class="mode-btn" data-mode="month">
+                План на месяц
+                <span>Объём, аренда, окупаемость</span>
+              </button>
+            </div>
+
+            <div class="row2" id="coreFieldsGrid">
+              <label class="f"><span id="lblBaseCost">Сырьё / закупка на 1 шт. (₽)</span>
+                <input type="number" inputmode="decimal" id="baseCost" min="0" step="1" value="1350" />
+                <small id="baseCostHint">Материалы или оптовая закупка</small>
+              </label>
+
+              <label class="f" id="fieldBatchQty"><span id="lblBatchQty">Количество в партии (шт.)</span>
+                <input type="number" inputmode="numeric" id="batchQty" min="1" step="1" value="20" />
+                <small>Сколько заказывает клиент</small>
+              </label>
+
+              <label class="f" id="fieldBatchDiscount">Скидка клиенту на партию (%)
+                <input type="number" inputmode="decimal" id="batchDiscount" min="0" max="90" step="0.5" value="10" />
+                <small>0 — если без оптовой скидки</small>
+              </label>
+
+              <label class="f hidden" id="fieldMonthQty"><span id="lblMonthQty">План продаж в месяц (шт.)</span>
+                <input type="number" inputmode="numeric" id="monthQty" min="1" step="1" value="60" />
+                <small>Сколько планируете продать за месяц</small>
+              </label>
+
+              <label class="f hidden" id="fieldServiceHours"><span>Длительность услуги (часов)</span>
+                <input type="number" inputmode="decimal" id="serviceHours" min="0.25" max="100" step="0.25" value="1.5" />
+                <small>Покажем реальную чистую прибыль в час (₽/ч)</small>
+              </label>
+
+              <!-- 3-Mode Pricing Panel (Цена ₽ | Маржа % | Наценка %) -->
+              <div class="price-mode-panel">
+                <div class="price-mode-head">
+                  <span>Как задать цену продажи?</span>
+                  <button type="button" class="tip-toggle-btn" id="vasyaTipToggle" aria-expanded="false">? Чем маржа отличается от наценки</button>
+                </div>
+                <div class="price-seg" id="priceModeSeg" role="group" aria-label="Способ расчёта цены">
+                  <button type="button" class="price-seg-btn active" data-pmode="price">Цена (₽)</button>
+                  <button type="button" class="price-seg-btn" data-pmode="margin">Маржа (%)</button>
+                  <button type="button" class="price-seg-btn" data-pmode="markup">Наценка (%)</button>
+                </div>
+
+                <div class="price-input-grid">
+                  <label class="f" id="wrapManualPrice"><span id="lblPrice">Цена для клиента (₽ / шт.)</span>
+                    <input type="number" inputmode="decimal" id="price" min="0" step="1" value="4900" />
+                    <small>Базовая розничная цена</small>
+                  </label>
+                  <label class="f hidden" id="wrapTargetPct"><span id="lblTargetPct">Целевая чистая маржа (%)</span>
+                    <input type="number" inputmode="decimal" id="targetPct" min="0" max="5000" step="1" value="35" />
+                    <small id="targetPctHint">Какую долю выручки хотите оставить чистыми</small>
+                  </label>
+
+                  <div class="price-calc-preview tnum" id="priceCalcPreview">
+                    <span id="pricePreviewLabel">В смете (со скидкой 5%):</span>
+                    <strong id="pricePreviewVal">1 225,50 ₽</strong>
+                  </div>
+                </div>
+
+                <div class="trap-hint hidden" id="markupTrapHint">
+                  <strong>Ловушка наценки:</strong> наценка на прямые расходы сейчас не покрывает % комиссий и налог. Переключитесь на <strong>«Маржа (%)»</strong>, чтобы гарантировать чистую прибыль.
+                </div>
+
+                <div class="vasya-tip hidden" id="vasyaTip">
+                  <strong>Просто о разнице:</strong> <em>наценка</em> — сколько % вы накидываете сверху на свои расходы, а <em>маржа</em> — какая доля от цены клиента остаётся у вас чистыми после всех комиссий и налога. Пример: расходы 500 ₽, цена 1 000 ₽ → наценка <strong>+100%</strong>, а маржа <strong>50%</strong> (и ещё ниже после налога и комиссий).
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="card">
+            <h2>
+              <span>3. Расходы на товар и заказ</span>
+              <span class="pill" id="extraModePill">Партия: 30 шт.</span>
+            </h2>
+            <p class="sub-hint">Прямые расходы по товару или заказу: упаковка, работа, эквайринг, комиссия площадки, брак, доставка партии.</p>
+            <div class="niche-box hidden" id="wbLogisticsBox">
+              <div class="niche-box-head">Пересчёт логистики WB / Ozon с учётом % выкупа и возвратов</div>
+              <div class="row3">
+                <label class="f">До клиента (₽)
+                  <input type="number" inputmode="decimal" id="wbLogTo" min="0" step="5" value="85" />
+                </label>
+                <label class="f">Обратная (₽)
+                  <input type="number" inputmode="decimal" id="wbLogBack" min="0" step="5" value="50" />
+                </label>
+                <label class="f">Выкуп (%)
+                  <input type="number" inputmode="decimal" id="wbBuyout" min="5" max="100" step="1" value="88" />
+                </label>
+              </div>
+              <div class="niche-box-note tnum" id="wbLogNote">При выкупе 88% реальная логистика на 1 выкупленный заказ: <b>103 ₽</b></div>
+            </div>
+            <div class="extra-head">
+              <span></span>
+              <span>Статья расхода</span>
+              <span>Как считается</span>
+              <span>Сумма / %</span>
+              <span style="text-align:right;" id="extraColHead">На партию</span>
+            </div>
+            <div class="extra-list" id="extraList"></div>
+
+            <div class="overhead-box" id="overheadBox">
+              <label class="overhead-toggle">
+                <span class="overhead-toggle-left">
+                  <input type="checkbox" id="includeOverhead" />
+                  <span id="overheadTitle">Учесть в себестоимости долю аренды и рекламы (постоянные расходы)</span>
+                </span>
+                <span class="pill" id="overheadBadge">Не мешает смете</span>
+              </label>
+
+              <div class="overhead-fields hidden" id="overheadFields">
+                <div class="row2">
+                  <label class="f">Постоянные расходы в месяц (₽)
+                    <input type="number" inputmode="decimal" id="fixedMonthly" min="0" step="500" value="55000" />
+                    <small>Аренда, реклама, оклады, сервисы</small>
+                  </label>
+                  <label class="f" id="fieldOverheadDivisor">Обычный выпуск / продаж в месяц
+                    <input type="number" inputmode="numeric" id="overheadDivisor" min="1" step="1" value="60" />
+                    <small>На какой объём распределять аренду</small>
+                  </label>
+                </div>
+                <div class="overhead-note" id="overheadSummary"></div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- DARK OBSIDIAN-EMERALD FINTECH CONSOLE (Profit + Live Slider + Export Above the Fold!) -->
+        <aside class="summary-sticky" id="summaryCard">
+          <div class="fintech-console" id="kpiProfitBox">
+            <div class="fc-head">
+              <span class="fc-title" id="summaryTitle">Смета: 30 шт.</span>
+              <span class="status-chip" id="profitStatusChip">Здоровая маржа</span>
+            </div>
+
+            <div class="fc-hero">
+              <div class="fc-hero-lbl" id="lblProfit">Чистая прибыль (30 шт.)</div>
+              <div class="fc-hero-val tnum" id="kpiProfit">23 939 ₽</div>
+              <div class="fc-pair">
+                <div class="fc-pill-stat">
+                  <span id="lblRevenue">Клиенту</span>
+                  <strong class="tnum" id="kpiRevenue">88 200 ₽</strong>
+                </div>
+                <div class="fc-pill-stat">
+                  <span>Чистая маржа</span>
+                  <strong class="tnum accent" id="kpiMargin">27,1%</strong>
+                </div>
+              </div>
+            </div>
+
+            <!-- Interactive Profit Slider Deck -->
+            <div class="slider-deck" id="sliderDeck">
+              <div class="slider-deck-top">
+                <div class="c-seg" role="group" aria-label="Режим ползунка">
+                  <button type="button" class="c-seg-btn" data-pmode="margin">Маржа %</button>
+                  <button type="button" class="c-seg-btn" data-pmode="markup">Наценка %</button>
+                  <button type="button" class="c-seg-btn active" data-pmode="price">Цена ₽</button>
+                </div>
+                <span class="slider-val-badge tnum" id="sliderValBadge">1 290 ₽</span>
+              </div>
+              <input type="range" id="profitSlider" class="fintech-slider" min="400" max="3000" step="10" value="1290" aria-label="Ползунок цены, маржи или наценки" />
+              <div class="slider-ticks tnum">
+                <span id="sliderMinLbl">400 ₽</span>
+                <span class="slider-hint-lbl">← Потяните, чтобы поиграть с прибылью →</span>
+                <span id="sliderMaxLbl">3 000 ₽</span>
+              </div>
+
+              <div class="split-wrap" aria-label="Структура цены">
+                <div class="split-bar">
+                  <div class="split-cost" id="barCost" style="width:55%"></div>
+                  <div class="split-tax" id="barTax" style="width:5%"></div>
+                  <div class="split-prof" id="barProf" style="width:40%"></div>
+                  <div class="split-loss hidden" id="barLoss" style="width:0%"></div>
+                </div>
+                <div class="split-legend tnum">
+                  <span><i class="dot-c"></i>Расходы <b id="pctCost">0%</b></span>
+                  <span><i class="dot-t"></i>Налог <b id="pctTax">0%</b></span>
+                  <span id="legendProfWrap"><i class="dot-p" id="dotProf"></i><span id="lblProfPct">Прибыль</span> <b id="pctProf">0%</b></span>
+                </div>
+              </div>
+            </div>
+
+            <!-- Export Buttons RIGHT ABOVE THE FOLD -->
+            <div class="export-row">
+              <button type="button" class="btn btn-primary" id="excelBtn">
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z" stroke="currentColor" stroke-width="2.2"/><path d="M14 2v6h6M8 13h8M8 17h5" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg>
+                <span>Скачать Excel (.xlsx)</span>
+              </button>
+              <button type="button" class="btn btn-glass" id="pdfBtn">
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M6 9V2h12v7M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2" stroke="currentColor" stroke-width="2"/><rect x="6" y="14" width="12" height="8" stroke="currentColor" stroke-width="2"/></svg>
+                <span id="pdfBtnLabel">Смета PDF (А4)</span>
+              </button>
+            </div>
+
+            <div class="util-row">
+              <div>
+                <button type="button" class="btn-ghost" id="saveBtn">Сохранить</button>
+                <button type="button" class="btn-ghost" id="copyBtn">Скопировать</button>
+                <button type="button" class="btn-ghost" id="shareBtn" title="Скопировать приватную ссылку с вашими цифрами">Поделиться</button>
+                <button type="button" class="btn-ghost" id="resetBtn">Сбросить</button>
+              </div>
+              <span class="save-meta" id="saveMeta">Автосохранение</span>
+            </div>
+
+            <div class="post-export-card hidden" id="postExportCard">
+              <div class="post-export-top">
+                <span id="postExportTitle">✓ Файл готов!</span>
+                <button type="button" class="btn-ghost" id="closePostExportBtn" aria-label="Скрыть" style="padding:1px 6px;">×</button>
+              </div>
+              <div id="postExportBody"></div>
+              <div class="post-export-actions">
+                <button type="button" class="btn btn-outline btn-sm" id="postExportPreviewBtn">Внутрь PRO ↓</button>
+                <button type="button" class="btn btn-primary btn-sm" id="postExportProBtn">Смотреть PRO · 990 ₽</button>
+              </div>
+            </div>
+            <div class="msg" id="msg" role="status" aria-live="polite"></div>
+
+            <!-- Secondary Breakdown & Tax Switcher -->
+            <div class="fc-details-grid">
+              <div class="fc-mini">
+                <div class="l" id="lblCost">Расходы на партию</div>
+                <div class="v tnum" id="kpiScaleCost">58 969 ₽</div>
+              </div>
+              <div class="fc-mini">
+                <div class="l" id="lblUnitCost">Себестоимость 1 ед.</div>
+                <div class="v tnum" id="kpiUnitCost">2 948 ₽</div>
+              </div>
+              <div class="fc-mini">
+                <div class="l" id="lblTax">Налог по партии</div>
+                <div class="v tnum" id="kpiTax">5 292 ₽</div>
+              </div>
+              <div class="fc-mini">
+                <div class="l">Наценка на себест.</div>
+                <div class="v tnum" id="kpiMarkup">49,6%</div>
+              </div>
+              <div class="fc-mini full-row">
+                <span class="l" id="lblBottomMetric">Чистая прибыль с 1 ед.:</span>
+                <span class="v tnum" style="margin:0;color:#6ee7b7;" id="kpiBottomMetric">0 ₽</span>
+              </div>
+            </div>
+
+            <div class="fc-tax-block">
+              <div class="tax-row" id="taxBtns">
+                <button type="button" class="tax-btn" data-tax="4" title="Самозанятый (НПД): 4% с продаж физлицам">НПД 4%</button>
+                <button type="button" class="tax-btn active" data-tax="6" title="ИП / ООО УСН «Доходы» 6% или НПД с юрлицами">УСН 6%</button>
+                <button type="button" class="tax-btn" data-tax="15" title="УСН «Доходы минус расходы» 15% (мин. налог 1%)">УСН 15%</button>
+                <button type="button" class="tax-btn" data-tax="custom" title="Любая ставка: НДС 5%/7%, УСН+НДС, региональная ставка">Свой %</button>
+              </div>
+              <div class="tax-caption" id="taxCaption">УСН 6% — ИП/ООО с выручки (или НПД 6% для работы с юрлицами).</div>
+              <div class="custom-tax-box" id="customTaxBox">
+                <label class="f">Ставка налога (%)
+                  <input type="number" inputmode="decimal" id="customTaxRate" min="0" max="100" step="0.5" value="6" />
+                </label>
+                <label class="f">База расчёта
+                  <select id="customTaxBase">
+                    <option value="revenue">С выручки</option>
+                    <option value="profit">С прибыли (Доход − Расход)</option>
+                  </select>
+                </label>
+              </div>
+            </div>
+
+            <div class="hooks" id="hooks" aria-live="polite"></div>
+          </div>
+        </aside>
+      </div>
+
+      <!-- Wide PRO Bridge Card (below calculator, clean & spacious) -->
+      <div class="pro-bridge reveal">
+        <div>
+          <span class="pill" id="proBadge">PRO · 6 листов · до 150 позиций</span>
+          <h3 id="proTitle">Маржа 2.0 PRO: Производство, мебель и крафт</h3>
+          <ul id="proBullets"></ul>
+        </div>
+        <div class="pro-bridge-cta">
+          <div style="text-align:right;">
+            <div class="pro-price tnum" id="proPrice">990 ₽</div>
+            <div style="font-size:0.77rem;color:var(--muted);">Оплата 1 раз, навсегда · без подписок</div>
+          </div>
+          <button type="button" class="btn btn-dark w-full" id="openProModalBtn">Подробнее о PRO-системе</button>
+        </div>
+      </div>
+    </section>
+
+    <section id="free-vs-pro" class="reveal">
+      <div class="section-head">
+        <h2 class="section-title">Бесплатный инструмент — для 1 товара. PRO — чтобы управлять всем прайсом</h2>
+        <p class="sub-hint">Попробуйте расчёт, PDF-смету и бесплатный Excel прямо здесь. Полная PRO-система «Маржа 2.0» объединяет до 150 позиций, базу сырья, рецептуры и план-факт на 200 заказов.</p>
+      </div>
+
+      <div class="compare-grid">
+        <div class="compare-card">
+          <span class="pill">Бесплатно на сайте</span>
+          <h3 style="margin:10px 0 4px;">Онлайн + Lite Excel + PDF-смета (до 3 поз.)</h3>
+          <p class="sub-hint" style="margin-bottom:0;">Скачивается мгновенно, без регистрации</p>
+          <ul class="compare-list">
+            <li><span>✓</span><span>Расчёт цены вручную, по целевой марже % или по наценке %</span></li>
+            <li><span>✓</span><span>Готовый файл <strong>Excel (.xlsx)</strong> с матрицей скидок, стресс-тестом сырья и бланком А4 (до 5 строк вручную)</span></li>
+            <li><span>✓</span><span>Быстрая печать/сохранение <strong>PDF-сметы А4</strong> прямо с сайта (до 3 позиций)</span></li>
+            <li class="muted"><span>—</span><span>Только 1 основной товар за раз — нет общего прайса и базы сырья</span></li>
+            <li class="muted"><span>—</span><span>При росте цены сырья нужно менять цифры в каждом расчёте вручную</span></li>
+            <li class="muted"><span>—</span><span>Нет журнала на 200 заказов, План-Факта месяца и ТОП прибыльных товаров</span></li>
+          </ul>
+        </div>
+
+        <div class="compare-card pro-side">
+          <span class="pill pill-dark">Полная PRO-система · 6–7 связанных листов</span>
+          <h3 style="margin:10px 0 4px;">Финансовый порядок в цифрах за 15 минут</h3>
+          <p class="sub-hint" style="margin-bottom:0;">Разовая покупка — работает в Excel и Google Таблицах без макросов</p>
+          <ul class="compare-list">
+            <li><span>●</span><span><strong>До 150 позиций сырья и прайса:</strong> поменяли цену 1 компонента → пересчитался весь ассортимент</span></li>
+            <li><span>●</span><span><strong>Цена по марже % или наценке % для каждого товара отдельно</strong> прямо в прайсе</span></li>
+            <li><span>●</span><span><strong>Защита от убыточных скидок и акций:</strong> красная подсветка опта −10/−20/−30% и акций WB</span></li>
+            <li><span>●</span><span><strong>Чистое КП А4 в PDF до 10 позиций</strong> из выпадающего списка + скрытый расчёт вашей прибыли справа</span></li>
+            <li><span>●</span><span><strong>План-Факт месяца на 200 заказов:</strong> прогресс-бар к цели, вычет аренды, налог УСН 15% и ТОП товаров</span></li>
+            <li><span>●</span><span><strong>Защита формул + «Старт за 5 шагов»:</strong> нельзя случайно сломать расчёт</span></li>
+          </ul>
+          <div style="margin-top:16px;display:flex;flex-wrap:wrap;gap:12px;align-items:center;">
+            <a href="#pricing" class="btn btn-primary">Выбрать PRO-систему от 990 ₽</a>
+            <span style="font-size:0.81rem;color:var(--muted);">Обмен модели 14 дней · без подписок</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="author-card">
+        <div class="author-icon" aria-hidden="true">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none"><path d="M9 12l2 2 4-4m6 2a9 9 0 1 1-18 0 9 9 0 0 1 18 0z" stroke="#6ee7b7" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </div>
+        <div>
+          <strong>Спроектировано практикующим производственным экономистом — не шаблон от нейросетей</strong>
+          <p>В основе лежат реальные цеховые техкарты, переделы, партии и налоги РФ 2026–2027 гг.: честная формула брутто через (1 − % потерь), пересчёт % комиссий при скидках, налоговый щит УСН 15% с минимальным налогом 1% и учёт НДС 5%/7% — на чистых формулах Excel без макросов.</p>
+        </div>
+      </div>
+    </section>
+
+    <section id="pro-preview" class="reveal">
+      <div class="section-head" style="display:flex;justify-content:space-between;align-items:flex-end;gap:12px;flex-wrap:wrap;margin-bottom:12px;">
+        <div>
+          <h2 class="section-title" style="margin-bottom:4px;"><span id="previewHeading">Загляните внутрь PRO-таблицы: Пошив и производство</span></h2>
+          <p class="sub-hint" style="margin:0;">Кликайте по нижним вкладкам листов, как в настоящем Excel — ровно так устроена ваша PRO-таблица.</p>
+        </div>
+        <span class="pill" id="previewFormatPill">Стандарт · 6 листов · до 150 позиций</span>
+      </div>
+      <div class="excel-window">
+        <div class="xl-titlebar">
+          <div class="xl-title-left">
+            <span class="xl-dots" aria-hidden="true"><i></i><i></i><i></i></span>
+            <span class="xl-filename" id="xlFileName">Маржа_2.0_PRO_1_Производство_Мебель_Крафт.xlsx — Microsoft Excel</span>
+          </div>
+          <span class="xl-badge">Без макросов (VBA) · Excel + Google Таблицы</span>
+        </div>
+        <div class="xl-formulabar">
+          <span class="xl-cellref tnum" id="xlCellRef">E5</span>
+          <span class="xl-fx" aria-hidden="true">fx</span>
+          <span class="xl-formula-text" id="xlFormulaText">=ЕСЛИ(B5="По марже %"; ОКРУГЛ(D5/(1-C5-Настройки!$C$14);0); C5)</span>
+        </div>
+        <div class="xl-grid-wrap" id="previewContent"></div>
+        <div class="xl-tabs-bar" id="previewTabs" role="tablist" aria-label="Листы PRO-таблицы"></div>
+      </div>
+    </section>
+
+    <section id="pricing" class="reveal">
+      <div class="section-head">
+        <h2 class="section-title">Простые тарифы без подписок</h2>
+        <p class="sub-hint">Платите один раз — получаете готовый файл Excel (.xlsx), который работает на компьютере и в Google Таблицах без макросов.</p>
+      </div>
+
+      <div class="pricing-grid">
+        <div class="card price-tier">
+          <div>
+            <span class="pill">Бесплатно навсегда</span>
+            <h3 style="margin:10px 0 6px;">Онлайн + Lite Excel + PDF</h3>
+            <div class="pro-price tnum">0 ₽</div>
+            <ul>
+              <li>Расчёт 1 товара, партии или месяца (цена ₽ / маржа % / наценка %)</li>
+              <li>Конструктор рецептуры (г/мл и %)</li>
+              <li>Скачивание оформленного Excel (.xlsx) с живыми формулами</li>
+              <li>Печать/сохранение PDF-сметы А4 (до 3 позиций) без регистрации</li>
+            </ul>
+          </div>
+          <a href="#calculator" class="btn btn-outline w-full">Считать и скачать бесплатно ↑</a>
+        </div>
+
+        <div class="card price-tier featured">
+          <div>
+            <span class="pill" id="tierSinglePill">6 листов · до 150 позиций</span>
+            <h3 style="margin:10px 0 6px;">PRO-система под вашу нишу</h3>
+            <div class="pro-price tnum">990 ₽</div>
+            <div class="price-anchor">Дешевле 1 месяца финсервиса — окупается с первой спасённой скидки</div>
+            <div style="font-size:0.78rem;color:var(--muted);margin-top:6px;">Выберите модель (подстроится состав ниже):</div>
+            <div class="niche-chips" id="pricingNicheChips"></div>
+            <ul id="tierSingleBullets"></ul>
+          </div>
+          <button type="button" class="btn btn-primary w-full" data-modal="single">Выбрать эту PRO-модель</button>
+        </div>
+
+        <div class="card price-tier">
+          <div>
+            <span class="pill pill-dark">Выгода 50% · все 5 моделей</span>
+            <h3 style="margin:10px 0 6px;">Библиотека ALL-IN</h3>
+            <div class="pro-price tnum"><span class="old-price">4 950 ₽</span>2 490 ₽</div>
+            <div class="price-anchor">Все 5 моделей по цене 2,5 · оплата 1 раз навсегда</div>
+            <ul>
+              <li>Все 5 готовых систем: Крафт, Кондитерка ТТК, WB/Ozon, Услуги/час и Плёнка ПВД (%)</li>
+              <li>До 150 позиций и 3 режима ценообразования в каждом файле</li>
+              <li>Подходит для смешанного бизнеса, новых направлений и экономистов</li>
+              <li>Бесплатный доступ к будущим обновлениям линейки</li>
+            </ul>
+          </div>
+          <button type="button" class="btn btn-dark w-full" data-modal="bundle">Выбрать всю библиотеку</button>
+        </div>
+      </div>
+
+      <div class="upgrade-note">
+        <strong>Бесплатный обмен 14 дней:</strong> ошиблись с выбором сферы — заменим модель бесплатно или зачтём оплату при переходе на библиотеку ALL-IN.
+      </div>
+    </section>
+
+    <section id="faq" class="reveal">
+      <div class="section-head">
+        <h2 class="section-title">Частые вопросы</h2>
+      </div>
+      <div class="faq-grid">
+        <div class="card faq-card">
+          <h3>Нужен ли аккаунт Google или макросы (VBA)?</h3>
+          <p>Нет. Файл собран в формате Microsoft Excel (.xlsx) на универсальных формулах без макросов — работает на компьютере (Excel, МойОфис, LibreOffice) без интернета, а при желании открывается в Google Таблицах.</p>
+        </div>
+        <div class="card faq-card">
+          <h3>Чем бесплатные Excel и PDF отличаются от PRO-версии?</h3>
+          <p>На сайте вы бесплатно считаете 1 основной товар, скачиваете Lite-Excel и печатаете PDF-смету до 3 позиций. В PRO — единая База сырья и Прайс до 150 позиций, цена от маржи % построчно, чистое КП до 10 позиций со скрытой прибылью и План-Факт на 200 заказов.</p>
+        </div>
+        <div class="card faq-card">
+          <h3>А если я случайно сотру формулу в таблице?</h3>
+          <p>Все жёлтые ячейки открыты для ввода, а серые расчётные ячейки защищены от случайного стирания. На первом листе «Старт» есть пошаговая инструкция для Excel и Google Таблиц.</p>
+        </div>
+        <div class="card faq-card">
+          <h3>Что обязательно включать в себестоимость пошива одежды и штор?</h3>
+          <p>Помимо ткани, не забывайте фурнитуру (молнии, пуговицы, клеевую), сдельную работу швеи и раскрой, упаковку, % на брак и доставку партии. Всё это уже заведено в строках калькулятора выше.</p>
+        </div>
+        <div class="card faq-card">
+          <h3>Как рассчитать оптовую цену партии для шоурума или маркетплейса?</h3>
+          <p>Выберите режим «Смета / Партия», задайте размер партии и скидку — и потяните ползунок «Маржа %» до желаемой чистой прибыли (например, 30%). Калькулятор сам подберёт точную цену.</p>
+        </div>
+        <div class="card faq-card">
+          <h3>Чем поможет PRO-таблица швейному цеху или ателье?</h3>
+          <p>Вы ведёте базу тканей и фурнитуры (до 150 позиций), видите себестоимость всех моделей коллекции в одном прайсе, проверяете скидки −10/−20/−30% и печатаете КП А4 для заказчиков.</p>
+        </div>
+      </div>
+
+      <div class="author-card">
+        <div class="author-icon" aria-hidden="true">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none"><path d="M9 12l2 2 4-4m6 2a9 9 0 1 1-18 0 9 9 0 0 1 18 0z" stroke="#6ee7b7" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </div>
+        <div>
+          <strong>Спроектировано практикующим производственным экономистом — не шаблон от нейросетей</strong>
+          <p>В основе лежат реальные цеховые техкарты, переделы, партии и налоги РФ 2026–2027 гг.: честная формула брутто через (1 − % потерь), пересчёт % комиссий при скидках, налоговый щит УСН 15% с минимальным налогом 1% и учёт НДС 5%/7% — на чистых формулах Excel без макросов.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="reveal">
+      <div class="cta-banner">
+        <div>
+          <h2>Проверьте маржу и соберите смету за 60 секунд</h2>
+          <p>Бесплатно и без регистрации — уйдёте с готовым файлом Excel или аккуратным КП в PDF.</p>
+        </div>
+        <a href="#calculator" class="btn btn-light">Открыть калькулятор ↑</a>
+      </div>
+    </section>
+  
+    <section id="seo-guide" class="reveal">
+      <div class="seo-guide">
+        <h2>Себестоимость пошива одежды и швейного производства без кассовых разрывов</h2>
+        <p>В ателье и швейных цехах ошибка в 150–200 ₽ на фурнитуре, крое или проценте брака легко обнуляет прибыль на партии в 30–50 изделий. Проверяйте маржу партии до закупки ткани.</p>
+        <p>Бесплатный калькулятор выгружает Excel с матрицей оптовых скидок и PDF-смету А4, а PRO-система (6 листов, до 150 позиций сырья и моделей) пересчитывает всю коллекцию за 5 секунд при изменении цены ткани.</p>
+      </div>
+      <div style="margin-top:16px;">
+        <div style="font-size:0.78rem;font-weight:700;color:var(--muted);text-transform:uppercase;letter-spacing:0.04em;">Все 10 специализированных калькуляторов «Маржа 2.0»</div>
+        <div class="seo-links-grid">
+          <a class="seo-link-card" href="../">Общий калькулятор<span>Все сферы бизнеса</span></a>
+<a class="seo-link-card" href="../mebel/">Мебель и столярка<span>ЛДСП, фурнитура, сборка</span></a>
+<a class="seo-link-card" href="../wb-ozon/">Wildberries / Ozon<span>Юнит-экономика и выкуп</span></a>
+<a class="seo-link-card" href="../torty-ttk/">Торты и десерты<span>Техкарты ТТК и ужарка</span></a>
+<a class="seo-link-card" href="../kraft/">Крафт и пр-во<span>Свечи, мыло, 3D-печать</span></a>
+<a class="seo-link-card" href="../uslugi/">Услуги и бьюти<span>% мастеру и ₽/час</span></a>
+<a class="seo-link-card" href="../remont/">Ремонт и стройка<span>Смета работ и расходники</span></a>
+<a class="seo-link-card" href="../kafe-ttk/">Кофейня и кафе<span>Фудкост и доставка</span></a>
+<a class="seo-link-card" href="../klining/">Клининг и уборка<span>% клинерам, химия, ₽/ч</span></a>
+<a class="seo-link-card" href="../plenka-pvd/">Плёнка ПВД / %<span>Рецептуры % и отходы</span></a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container footer-inner">
+      <div>
+        <div style="font-weight:800;color:var(--ink);margin-bottom:4px;">© 2026–2027 Маржа 2.0 — Калькуляторы себестоимости, рецептур и смет</div>
+        <div>Microsoft Excel (.xlsx) без макросов · Совместимо с Google Таблицами · Без подписок</div>
+        <div class="footer-links">
+          <a href="../offer.html" rel="nofollow">Публичная оферта</a>
+          <a href="../privacy.html" rel="nofollow">Политика персональных данных</a>
+        </div>
+      </div>
+      <div id="footerContactBox">
+        <div class="footer-contact">Поддержка и вопросы по таблицам</div>
+        <div id="footerContactVal">Почта поддержки: <strong style="color:var(--ink);">help@marzha2.ru</strong></div>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Floating Mobile Sticky KPI Bar (375px / <= 980px) -->
+  <div class="mob-kpi-bar" id="mobKpiBar" aria-live="polite">
+    <div class="mob-kpi-meta">
+      <div class="mob-kpi-top">
+        <span>Чистая прибыль</span>
+        <span class="mob-kpi-chip tnum" id="mobMarginChip">0%</span>
+      </div>
+      <div class="mob-kpi-val tnum" id="mobProfitVal">0 ₽</div>
+    </div>
+    <button type="button" class="mob-kpi-go" id="mobGoSummaryBtn">Итоги ↓</button>
+  </div>
+
+  <!-- PRO Modal (no dead mailto, copyable email + 14-day exchange) -->
+  <div class="modal-bg" id="payModal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+    <div class="modal">
+      <div class="modal-top">
+        <h3 id="modalTitle">Оформление PRO-системы</h3>
+        <button type="button" class="close-btn" id="closeModalBtn" aria-label="Закрыть окно">×</button>
+      </div>
+      <div id="modalFormatBadge" style="margin-bottom:8px;"></div>
+      <p style="color:var(--ink-2);font-size:0.86rem;margin:0 0 10px;" id="modalDesc"></p>
+      <div class="kit-box">
+        <div><strong>Что входит в комплект:</strong></div>
+        <div>1. <strong>Готовый Excel (.xlsx) до 150 позиций</strong> — работает на ПК без интернета и макросов, открывается в Google Таблицах</div>
+        <div>2. <strong>3 режима цены построчно:</strong> Цена вручную, Целевая маржа % и Наценка %</div>
+        <div>3. <strong>КП А4 (10 позиций) + План-Факт (200 заказов)</strong> + бесплатный обмен модели 14 дней</div>
+      </div>
+      <div class="modal-price-card">
+        <div>
+          <div style="font-size:0.75rem;color:var(--muted);">Разовый платёж (доступ навсегда):</div>
+          <div class="tnum" style="font-size:1.5rem;font-weight:900;color:var(--brand);" id="modalPrice">990 ₽</div>
+        </div>
+        <span class="pill">Без подписок</span>
+      </div>
+      <div class="modal-contact-row" id="modalContactRow">
+        <span>Поддержка: <strong id="modalEmailText">help@marzha2.ru</strong></span>
+        <button type="button" class="btn btn-outline btn-sm" id="copyEmailBtn">Скопировать email</button>
+      </div>
+      <button type="button" id="modalPayBtn" class="btn btn-primary w-full" style="margin-bottom:8px;">Перейти к оплате</button>
+      <div class="modal-legal">Нажимая кнопку оплаты, вы принимаете <a href="offer.html" target="_blank" rel="noopener">Публичную оферту</a> и <a href="privacy.html" target="_blank" rel="noopener">Политику ПДн</a>.</div>
+      <div id="modalNotice" style="font-size:0.77rem;color:var(--muted);text-align:center;"></div>
+    </div>
+  </div>
+
+  <!-- A4 PDF Quote Modal (up to 3 positions, clean print without cost exposure) -->
+  <div class="modal-bg" id="pdfModal" role="dialog" aria-modal="true" aria-labelledby="pdfModalTitle">
+    <div class="modal pdf-modal">
+      <div class="modal-top">
+        <div>
+          <h3 id="pdfModalTitle">Коммерческое предложение / Смета PDF (А4)</h3>
+          <div style="font-size:0.78rem;color:var(--muted);margin-top:2px;">До 3 позиций бесплатно · Ваша себестоимость и налог в бланк не попадают</div>
+        </div>
+        <button type="button" class="close-btn" id="closePdfModalBtn" aria-label="Закрыть окно">×</button>
+      </div>
+
+      <div class="pdf-layout">
+        <div class="pdf-editor">
+          <div class="row2">
+            <label class="f">Ваша компания
+              <input type="text" id="pdfSeller" />
+            </label>
+            <label class="f">Ваш телефон / мессенджер
+              <input type="text" id="pdfPhone" value="+7 (999) 000-00-00" />
+            </label>
+          </div>
+          <div class="row2">
+            <label class="f">Клиент / компания
+              <input type="text" id="pdfClient" value="Для согласования заказа" />
+            </label>
+            <label class="f">Номер КП
+              <input type="text" id="pdfNum" value="КП-001" />
+            </label>
+          </div>
+
+          <div>
+            <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:6px;">
+              <span style="font-size:0.8rem;font-weight:700;color:var(--ink);">Позиции в смете (<span id="pdfCountBadge">1</span>/3)</span>
+              <button type="button" class="btn btn-outline btn-sm" id="addPdfItemBtn">+ Добавить позицию</button>
+            </div>
+            <div class="pdf-items-box" id="pdfItemsBox"></div>
+          </div>
+
+          <label class="f">Условия оплаты и срок
+            <input type="text" id="pdfTerms" value="Предоплата 50%, срок 3–5 рабочих дней. КП действует 14 дней." />
+          </label>
+
+          <button type="button" class="btn btn-primary w-full" id="printPdfBtn">Сохранить в PDF / Печать А4</button>
+          <div style="font-size:0.74rem;color:var(--muted);text-align:center;">В окне печати выберите «Сохранить как PDF» — формат А4 уже настроен.</div>
+
+          <div class="pdf-pro-nudge">
+            Нужно <strong>до 10 позиций из прайса</strong>, скрытый расчёт прибыли рядом и бланк без подписи «Маржа 2.0»?
+            <button type="button" id="pdfGoProBtn">Смотреть PRO (990 ₽) →</button>
+          </div>
+        </div>
+
+        <div class="a4-stage">
+          <div class="a4-sheet" id="a4PreviewSheet"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Dedicated Top-Level Print Mount (prevents browser fixed-modal clipping!) -->
+  <div id="pdfPrintMount" aria-hidden="true"></div>
+
+  <script src="../assets/app.js?v=5"></script>
+</body>
+</html>

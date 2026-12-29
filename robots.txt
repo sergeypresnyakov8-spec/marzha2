@@ -3,7 +3,7 @@ Allow: /
 
 User-agent: Yandex
 Allow: /
-Clean-param: niche /
+Clean-param: niche&preset /
 
 Host: https://marzha2.ru
 Sitemap: https://marzha2.ru/sitemap.xml

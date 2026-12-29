@@ -5,32 +5,63 @@ document.documentElement.classList.add('js');
     const SALES_OPEN = false; // Включим true после подключения Robokassa
 
     const PRO_OFFERS = {
-      craft:  { title: 'Маржа 2.0 PRO: Производство и крафт', format: '6 листов · до 150 позиций', price: '990 ₽', url: '#pay-craft' },
-      food:   { title: 'Маржа 2.0 PRO: Кондитерка и Общепит (ТТК)', format: '7 листов с ТТК · до 150 позиций', price: '990 ₽', url: '#pay-food' },
-      ecom:   { title: 'Маржа 2.0 PRO: Маркетплейсы WB / Ozon', format: '6 листов · до 150 SKU', price: '990 ₽', url: '#pay-ecom' },
-      beauty: { title: 'Маржа 2.0 PRO: Услуги, время и выезд', format: '6 листов · до 150 услуг', price: '990 ₽', url: '#pay-beauty' },
-      pvd:    { title: 'Маржа 2.0 PRO: Плёнка ПВД и смеси (%)', format: '7 листов (% и отходы) · до 150 позиций', price: '990 ₽', url: '#pay-pvd' },
-      bundle: { title: 'Библиотека ALL-IN: все 5 бизнес-моделей', format: '5 систем · 5 файлов Excel (.xlsx)', price: '2 490 ₽', url: '#pay-bundle' }
+      craft:  { title: 'Маржа 2.0 PRO: Производство, мебель и крафт', format: '6 листов · до 150 позиций', price: '990 ₽', url: '#pay-craft', file: 'Маржа_2.0_PRO_1_Производство_Мебель_Крафт.xlsx' },
+      food:   { title: 'Маржа 2.0 PRO: Кондитерка и Общепит (ТТК)', format: '7 листов с ТТК · до 150 позиций', price: '990 ₽', url: '#pay-food', file: 'Маржа_2.0_PRO_2_Кондитерка_и_Общепит_ТТК.xlsx' },
+      ecom:   { title: 'Маржа 2.0 PRO: Маркетплейсы WB / Ozon', format: '6 листов · до 150 SKU', price: '990 ₽', url: '#pay-ecom', file: 'Маржа_2.0_PRO_3_Маркетплейсы_WB_Ozon.xlsx' },
+      beauty: { title: 'Маржа 2.0 PRO: Услуги, ремонт и выезд', format: '6 листов · до 150 услуг', price: '990 ₽', url: '#pay-beauty', file: 'Маржа_2.0_PRO_4_Услуги_Ремонт_Выезд.xlsx' },
+      pvd:    { title: 'Маржа 2.0 PRO: Смеси, полимеры и ПВД (%)', format: '7 листов (% и отходы) · до 150 позиций', price: '990 ₽', url: '#pay-pvd', file: 'Маржа_2.0_PRO_5_Смеси_Полимеры_ПВД.xlsx' },
+      bundle: { title: 'Библиотека ALL-IN: все 5 бизнес-моделей', format: '5 систем · 5 файлов Excel (.xlsx)', price: '2 490 ₽', url: '#pay-bundle', file: 'Маржа_2.0_ALL_IN_5_моделей.zip' }
+    };
+
+    const PRO_CHIPS = [
+      { key: 'craft',  short: 'Мебель и Крафт (6 л.)' },
+      { key: 'ecom',   short: 'WB / Ozon (6 л.)' },
+      { key: 'food',   short: 'Торты / ТТК (7 л.)' },
+      { key: 'beauty', short: 'Услуги / Ремонт (6 л.)' },
+      { key: 'pvd',    short: 'Смеси / ПВД % (7 л.)' }
+    ];
+
+    const CAT_ICONS = {
+      mebel:  '<svg width="18" height="18" viewBox="0 0 24 24" fill="none"><rect x="3" y="4" width="18" height="15" rx="2" stroke="currentColor" stroke-width="1.9"/><path d="M12 4v15M8 11h1M15 11h1M5 19v2M19 19v2" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"/></svg>',
+      ecom:   '<svg width="18" height="18" viewBox="0 0 24 24" fill="none"><path d="M12 3l8 4.5v9L12 21l-8-4.5v-9L12 3z" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round"/><path d="M12 12l8-4.5M12 12v9M12 12L4 7.5" stroke="currentColor" stroke-width="1.9"/></svg>',
+      food:   '<svg width="18" height="18" viewBox="0 0 24 24" fill="none"><path d="M4 13h16v6a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2v-6z" stroke="currentColor" stroke-width="1.9"/><path d="M6 13V9a2 2 0 0 1 2-2h8a2 2 0 0 1 2 2v4M12 3v4" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"/></svg>',
+      craft:  '<svg width="18" height="18" viewBox="0 0 24 24" fill="none"><path d="M12 3l2.2 5.3L20 10.5l-5.8 2.2L12 18l-2.2-5.3L4 10.5l5.8-2.2L12 3z" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round"/></svg>',
+      beauty: '<svg width="18" height="18" viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="8.5" stroke="currentColor" stroke-width="1.9"/><path d="M12 7.5V12l3.2 2" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"/></svg>',
+      pvd:    '<svg width="18" height="18" viewBox="0 0 24 24" fill="none"><path d="M9 3h6M10 3v5.5L5.2 17a2.5 2.5 0 0 0 2.2 3.7h9.2a2.5 2.5 0 0 0 2.2-3.7L14 8.5V3" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/><path d="M7.5 14.5h9" stroke="currentColor" stroke-width="1.7"/></svg>'
     };
 
     const CATEGORIES = [
       {
-        id: 'craft', label: 'Крафт и пр-во', short: 'Крафт (6 л.)',
-        tag: 'Свечи, мебель, пошив', defaultMode: 'batch',
-        arch: 'standard', archLabel: 'Стандарт · 6 листов', unit: 'шт.',
-        brand: 'Мастерская «Тепло»', product: 'Свеча соевая в стекле 200 мл',
-        baseCost: 506, price: 1290, monthQty: 150, batchQty: 30, batchDiscount: 5, fixedMonthly: 38000, tax: 6,
+        id: 'mebel', proKey: 'craft', label: 'Мебель и столярка', short: 'Мебель (6 л.)',
+        tag: 'ЛДСП, распил, сборка', defaultMode: 'batch',
+        arch: 'standard', archLabel: 'Производство · 6 листов', unit: 'изд.',
+        brand: 'Мастерская «НордВуд»', product: 'Шкаф-купе 220×160 см (ЛДСП + Blum)',
+        baseCost: 24500, price: 62000, monthQty: 12, batchQty: 1, batchDiscount: 0, fixedMonthly: 110000, tax: 6,
         extras: [
-          { on: true, name: 'Упаковка (коробка + наклейка)', type: 'unit', val: 55 },
-          { on: true, name: 'Мелкие расходники / логистика', type: 'unit', val: 35 },
-          { on: true, name: 'Эквайринг + резерв на брак', type: 'pct', val: 4 },
-          { on: true, name: 'Доставка партии до ТК', type: 'order', val: 1500 },
-          { on: false, name: 'Бонус менеджеру', type: 'pct', val: 5 }
+          { on: true, name: 'Фурнитура и направляющие', type: 'unit', val: 4800 },
+          { on: true, name: 'Распил, кромка и присадка', type: 'unit', val: 3200 },
+          { on: true, name: 'Сборка и монтаж (мастеру %)', type: 'pct', val: 12 },
+          { on: true, name: 'Доставка и подъём на объект', type: 'order', val: 3500 },
+          { on: true, name: 'Эквайринг / реклама', type: 'pct', val: 4 }
         ]
       },
       {
-        id: 'food', label: 'Торты и Общепит', short: 'Торты / ТТК (7 л.)',
-        tag: 'ТТК г/мл и ужарка', defaultMode: 'batch',
+        id: 'ecom', proKey: 'ecom', label: 'WB / Ozon', short: 'WB / Ozon (6 л.)',
+        tag: 'Выкуп, логистика, ДРР', defaultMode: 'unit',
+        arch: 'standard', archLabel: 'Юнит-экономика · 6 листов', unit: 'шт.',
+        brand: 'Магазин «Nord Home»', product: 'Органайзер для кухни складной',
+        baseCost: 340, price: 1290, monthQty: 300, batchQty: 150, batchDiscount: 0, fixedMonthly: 60000, tax: 6,
+        extras: [
+          { on: true, name: 'Логистика МП (с учётом возвратов)', type: 'unit', val: 103 },
+          { on: true, name: 'Хранение на складе МП', type: 'unit', val: 18 },
+          { on: true, name: 'Комиссия WB / Ozon', type: 'pct', val: 19 },
+          { on: true, name: 'Реклама внутри площадки (ДРР)', type: 'pct', val: 8 },
+          { on: true, name: 'Эквайринг + брак на складе', type: 'pct', val: 3.5 }
+        ]
+      },
+      {
+        id: 'food', proKey: 'food', label: 'Торты и Общепит', short: 'Торты / ТТК (7 л.)',
+        tag: 'ТТК г/мл + ужарка', defaultMode: 'batch',
         arch: 'recipe_weight', archLabel: 'Рецептура ТТК · 7 листов', unit: 'кг / порц.',
         brand: 'Кондитерская «Ваниль»', product: 'Торт «Наполеон» (1 кг)',
         baseCost: 629, price: 2400, monthQty: 80, batchQty: 10, batchDiscount: 5, fixedMonthly: 45000, tax: 6,
@@ -49,22 +80,22 @@ document.documentElement.classList.add('js');
         ]
       },
       {
-        id: 'ecom', label: 'WB / Ozon', short: 'WB / Ozon (6 л.)',
-        tag: 'Комиссия, ДРР, выкуп', defaultMode: 'unit',
-        arch: 'standard', archLabel: 'Юнит-экономика · 6 листов', unit: 'шт.',
-        brand: 'Магазин «Nord Home»', product: 'Органайзер для кухни складной',
-        baseCost: 340, price: 1290, monthQty: 300, batchQty: 150, batchDiscount: 0, fixedMonthly: 60000, tax: 6,
+        id: 'craft', proKey: 'craft', label: 'Крафт и пошив', short: 'Крафт (6 л.)',
+        tag: 'Свечи, ателье, 3D', defaultMode: 'batch',
+        arch: 'standard', archLabel: 'Стандарт · 6 листов', unit: 'шт.',
+        brand: 'Мастерская «Тепло»', product: 'Свеча соевая в стекле 200 мл',
+        baseCost: 506, price: 1290, monthQty: 150, batchQty: 30, batchDiscount: 5, fixedMonthly: 38000, tax: 6,
         extras: [
-          { on: true, name: 'Логистика МП (с учётом возвратов)', type: 'unit', val: 103 },
-          { on: true, name: 'Хранение на складе МП', type: 'unit', val: 18 },
-          { on: true, name: 'Комиссия WB / Ozon', type: 'pct', val: 19 },
-          { on: true, name: 'Реклама внутри площадки (ДРР)', type: 'pct', val: 8 },
-          { on: true, name: 'Эквайринг + брак на складе', type: 'pct', val: 3.5 }
+          { on: true, name: 'Упаковка (коробка + наклейка)', type: 'unit', val: 55 },
+          { on: true, name: 'Мелкие расходники / логистика', type: 'unit', val: 35 },
+          { on: true, name: 'Эквайринг + резерв на брак', type: 'pct', val: 4 },
+          { on: true, name: 'Доставка партии до ТК', type: 'order', val: 1500 },
+          { on: false, name: 'Бонус менеджеру', type: 'pct', val: 5 }
         ]
       },
       {
-        id: 'beauty', label: 'Услуги и выезд', short: 'Услуги / Час (6 л.)',
-        tag: '% мастеру и ₽/час', defaultMode: 'unit',
+        id: 'beauty', proKey: 'beauty', label: 'Услуги и ремонт', short: 'Услуги / Час (6 л.)',
+        tag: '% мастеру, выезд, ₽/ч', defaultMode: 'unit',
         arch: 'standard', archLabel: 'Услуги и час · 6 листов', unit: 'усл.',
         brand: 'Студия «Aura Pro»', product: 'Комплексная процедура (1,5 ч)',
         baseCost: 194, price: 2600, monthQty: 90, batchQty: 10, batchDiscount: 5, fixedMonthly: 45000, tax: 6,
@@ -77,8 +108,8 @@ document.documentElement.classList.add('js');
         ]
       },
       {
-        id: 'pvd', label: 'Плёнка ПВД / %', short: 'Плёнка ПВД (7 л.)',
-        tag: 'Рецептуры % и отходы', defaultMode: 'batch',
+        id: 'pvd', proKey: 'pvd', label: 'Смеси и ПВД (%)', short: 'Смеси / ПВД (7 л.)',
+        tag: 'Рецептура % + отход', defaultMode: 'batch',
         arch: 'recipe_pct', archLabel: 'Рецептура % · 7 листов', unit: 'кг',
         brand: 'ООО «ПолимерПак»', product: 'Плёнка ПВД термоусадочная 75 мкр',
         baseCost: 208, price: 330, monthQty: 15000, batchQty: 1500, batchDiscount: 3, fixedMonthly: 420000, tax: 15,
@@ -96,6 +127,86 @@ document.documentElement.classList.add('js');
         ]
       }
     ];
+
+    const QUICK_PRESETS = {
+      remont: {
+        catId: 'beauty', mode: 'unit', tax: '6', hours: 16,
+        brand: 'Бригада «МастерДом»', product: 'Укладка плитки в санузле (12 м²)',
+        baseCost: 4800, price: 38000, batchQty: 1, batchDiscount: 0, monthQty: 8, fixedMonthly: 65000,
+        extras: [
+          { on: true, name: 'Выплата мастеру (%)', type: 'pct', val: 40 },
+          { on: true, name: 'Клей, затирка, диски (расходники)', type: 'unit', val: 2400 },
+          { on: true, name: 'Выезд, ГСМ и вывоз мусора', type: 'unit', val: 1800 },
+          { on: true, name: 'Реклама / Авито / резерв', type: 'pct', val: 6 },
+          { on: false, name: 'Аренда специнструмента', type: 'unit', val: 1500 }
+        ]
+      },
+      poshiv: {
+        catId: 'craft', mode: 'batch', tax: '6',
+        brand: 'Ателье «Нить и Лён»', product: 'Платье льняное миди (пошив партии)',
+        baseCost: 1350, price: 4900, batchQty: 20, batchDiscount: 10, monthQty: 60, fixedMonthly: 55000,
+        extras: [
+          { on: true, name: 'Фурнитура (молния, пуговицы, нитки)', type: 'unit', val: 240 },
+          { on: true, name: 'Работа швеи и раскрой', type: 'unit', val: 950 },
+          { on: true, name: 'Упаковка, бирка, отпаривание', type: 'unit', val: 110 },
+          { on: true, name: 'Эквайринг + резерв на брак', type: 'pct', val: 4.5 },
+          { on: true, name: 'Доставка партии клиенту', type: 'order', val: 2000 }
+        ]
+      },
+      kafe: {
+        catId: 'food', mode: 'unit', tax: '6',
+        brand: 'Кофейня «Зерно»', product: 'Капучино 350 мл + Круассан (комбо)',
+        baseCost: 112, price: 440, batchQty: 30, batchDiscount: 0, monthQty: 900, fixedMonthly: 135000,
+        recipe: [
+          { name: 'Кофе зерновой 100% арабика', unitPrice: 1850, qty: 18, loss: 5 },
+          { name: 'Молоко 3,2% бариста', unitPrice: 115, qty: 240, loss: 6 },
+          { name: 'Круассан сливочный (заготовка)', unitPrice: 680, qty: 75, loss: 4 }
+        ],
+        extras: [
+          { on: true, name: 'Стакан, крышка, салфетка, пакет', type: 'unit', val: 24 },
+          { on: true, name: 'Работа бариста (сдельная доля)', type: 'unit', val: 38 },
+          { on: true, name: 'Эквайринг + списания', type: 'pct', val: 4 },
+          { on: false, name: 'Сироп / альтернативное молоко', type: 'unit', val: 35 },
+          { on: false, name: 'Комиссия доставки (Яндекс Еда)', type: 'pct', val: 25 }
+        ]
+      },
+      klining: {
+        catId: 'beauty', mode: 'unit', tax: '6', hours: 4,
+        brand: 'Сервис «Чистый Дом»', product: 'Генеральная уборка 2-комн. кв. (55 м²)',
+        baseCost: 480, price: 7900, batchQty: 1, batchDiscount: 0, monthQty: 45, fixedMonthly: 48000,
+        extras: [
+          { on: true, name: 'Оплата клинерам (%)', type: 'pct', val: 42 },
+          { on: true, name: 'Профхимия и салфетки', type: 'unit', val: 350 },
+          { on: true, name: 'Проезд / доставка пылесоса', type: 'unit', val: 450 },
+          { on: true, name: 'Эквайринг + реклама', type: 'pct', val: 7 },
+          { on: false, name: 'Мытьё окон (доп. опция)', type: 'unit', val: 1200 }
+        ]
+      },
+      print3d: {
+        catId: 'craft', mode: 'batch', tax: '6',
+        brand: 'Студия «3D-Форма»', product: 'Корпус прибора PETG (партия 50 шт.)',
+        baseCost: 145, price: 590, batchQty: 50, batchDiscount: 8, monthQty: 250, fixedMonthly: 32000,
+        extras: [
+          { on: true, name: 'Электричество + амортизация принтера', type: 'unit', val: 58 },
+          { on: true, name: 'Постобработка и упаковка', type: 'unit', val: 45 },
+          { on: true, name: 'Резерв на брак печати + эквайринг', type: 'pct', val: 7 },
+          { on: true, name: 'Доставка СДЭК партии', type: 'order', val: 1200 },
+          { on: false, name: '3D-моделирование (разово)', type: 'order', val: 3000 }
+        ]
+      },
+      auto: {
+        catId: 'beauty', mode: 'unit', tax: '6', hours: 5,
+        brand: 'Детейлинг «БлескПро»', product: 'Химчистка салона + полировка фар',
+        baseCost: 1150, price: 14500, batchQty: 1, batchDiscount: 0, monthQty: 32, fixedMonthly: 95000,
+        extras: [
+          { on: true, name: 'Выплата мастеру (%)', type: 'pct', val: 35 },
+          { on: true, name: 'Автохимия, пасты и круги', type: 'unit', val: 850 },
+          { on: true, name: 'Эквайринг + привлечение клиента', type: 'pct', val: 6 },
+          { on: false, name: 'Керамика / защитный состав', type: 'unit', val: 2200 },
+          { on: false, name: 'Выездная мойка / перегон', type: 'unit', val: 700 }
+        ]
+      }
+    };
 
     /* ==================== SAFE HELPERS & ANIMATED KPI ==================== */
     const $ = id => document.getElementById(id);
@@ -556,10 +667,16 @@ document.documentElement.classList.add('js');
               <tr><td>MAT-02</td><td>Базовые материалы (проф.)</td><td>4 800 ₽</td><td>40 прим.</td><td><strong>120,00 ₽</strong></td></tr>
               <tr><td>MAT-05</td><td>Топливо / выезд мастера</td><td>4 000 ₽</td><td>10 выездов</td><td><strong>400,00 ₽</strong></td></tr>
             </tbody></table>`
+          : cat.id === 'mebel'
+          ? `<table class="preview-table"><thead><tr><th>Артикул</th><th>Материал / фурнитура (до 150)</th><th>Закупка</th><th>Кол-во</th><th>Цена за 1 ед.</th></tr></thead><tbody>
+              <tr><td>MAT-01</td><td>ЛДСП Egger 16 мм (лист 2800×2070)</td><td class="xl-in">4 900 ₽</td><td class="xl-in">5 листов</td><td class="xl-ok">4 900 ₽ / лист</td></tr>
+              <tr><td>FUR-04</td><td>Направляющие Blum Tandembox</td><td class="xl-in">24 000 ₽</td><td class="xl-in">5 компл.</td><td class="xl-ok">4 800 ₽ / шт.</td></tr>
+              <tr><td>WRK-02</td><td>Распил + кромка ПВХ 2 мм</td><td class="xl-in">3 200 ₽</td><td class="xl-in">1 изд.</td><td class="xl-ok">3 200 ₽ / изд.</td></tr>
+            </tbody></table>`
           : `<table class="preview-table"><thead><tr><th>Артикул</th><th>Сырьё / упаковка (до 150)</th><th>Закупка</th><th>Кол-во</th><th>Цена за 1 ед.</th></tr></thead><tbody>
-              <tr><td>RAW-01</td><td>Воск соевый натуральный</td><td>4 500 ₽</td><td>5 000 г</td><td><strong>0,90 ₽ / г</strong></td></tr>
-              <tr><td>RAW-02</td><td>Аромамасло (Франция)</td><td>3 200 ₽</td><td>500 мл</td><td><strong>6,40 ₽ / мл</strong></td></tr>
-              <tr><td>RAW-03</td><td>Стакан стеклянный 200 мл</td><td>6 500 ₽</td><td>100 шт.</td><td><strong>65,00 ₽ / шт.</strong></td></tr>
+              <tr><td>RAW-01</td><td>Воск соевый натуральный</td><td class="xl-in">4 500 ₽</td><td class="xl-in">5 000 г</td><td class="xl-ok">0,90 ₽ / г</td></tr>
+              <tr><td>RAW-02</td><td>Аромамасло (Франция)</td><td class="xl-in">3 200 ₽</td><td class="xl-in">500 мл</td><td class="xl-ok">6,40 ₽ / мл</td></tr>
+              <tr><td>RAW-03</td><td>Стакан стеклянный 200 мл</td><td class="xl-in">6 500 ₽</td><td class="xl-in">100 шт.</td><td class="xl-ok">65,00 ₽ / шт.</td></tr>
             </tbody></table>`
       };
 
@@ -567,19 +684,19 @@ document.documentElement.classList.add('js');
         ? {
             label: '04 Рецептура (%)',
             html: `<table class="preview-table"><thead><tr><th>Продукция</th><th>Компонент</th><th>Доля (%)</th><th>Отход (%)</th><th>Сумма на 1 кг</th></tr></thead><tbody>
-              <tr><td>Плёнка ПВД 75 мкр</td><td>ПВД базовый LD 153</td><td>72%</td><td>4%</td><td>142,50 ₽</td></tr>
-              <tr><td>Плёнка ПВД 75 мкр</td><td>Линейный полиэтилен LLDPE</td><td>20%</td><td>4%</td><td>33,75 ₽</td></tr>
-              <tr><td>Плёнка ПВД 75 мкр</td><td>Скользящая добавка</td><td>8%</td><td>4%</td><td>31,67 ₽</td></tr>
-              <tr><td colspan="2" style="font-weight:700;color:var(--brand);">Контроль состава: OK 100%</td><td colspan="2">Автоперенос в Прайс →</td><td style="font-weight:800;color:var(--brand);">208 ₽ / кг</td></tr>
+              <tr><td>Плёнка ПВД 75 мкр</td><td>ПВД базовый LD 153</td><td class="xl-in">72%</td><td class="xl-in">4%</td><td>142,50 ₽</td></tr>
+              <tr><td>Плёнка ПВД 75 мкр</td><td>Линейный полиэтилен LLDPE</td><td class="xl-in">20%</td><td class="xl-in">4%</td><td>33,75 ₽</td></tr>
+              <tr><td>Плёнка ПВД 75 мкр</td><td>Скользящая добавка</td><td class="xl-in">8%</td><td class="xl-in">4%</td><td>31,67 ₽</td></tr>
+              <tr><td colspan="2" class="xl-ok">Контроль состава: OK 100%</td><td colspan="2">Автоперенос в Прайс →</td><td class="xl-ok">208 ₽ / кг</td></tr>
             </tbody></table>`
           }
         : {
             label: '04 Рецептура (ТТК)',
             html: `<table class="preview-table"><thead><tr><th>Изделие / блюдо</th><th>Ингредиент</th><th>Нетто</th><th>Потери</th><th>Брутто</th><th>Сумма (₽)</th></tr></thead><tbody>
-              <tr><td>Торт «Наполеон» (1 кг)</td><td>Сливки 33% натуральные</td><td>320 мл</td><td>5%</td><td>337 мл</td><td>229 ₽</td></tr>
-              <tr><td>Торт «Наполеон» (1 кг)</td><td>Масло сливочное 82,5%</td><td>180 г</td><td>3%</td><td>186 г</td><td>213 ₽</td></tr>
-              <tr><td>Торт «Наполеон» (1 кг)</td><td>Мука, сахар, яйца, ваниль</td><td>530 г</td><td>8% / 5%</td><td>575 г</td><td>187 ₽</td></tr>
-              <tr><td colspan="5" style="font-weight:700;color:var(--brand);">ИТОГО сырьё по ТТК (автоперенос в Прайс):</td><td style="font-weight:800;color:var(--brand);">629 ₽ / кг</td></tr>
+              <tr><td>Торт «Наполеон» (1 кг)</td><td>Сливки 33% натуральные</td><td class="xl-in">320 мл</td><td class="xl-in">5%</td><td>337 мл</td><td>229 ₽</td></tr>
+              <tr><td>Торт «Наполеон» (1 кг)</td><td>Масло сливочное 82,5%</td><td class="xl-in">180 г</td><td class="xl-in">3%</td><td>186 г</td><td>213 ₽</td></tr>
+              <tr><td>Торт «Наполеон» (1 кг)</td><td>Мука, сахар, яйца, ваниль</td><td class="xl-in">530 г</td><td class="xl-in">8%</td><td>575 г</td><td>187 ₽</td></tr>
+              <tr><td colspan="5" class="xl-ok">ИТОГО сырьё по ТТК (автоперенос в Прайс):</td><td class="xl-ok">629 ₽ / кг</td></tr>
             </tbody></table>`
           };
 
@@ -589,18 +706,21 @@ document.documentElement.classList.add('js');
       const priceTab = {
         label: cat.id === 'ecom' ? `${priceNum} Юнит-экономика` : (cat.id === 'beauty' ? `${priceNum} Прайс услуг` : `${priceNum} Прайс и Прибыль`),
         html: cat.id === 'ecom'
-          ? `<table class="preview-table"><thead><tr><th>SKU (до 150)</th><th>Способ цены</th><th>Цена МП</th><th>Выкуп %</th><th>Прибыль</th><th>ROI %</th><th>Акция −15%</th></tr></thead><tbody>
-              <tr><td>Органайзер для кухни</td><td>Цена вручную</td><td>1 290 ₽</td><td>88%</td><td style="color:var(--brand);font-weight:700;">Авто (мятный)</td><td>Авто %</td><td>Светофор</td></tr>
-              <tr><td>Набор банок (6 шт.)</td><td><strong>По марже 25%</strong></td><td>Авто-расчёт</td><td>85%</td><td style="color:var(--brand);font-weight:700;">Точно 25%</td><td>Авто %</td><td>Светофор</td></tr>
+          ? `<table class="preview-table"><thead><tr><th>SKU (до 150)</th><th>Способ цены</th><th>Цена МП</th><th>Выкуп %</th><th>Чистая прибыль</th><th>ROI %</th><th>Акция −15%</th></tr></thead><tbody>
+              <tr><td>Органайзер для кухни</td><td class="xl-in">Цена вручную</td><td class="xl-in">1 290 ₽</td><td class="xl-in">88%</td><td class="xl-ok">+358 ₽ (27,8%)</td><td class="xl-ok">105%</td><td class="xl-ok">+188 ₽ ✓</td></tr>
+              <tr><td>Набор банок (6 шт.)</td><td class="xl-in">По марже 25%</td><td>1 620 ₽</td><td class="xl-in">85%</td><td class="xl-ok">+405 ₽ (25,0%)</td><td class="xl-ok">94%</td><td class="xl-ok">+210 ₽ ✓</td></tr>
+              <tr><td>Худи оверсайз</td><td class="xl-in">Цена вручную</td><td class="xl-in">2 890 ₽</td><td class="xl-in">45%</td><td class="xl-ok">+260 ₽ (9,0%)</td><td>22%</td><td class="xl-warn">−112 ₽ ⚠</td></tr>
             </tbody></table>`
           : cat.id === 'beauty'
-          ? `<table class="preview-table"><thead><tr><th>Услуга (до 150)</th><th>Способ цены</th><th>Цена</th><th>Прибыль</th><th>₽ / час</th><th>Абонемент −20%</th></tr></thead><tbody>
-              <tr><td>Комплексная процедура</td><td>Цена вручную</td><td>2 600 ₽</td><td style="color:var(--brand);font-weight:700;">Авто (мятный)</td><td>Авто ₽/ч</td><td>Светофор</td></tr>
-              <tr><td>Премиум-уход</td><td><strong>По марже 30%</strong></td><td>Авто-расчёт</td><td style="color:var(--brand);font-weight:700;">Точно 30%</td><td>Авто ₽/ч</td><td>Светофор</td></tr>
+          ? `<table class="preview-table"><thead><tr><th>Услуга (до 150)</th><th>Способ цены</th><th>Цена</th><th>Чистая прибыль</th><th>₽ / час</th><th>Абонемент −20%</th></tr></thead><tbody>
+              <tr><td>Комплексная процедура</td><td class="xl-in">Цена вручную</td><td class="xl-in">2 600 ₽</td><td class="xl-ok">+1 160 ₽ (44,6%)</td><td class="xl-ok">773 ₽/ч</td><td class="xl-ok">+880 ₽ ✓</td></tr>
+              <tr><td>Премиум-уход (2 ч)</td><td class="xl-in">По марже 35%</td><td>4 200 ₽</td><td class="xl-ok">+1 470 ₽ (35,0%)</td><td class="xl-ok">735 ₽/ч</td><td class="xl-ok">+990 ₽ ✓</td></tr>
+              <tr><td>Сложная услуга + выезд</td><td class="xl-in">Цена вручную</td><td class="xl-in">1 900 ₽</td><td class="xl-ok">+180 ₽ (9,5%)</td><td>90 ₽/ч</td><td class="xl-warn">−34 ₽ ⚠</td></tr>
             </tbody></table>`
-          : `<table class="preview-table"><thead><tr><th>Позиция (до 150)</th><th>Способ цены</th><th>Итоговая цена</th><th>Себест.</th><th>Прибыль</th><th>Опт −20%</th></tr></thead><tbody>
-              <tr><td>${escHtml(cat.product)}</td><td>Цена вручную</td><td>${cat.price.toLocaleString('ru-RU')} ₽</td><td>Авто + Настройки</td><td style="color:var(--brand);font-weight:700;">Авто (мятный)</td><td>Светофор</td></tr>
-              <tr><td>Позиция №2 (пример)</td><td><strong>По марже % / наценке %</strong></td><td>Авто-расчёт</td><td>Авто</td><td style="color:var(--brand);font-weight:700;">Точная цель</td><td>Светофор</td></tr>
+          : `<table class="preview-table"><thead><tr><th>Позиция (до 150)</th><th>Способ цены</th><th>Итоговая цена</th><th>Себест.</th><th>Чистая прибыль</th><th>Опт −20%</th></tr></thead><tbody>
+              <tr><td>${escHtml(cat.product)}</td><td class="xl-in">Цена вручную</td><td class="xl-in">${cat.price.toLocaleString('ru-RU')} ₽</td><td>Авто + Настройки</td><td class="xl-ok">Зелёный (авто)</td><td class="xl-ok">В плюсе ✓</td></tr>
+              <tr><td>Позиция №2 (серия)</td><td class="xl-in">По марже 35%</td><td>Авто-расчёт</td><td>Авто из базы</td><td class="xl-ok">Точно 35,0%</td><td class="xl-ok">В плюсе ✓</td></tr>
+              <tr><td>Позиция №3 (акция)</td><td class="xl-in">По наценке 40%</td><td>Авто-расчёт</td><td>Авто из базы</td><td>Низкая маржа</td><td class="xl-warn">Убыток ⚠</td></tr>
             </tbody></table>`
       };
 
@@ -641,8 +761,14 @@ document.documentElement.classList.add('js');
     let activeModalMode = 'single';
     let lastFocusedEl = null;
     let pdfExtraItems = []; // up to 2 extra user items (row 1 comes live from calculator!)
+    let isSliderDragging = false;
+    let activePresetKey = '';
 
     function getCat() { return CATEGORIES.find(c => c.id === state.catId) || CATEGORIES[0]; }
+    function getProKey(catId) {
+      const c = CATEGORIES.find(x => x.id === (catId || state.catId));
+      return (c && c.proKey) || 'craft';
+    }
     function storageKeyFor(catId) { return STORAGE_PREFIX + catId; }
     function showMsg(t) {
       $('msg').textContent = t;
@@ -676,27 +802,58 @@ document.documentElement.classList.add('js');
         const b = document.createElement('button');
         b.type = 'button';
         b.className = 'cat-btn' + (c.id === state.catId ? ' active' : '');
-        b.innerHTML = `<span>${escHtml(c.label)}</span><span class="cat-tag">${escHtml(c.tag)}</span>`;
-        b.addEventListener('click', () => selectCategory(c.id, true, true));
+        b.innerHTML = `<span class="cat-ico" aria-hidden="true">${CAT_ICONS[c.id] || ''}</span><span class="cat-meta"><span>${escHtml(c.label)}</span><span class="cat-tag">${escHtml(c.tag)}</span></span>`;
+        b.addEventListener('click', () => { activePresetKey = ''; renderPresetPills(); selectCategory(c.id, true, true); });
         el.appendChild(b);
       });
+      renderPresetPills();
       renderPricingChips();
+    }
+
+    function renderPresetPills() {
+      document.querySelectorAll('#quickPresets .preset-pill').forEach(btn => {
+        btn.classList.toggle('active', btn.dataset.preset === activePresetKey);
+      });
+    }
+
+    function applyQuickPreset(presetKey, shouldSave) {
+      const pr = QUICK_PRESETS[presetKey];
+      if (!pr) return;
+      activePresetKey = presetKey;
+      selectCategory(pr.catId, false, false);
+      state.calcMode = pr.mode || state.calcMode;
+      state.taxMode = String(pr.tax || state.taxMode);
+      if (pr.hours) { state.serviceHours = pr.hours; $('serviceHours').value = pr.hours; }
+      if (pr.recipe) state.recipe = JSON.parse(JSON.stringify(pr.recipe));
+      state.extras = JSON.parse(JSON.stringify(pr.extras));
+      $('brandName').value = pr.brand;
+      $('productName').value = pr.product;
+      $('baseCost').value = pr.baseCost;
+      $('price').value = pr.price;
+      $('batchQty').value = pr.batchQty;
+      $('batchDiscount').value = pr.batchDiscount;
+      $('monthQty').value = pr.monthQty;
+      $('overheadDivisor').value = pr.monthQty;
+      $('fixedMonthly').value = pr.fixedMonthly;
+      renderPresetPills(); renderRecipeUI(); renderModeUI(); renderTaxUI(); renderExtras();
+      calc(shouldSave !== false);
     }
 
     function renderPricingChips() {
       const box = $('pricingNicheChips');
       box.innerHTML = '';
-      CATEGORIES.forEach(c => {
+      const activePro = getProKey(state.catId);
+      PRO_CHIPS.forEach(ch => {
         const chip = document.createElement('button');
         chip.type = 'button';
-        chip.className = 'niche-chip' + (c.id === state.catId ? ' active' : '');
-        chip.textContent = c.short;
-        chip.addEventListener('click', () => selectCategory(c.id, true, true));
+        chip.className = 'niche-chip' + (ch.key === activePro ? ' active' : '');
+        chip.textContent = ch.short;
+        chip.addEventListener('click', () => { activePresetKey = ''; selectCategory(ch.key, true, true); });
         box.appendChild(chip);
       });
 
       const cat = getCat();
-      const offer = PRO_OFFERS[cat.id] || PRO_OFFERS.craft;
+      const offer = PRO_OFFERS[activePro] || PRO_OFFERS.craft;
       const isRec = cat.arch !== 'standard';
 
       $('archBadge').textContent = cat.archLabel;
@@ -849,6 +1006,7 @@ document.documentElement.classList.add('js');
       const cat = getCat();
       const pm = state.priceMode;
       document.querySelectorAll('.price-seg-btn').forEach(b => b.classList.toggle('active', b.dataset.pmode === pm));
+      document.querySelectorAll('.c-seg-btn').forEach(b => b.classList.toggle('active', b.dataset.pmode === pm));
       $('wrapManualPrice').classList.toggle('hidden', pm !== 'price');
       $('wrapTargetPct').classList.toggle('hidden', pm === 'price');
       $('lblPrice').textContent = `Цена для клиента (₽ / ${cat.unit})`;
@@ -978,20 +1136,38 @@ document.documentElement.classList.add('js');
 
     function renderPreviewSection() {
       const cat = getCat(), sheets = getPreviewSheets(cat.id);
+      const offer = PRO_OFFERS[getProKey(cat.id)] || PRO_OFFERS.craft;
       if (state.activePreviewTab >= sheets.length) state.activePreviewTab = 0;
       $('previewHeading').textContent = `Загляните внутрь PRO-таблицы: ${cat.label}`;
       $('previewFormatPill').textContent = cat.archLabel + ' · до 150 позиций';
+      if ($('xlFileName')) $('xlFileName').textContent = (offer.file || 'Маржа_2.0_PRO.xlsx') + ' — Microsoft Excel';
+      const activeSheet = sheets[state.activePreviewTab];
+      const formulas = [
+        ['B4', '=ГИПЕРССЫЛКА("#\'02 Настройки\'!A1"; "→ Перейти к настройке налога и реквизитов")'],
+        ['C14', '=ЕСЛИ(C10="УСН 6%"; 0,06; ЕСЛИ(C10="УСН 15%"; 0,15; C11))'],
+        ['E5', '=ОКРУГЛ(C5/D5; 2)  /* Автопересчёт цены за 1 ед. сырья во всех 150 строках */'],
+        ['F5', cat.arch === 'recipe_pct' ? '=(C5/100)/(1-D5/100)*ВПР(B5;База_сырья!$B$5:$F$154;5;0)' : '=(C5/1000)/(1-D5/100)*ВПР(B5;База_сырья!$B$5:$F$154;5;0)'],
+        ['G5', '=ЕСЛИ(C5="По марже %"; ОКРУГЛ(F5/(1-D5-Настройки!$C$14);0); ЕСЛИ(C5="По наценке %"; F5*(1+D5); E5))'],
+        ['F18', '=СУММ(F12:F21)  /* Чистое КП на 1 лист А4 — ваша себестоимость скрыта справа */'],
+        ['E4', '=МАКС(СУММ(G10:G209)*0,01; (СУММ(G10:G209)-СУММ(H10:H209)-Настройки!$C$18)*0,15)']
+      ];
+      const fIdx = Math.min(formulas.length - 1, cat.arch === 'standard' && state.activePreviewTab >= 3 ? state.activePreviewTab + 1 : state.activePreviewTab);
+      if ($('xlCellRef')) $('xlCellRef').textContent = formulas[fIdx][0];
+      if ($('xlFormulaText')) $('xlFormulaText').textContent = formulas[fIdx][1];
+
       const tabsEl = $('previewTabs');
       tabsEl.innerHTML = '';
       sheets.forEach((sh, idx) => {
         const btn = document.createElement('button');
         btn.type = 'button';
+        btn.setAttribute('role', 'tab');
+        btn.setAttribute('aria-selected', String(idx === state.activePreviewTab));
         btn.className = 'tab-btn' + (idx === state.activePreviewTab ? ' active' : '');
         btn.textContent = sh.label;
         btn.addEventListener('click', () => { state.activePreviewTab = idx; renderPreviewSection(); });
         tabsEl.appendChild(btn);
       });
-      $('previewContent').innerHTML = sheets[state.activePreviewTab].html;
+      $('previewContent').innerHTML = activeSheet.html;
     }
 
     function selectCategory(id, shouldSave, tryRestore) {
@@ -1018,9 +1194,61 @@ document.documentElement.classList.add('js');
       $('fixedMonthly').value = c.fixedMonthly;
       $('serviceHours').value = state.serviceHours;
       $('wbLogTo').value = state.wbLogTo; $('wbLogBack').value = state.wbLogBack; $('wbBuyout').value = state.wbBuyout;
-      $('bizPick').value = '';
       renderCats(); renderRecipeUI(); renderModeUI(); renderTaxUI(); renderExtras(); renderPreviewSection();
       calc(shouldSave !== false);
+    }
+
+    function syncProfitSlider(basePrice, fixedCostPerUnit, pctSumRate, taxOnRevRate, tp, isMonth, margin) {
+      const sl = $('profitSlider');
+      if (!sl) return;
+      const pm = state.priceMode;
+      let minV, maxV, stepV, curV, badgeTxt, minTxt, maxTxt;
+
+      if (pm === 'margin') {
+        const maxMargRaw = tp.kind === 'prof'
+          ? (1 - pctSumRate) * (1 - tp.rate) * 100
+          : (1 - pctSumRate - taxOnRevRate) * 100;
+        minV = 5;
+        maxV = Math.max(15, Math.min(80, Math.floor(maxMargRaw - 2)));
+        stepV = 1;
+        curV = Math.min(maxV, Math.max(minV, Math.round(state.targetPct)));
+        badgeTxt = `Маржа ${state.targetPct}%`;
+        minTxt = minV + '%';
+        maxTxt = maxV + '%';
+      } else if (pm === 'markup') {
+        minV = 10; maxV = 350; stepV = 5;
+        curV = Math.min(maxV, Math.max(minV, Math.round(state.targetPct)));
+        badgeTxt = `Наценка +${state.targetPct}%`;
+        minTxt = '+10%'; maxTxt = '+350%';
+      } else {
+        const refCost = Math.max(10, fixedCostPerUnit || 100);
+        const rawStep = refCost >= 10000 ? 500 : (refCost >= 1500 ? 50 : (refCost >= 200 ? 10 : 5));
+        stepV = rawStep;
+        if (!isSliderDragging) {
+          minV = Math.max(rawStep, Math.floor((refCost * 0.75) / rawStep) * rawStep);
+          const autoMax = Math.ceil((Math.max(basePrice * 1.8, refCost * 3.6)) / rawStep) * rawStep;
+          maxV = Math.max(minV + rawStep * 10, autoMax);
+        } else {
+          minV = Number(sl.min) || rawStep;
+          maxV = Number(sl.max) || Math.max(basePrice * 2, 1000);
+        }
+        curV = Math.min(maxV, Math.max(minV, basePrice));
+        badgeTxt = fmt(basePrice);
+        minTxt = fmt(minV);
+        maxTxt = fmt(maxV);
+      }
+
+      if (!isSliderDragging || pm !== 'price') {
+        sl.min = String(minV);
+        sl.max = String(maxV);
+        sl.step = String(stepV);
+      }
+      if (!isSliderDragging) sl.value = String(curV);
+      const pct = maxV > minV ? Math.min(100, Math.max(0, ((Number(sl.value) - minV) / (maxV - minV)) * 100)) : 50;
+      sl.style.setProperty('--slider-pct', pct.toFixed(1) + '%');
+      $('sliderValBadge').textContent = badgeTxt;
+      $('sliderMinLbl').textContent = minTxt;
+      $('sliderMaxLbl').textContent = maxTxt;
     }
 
     /* ==================== CORE CALCULATION ENGINE (3 PRICING MODES + HONEST MATH) ==================== */
@@ -1200,6 +1428,7 @@ document.documentElement.classList.add('js');
       pBox.classList.toggle('neg', profit < 0);
       pulseEl(pBox, 'kpi-pulse');
       $('profitStatusChip').textContent = profit < 0 ? 'Убыток!' : (margin >= 25 ? 'Здоровая маржа' : (margin >= 12 ? 'Средняя маржа' : 'Низкая маржа'));
+      syncProfitSlider(basePrice, fixedCostPerUnit, pctSumRate, taxOnRevRate, tp, isMonth, margin);
 
       // Mobile sticky bar sync
       const mobBar = $('mobKpiBar');
@@ -2085,7 +2314,7 @@ document.documentElement.classList.add('js');
     function openModal(mode) {
       lastFocusedEl = document.activeElement;
       activeModalMode = mode === 'bundle' ? 'bundle' : 'single';
-      const offer = activeModalMode === 'bundle' ? PRO_OFFERS.bundle : (PRO_OFFERS[state.catId] || PRO_OFFERS.craft);
+      const offer = activeModalMode === 'bundle' ? PRO_OFFERS.bundle : (PRO_OFFERS[getProKey(state.catId)] || PRO_OFFERS.craft);
       $('modalTitle').textContent = offer.title;
       $('modalFormatBadge').innerHTML = `<span class="pill">${escHtml(offer.format)}</span>`;
       $('modalDesc').textContent = activeModalMode === 'bundle'
@@ -2124,15 +2353,35 @@ document.documentElement.classList.add('js');
     });
     $('recipeProNudgeBtn').addEventListener('click', () => openModal('single'));
     document.querySelectorAll('.mode-btn').forEach(b => b.addEventListener('click', () => { state.calcMode = b.dataset.mode; calc(true); }));
-    document.querySelectorAll('.price-seg-btn').forEach(b => b.addEventListener('click', () => {
-      const next = b.dataset.pmode;
+    function switchPriceMode(next) {
       if (next === state.priceMode) return;
       state.priceMode = next;
       if (next === 'margin') state.targetPct = state.catId === 'pvd' ? 22 : (state.catId === 'ecom' ? 25 : 35);
       else if (next === 'markup') state.targetPct = state.catId === 'pvd' ? 55 : 120;
       renderPriceModeUI();
       calc(true);
-    }));
+    }
+    document.querySelectorAll('.price-seg-btn, .c-seg-btn').forEach(b => b.addEventListener('click', () => switchPriceMode(b.dataset.pmode)));
+    const profitSliderEl = $('profitSlider');
+    if (profitSliderEl) {
+      const endDrag = () => { isSliderDragging = false; };
+      profitSliderEl.addEventListener('pointerdown', () => { isSliderDragging = true; });
+      profitSliderEl.addEventListener('pointerup', endDrag);
+      profitSliderEl.addEventListener('change', endDrag);
+      profitSliderEl.addEventListener('input', e => {
+        const val = parseNum(e.target.value, 0, 1e9);
+        if (state.priceMode === 'price') {
+          $('price').value = val;
+        } else {
+          state.targetPct = val;
+          $('targetPct').value = val;
+        }
+        calc(true);
+      });
+    }
+    document.querySelectorAll('#quickPresets .preset-pill').forEach(btn => {
+      btn.addEventListener('click', () => applyQuickPreset(btn.dataset.preset, true));
+    });
     $('vasyaTipToggle').addEventListener('click', () => {
       const hidden = $('vasyaTip').classList.toggle('hidden');
       $('vasyaTipToggle').setAttribute('aria-expanded', String(!hidden));
@@ -2225,7 +2474,7 @@ document.documentElement.classList.add('js');
       setTimeout(() => { btn.textContent = 'Скопировать email'; }, 2200);
     });
     $('modalPayBtn').addEventListener('click', () => {
-      const offer = activeModalMode === 'bundle' ? PRO_OFFERS.bundle : (PRO_OFFERS[state.catId] || PRO_OFFERS.craft);
+      const offer = activeModalMode === 'bundle' ? PRO_OFFERS.bundle : (PRO_OFFERS[getProKey(state.catId)] || PRO_OFFERS.craft);
       const ready = SALES_OPEN && !offer.url.startsWith('#');
       if (ready) {
         window.open(offer.url, '_blank', 'noopener');
@@ -2256,7 +2505,6 @@ document.documentElement.classList.add('js');
       }
     });
 
-    $('bizPick').addEventListener('change', e => { if (e.target.value) selectCategory(e.target.value, true, false); });
     $('mobGoSummaryBtn').addEventListener('click', () => {
       $('summaryCard').scrollIntoView({ behavior: reduceMotion() ? 'auto' : 'smooth', block: 'start' });
     });
@@ -2284,11 +2532,18 @@ document.documentElement.classList.add('js');
       document.querySelectorAll('.reveal').forEach(el => el.classList.add('in'));
     }
 
-    // Initialization: #calc=v1 share link -> ?niche= -> body[data-default-niche] -> clean homepage craft (+ optional restore chip for other niche!)
-    const urlNiche = new URLSearchParams(window.location.search).get('niche');
+    // Initialization: #calc=v1 share link -> ?preset= / data-default-preset -> ?niche= -> body[data-default-niche] -> clean homepage craft
+    const qp = new URLSearchParams(window.location.search);
+    const urlNiche = qp.get('niche');
+    const urlPreset = qp.get('preset');
     const pageNiche = (document.body && document.body.dataset && document.body.dataset.defaultNiche) || '';
+    const pagePreset = (document.body && document.body.dataset && document.body.dataset.defaultPreset) || '';
     if (loadFromShareHash()) {
       // Opened via private share link (#calc=v1....)
+    } else if (urlPreset && QUICK_PRESETS[urlPreset]) {
+      applyQuickPreset(urlPreset, false);
+    } else if (pagePreset && QUICK_PRESETS[pagePreset]) {
+      applyQuickPreset(pagePreset, false);
     } else if (urlNiche && CATEGORIES.some(c => c.id === urlNiche)) {
       selectCategory(urlNiche, false, true);
     } else if (pageNiche && CATEGORIES.some(c => c.id === pageNiche)) {
