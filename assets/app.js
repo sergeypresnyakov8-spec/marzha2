@@ -2370,13 +2370,15 @@ document.documentElement.classList.add('js');
       $('modalPrice').textContent = offer.price;
       $('modalEmailText').textContent = CONTACT_EMAIL;
 
-      const ready = SALES_OPEN && !offer.url.startsWith('#');
+      const ready = SALES_OPEN;
       const payBtn = $('modalPayBtn');
       const notice = $('modalNotice');
-      if ($('modalLegalRow')) $('modalLegalRow').classList.toggle('hidden', !ready);
+      if ($('modalCheckoutFields')) $('modalCheckoutFields').classList.toggle('hidden', !ready);
+      if ($('modalLegalRow')) $('modalLegalRow').classList.toggle('hidden', true);
+      if ($('modalConsent')) $('modalConsent').checked = false;
       if (ready) {
-        payBtn.textContent = 'Перейти к безопасной оплате';
-        notice.textContent = 'Оплата 1 раз через Robokassa. Официальный чек «Мой налог» и ссылка придут на email.';
+        payBtn.textContent = 'Перейти к безопасной оплате (' + offer.price + ')';
+        notice.textContent = 'Оплата 1 раз через Robokassa (карта / СБП). Чек «Мой налог» и именная ссылка придут на email.';
       } else {
         payBtn.textContent = 'Онлайн-оплата скоро откроется — скачать бесплатный Excel';
         notice.textContent = 'Сейчас идёт финальная настройка приёма платежей. Бесплатный калькулятор, Excel и PDF-смета уже полностью открыты!';
@@ -2562,14 +2564,48 @@ document.documentElement.classList.add('js');
       btn.textContent = '✓ Скопировано!';
       setTimeout(() => { btn.textContent = 'Скопировать email'; }, 2200);
     });
-    $('modalPayBtn').addEventListener('click', () => {
-      const offer = activeModalMode === 'bundle' ? PRO_OFFERS.bundle : (PRO_OFFERS[getProKey(state.catId)] || PRO_OFFERS.craft);
-      const ready = SALES_OPEN && !offer.url.startsWith('#');
-      if (ready) {
-        window.open(offer.url, '_blank', 'noopener');
-      } else {
+    $('modalPayBtn').addEventListener('click', async () => {
+      if (!SALES_OPEN) {
         closeModal();
         exportStyledExcel();
+        return;
+      }
+      const sku = activeModalMode === 'bundle' ? 'bundle' : getProKey(state.catId);
+      const emailEl = $('modalBuyerEmail');
+      const consentEl = $('modalConsent');
+      const notice = $('modalNotice');
+      const btn = $('modalPayBtn');
+      const email = emailEl ? emailEl.value.trim() : '';
+      if (!email || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
+        notice.textContent = 'Введите корректный email — туда придёт именная таблица и чек.';
+        if (emailEl) emailEl.focus();
+        return;
+      }
+      if (!consentEl || !consentEl.checked) {
+        notice.textContent = 'Поставьте галочку согласия с Офертой и Политикой ПДн.';
+        return;
+      }
+      const prevText = btn.textContent;
+      btn.disabled = true;
+      btn.textContent = 'Переходим к Robokassa...';
+      try {
+        const fd = new FormData();
+        fd.append('sku', sku);
+        fd.append('email', email);
+        fd.append('consent', '1');
+        const res = await fetch('/api/create-payment.php', { method: 'POST', body: fd });
+        const data = await res.json();
+        if (data && data.ok && data.pay_url) {
+          window.location.href = data.pay_url;
+        } else {
+          notice.textContent = (data && data.message) || 'Не удалось создать платёж. Напишите на ' + CONTACT_EMAIL;
+          btn.disabled = false;
+          btn.textContent = prevText;
+        }
+      } catch (e) {
+        notice.textContent = 'Ошибка соединения. Попробуйте ещё раз или напишите на ' + CONTACT_EMAIL;
+        btn.disabled = false;
+        btn.textContent = prevText;
       }
     });
 
