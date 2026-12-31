@@ -235,6 +235,30 @@ document.documentElement.classList.add('js');
           { on: false, name: 'Керамика / защитный состав', type: 'unit', val: 2200 },
           { on: false, name: 'Выездная мойка / перегон', type: 'unit', val: 700 }
         ]
+      },
+      marzha: {
+        catId: 'craft', mode: 'unit', tax: '6', priceMode: 'margin', targetPct: 35,
+        brand: 'Мой магазин', product: 'Товар из прайса (пример расчёта)',
+        baseCost: 500, price: 1100, batchQty: 20, batchDiscount: 0, monthQty: 120, fixedMonthly: 45000,
+        extras: [
+          { on: true, name: 'Упаковка и маркировка', type: 'unit', val: 50 },
+          { on: true, name: 'Доставка / логистика на 1 шт.', type: 'unit', val: 70 },
+          { on: true, name: 'Эквайринг / комиссия оплаты', type: 'pct', val: 2.5 },
+          { on: false, name: 'Комиссия площадки / агента', type: 'pct', val: 15 },
+          { on: false, name: 'Доставка партии', type: 'order', val: 1500 }
+        ]
+      },
+      smeta: {
+        catId: 'mebel', mode: 'batch', tax: '6', shotIdx: 2,
+        brand: 'Мастерская «Профи»', product: 'Изготовление и монтаж под ключ',
+        baseCost: 14500, price: 36000, batchQty: 2, batchDiscount: 5, monthQty: 12, fixedMonthly: 75000,
+        extras: [
+          { on: true, name: 'Расходники, крепёж, упаковка', type: 'unit', val: 2200 },
+          { on: true, name: 'Работа мастера / монтаж', type: 'unit', val: 4500 },
+          { on: true, name: 'Эквайринг и резерв на доделки', type: 'pct', val: 3 },
+          { on: true, name: 'Доставка на объект заказчика', type: 'order', val: 2500 },
+          { on: false, name: 'Замер и проектирование', type: 'order', val: 3000 }
+        ]
       }
     };
 
@@ -849,10 +873,14 @@ document.documentElement.classList.add('js');
     function applyQuickPreset(presetKey, shouldSave) {
       const pr = QUICK_PRESETS[presetKey];
       if (!pr) return;
-      activePresetKey = presetKey;
+      activePresetKey = document.querySelector('.preset-pill[data-preset="' + presetKey + '"]') ? presetKey : '';
       selectCategory(pr.catId, false, false);
       state.calcMode = pr.mode || state.calcMode;
       state.taxMode = String(pr.tax || state.taxMode);
+      if (pr.priceMode) {
+        state.priceMode = pr.priceMode;
+        if (pr.targetPct !== undefined) state.targetPct = pr.targetPct;
+      }
       if (pr.hours) { state.serviceHours = pr.hours; $('serviceHours').value = pr.hours; }
       if (pr.recipe) state.recipe = JSON.parse(JSON.stringify(pr.recipe));
       state.extras = JSON.parse(JSON.stringify(pr.extras));
@@ -866,6 +894,8 @@ document.documentElement.classList.add('js');
       $('overheadDivisor').value = pr.monthQty;
       $('fixedMonthly').value = pr.fixedMonthly;
       renderCats(); renderRecipeUI(); renderModeUI(); renderTaxUI(); renderExtras();
+      if (typeof renderPriceModeUI === 'function') renderPriceModeUI();
+      if (pr.shotIdx !== undefined && typeof window._m2SelectShot === 'function') window._m2SelectShot(pr.shotIdx);
       calc(shouldSave !== false);
     }
 
