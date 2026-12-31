@@ -93,10 +93,8 @@
       flex-shrink: 0;
     }
     .brand-mark {
-      width: 32px; height: 32px; border-radius: 9px;
-      background: linear-gradient(145deg, #065f46, #0f172a);
+      width: 34px; height: 34px;
       display: grid; place-items: center; flex-shrink: 0;
-      box-shadow: 0 4px 12px rgba(6, 95, 70, 0.24);
     }
     .brand-ver {
       font-size: 0.7rem; font-weight: 700; padding: 2px 7px; border-radius: 999px;
