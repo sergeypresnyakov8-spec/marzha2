@@ -18,7 +18,7 @@
   <meta property="og:image:height" content="630" />
   <meta name="twitter:card" content="summary_large_image" />
   <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='8' fill='%23056046'/><path d='M7 22L13 15L17.5 18.5L25 10' stroke='%23ffffff' stroke-width='2.6' stroke-linecap='round' stroke-linejoin='round' fill='none'/><circle cx='25' cy='10' r='2.3' fill='%236ee7b7'/></svg>" />
-  <link rel="stylesheet" href="../assets/styles.css?v=12" />
+  <link rel="stylesheet" href="../assets/styles.css?v=13" />
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
@@ -224,23 +224,50 @@
           </div>
         </div>
 
+        <!-- 2-in-1 Live Insight Strip: Price Structure + Monthly Sales Goal Planner -->
+        <div class="v2-insight-strip">
+          <div>
+            <div class="ins-head">
+              <span>Куда уходят деньги с каждой продажи</span>
+              <span id="insTotalNote" class="tnum" style="color:var(--muted);font-weight:700;">100% цены</span>
+            </div>
+            <div class="ins-bar" aria-label="Структура цены">
+              <div class="seg-raw" id="barRaw" style="width:41%"></div>
+              <div class="seg-exp" id="barCost" style="width:16%"></div>
+              <div class="seg-tax" id="barTax" style="width:6%"></div>
+              <div class="seg-prof" id="barProf" style="width:37%"></div>
+              <div class="seg-loss hidden" id="barLoss" style="width:0%"></div>
+            </div>
+            <div class="ins-legend tnum">
+              <span><i class="ins-dot seg-raw"></i>Сырьё <b id="pctRaw">41%</b></span>
+              <span><i class="ins-dot seg-exp"></i>Расходы <b id="pctCost">16%</b></span>
+              <span><i class="ins-dot seg-tax"></i>Налог <b id="pctTax">6%</b></span>
+              <span id="legendProfWrap"><i class="ins-dot seg-prof" id="dotProf"></i><span id="lblProfPct">Прибыль</span> <b id="pctProf">37%</b></span>
+            </div>
+          </div>
+
+          <div class="ins-goal-box">
+            <div class="ins-goal-row">
+              <span>🎯 Цель чистыми:</span>
+              <span class="ins-goal-input-wrap">
+                <input type="number" class="ins-goal-input tnum" id="goalNetInput" value="150000" min="0" step="10000" aria-label="Желаемая чистая прибыль в месяц" />
+                <span>₽/мес</span>
+              </span>
+              <span class="ins-goal-pill tnum" id="goalUnitsPill">372 шт./мес</span>
+            </div>
+            <div class="ins-goal-sub tnum">
+              <span id="goalRentNote">Окупить аренду (38 000 ₽): <b>75 шт./мес</b></span>
+              <span id="goalUnitProfitNote">С 1 ед.: <b>+457 ₽</b></span>
+            </div>
+          </div>
+        </div>
+
         <!-- Quiet Card Footer -->
         <div class="v2-card-foot">
           <div class="v2-split-inline">
             <button type="button" class="v2-drawer-toggle" id="toggleDetailsBtn" aria-expanded="false">
               <span id="toggleDetailsText">Детальные настройки: статьи, рецептура, скидка ▾</span>
             </button>
-            <div class="v2-split-mini-bar" aria-label="Структура цены">
-              <div class="split-cost" id="barCost" style="width:55%"></div>
-              <div class="split-tax" id="barTax" style="width:6%"></div>
-              <div class="split-prof" id="barProf" style="width:39%"></div>
-              <div class="split-loss hidden" id="barLoss" style="width:0%"></div>
-            </div>
-            <div class="v2-legend-inline tnum">
-              <span><i class="dot-c"></i>Расходы <b id="pctCost">0%</b></span>
-              <span><i class="dot-t"></i>Налог <b id="pctTax">0%</b></span>
-              <span id="legendProfWrap"><i class="dot-p" id="dotProf"></i><span id="lblProfPct">Прибыль</span> <b id="pctProf">0%</b></span>
-            </div>
           </div>
 
           <div style="display:flex;align-items:center;gap:4px;flex-wrap:wrap;">
@@ -818,7 +845,7 @@
   <!-- Dedicated Top-Level Print Mount (prevents browser fixed-modal clipping!) -->
   <div id="pdfPrintMount" aria-hidden="true"></div>
 
-  <script src="../assets/app.js?v=12"></script>
-<script src="../assets/metrika.js?v=12" defer></script>
+  <script src="../assets/app.js?v=13"></script>
+<script src="../assets/metrika.js?v=13" defer></script>
 </body>
 </html>

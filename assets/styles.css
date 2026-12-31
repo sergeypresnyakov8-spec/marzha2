@@ -1446,6 +1446,56 @@
     .lb-btn:hover { background: rgba(255, 255, 255, 0.16); }
     .lb-count { font-size: 0.78rem; color: #94a3b8; font-weight: 700; }
 
+    /* Compact 2-in-1 Insight Strip: 4-segment Price Breakdown + Sales Goal Planner */
+    .v2-insight-strip {
+      margin-top: 12px; padding: 13px 18px; border-radius: 16px;
+      background: var(--surface-muted); border: 1px solid var(--border);
+      display: grid; grid-template-columns: minmax(0, 1.18fr) minmax(0, 1fr); gap: 18px; align-items: center;
+    }
+    @media (max-width: 860px) { .v2-insight-strip { grid-template-columns: 1fr; gap: 12px; padding: 12px 14px; } }
+    .ins-head { display: flex; justify-content: space-between; align-items: center; gap: 8px; font-size: 0.75rem; font-weight: 800; color: var(--ink-2); margin-bottom: 7px; }
+    .ins-bar {
+      height: 10px; width: 100%; border-radius: 999px; overflow: hidden;
+      background: rgba(15, 23, 42, 0.08); display: flex; gap: 2px;
+    }
+    html[data-theme="dark"] .ins-bar { background: rgba(255, 255, 255, 0.08); }
+    .ins-bar > div { height: 100%; transition: width 0.25s cubic-bezier(0.22, 1, 0.36, 1); border-radius: 999px; min-width: 0; }
+    .seg-raw { background: #0284c7; }
+    .seg-exp { background: #f59e0b; }
+    .seg-tax { background: #64748b; }
+    .seg-prof { background: #10b981; }
+    .seg-loss { background: #ef4444; }
+    .ins-legend { display: flex; flex-wrap: wrap; gap: 6px 13px; margin-top: 7px; font-size: 0.73rem; color: var(--ink-2); }
+    .ins-legend span { display: inline-flex; align-items: center; gap: 5px; }
+    .ins-legend b { color: var(--ink); font-weight: 800; }
+    .ins-dot { width: 8px; height: 8px; border-radius: 999px; display: inline-block; flex: 0 0 auto; }
+    .ins-goal-box {
+      padding-left: 18px; border-left: 1px solid var(--border);
+      display: flex; flex-direction: column; gap: 6px;
+    }
+    @media (max-width: 860px) { .ins-goal-box { padding-left: 0; padding-top: 10px; border-left: 0; border-top: 1px solid var(--border); } }
+    .ins-goal-row { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; font-size: 0.78rem; font-weight: 700; color: var(--ink-2); }
+    .ins-goal-input-wrap {
+      display: inline-flex; align-items: center; gap: 4px;
+      padding: 3px 9px; border-radius: 10px; background: var(--surface);
+      border: 1px solid var(--border); font-weight: 800; color: var(--ink);
+    }
+    .ins-goal-input-wrap:focus-within { border-color: var(--brand); box-shadow: 0 0 0 3px var(--brand-soft); }
+    input[type="number"].ins-goal-input {
+      width: 78px; border: 0 !important; background: transparent !important; padding: 0 !important;
+      font: inherit; font-weight: 800; font-size: 0.84rem; color: var(--ink) !important;
+      text-align: right; box-shadow: none !important; outline: none;
+    }
+    .ins-goal-pill {
+      margin-left: auto; padding: 4px 11px; border-radius: 999px;
+      background: var(--brand-soft); color: var(--brand); font-size: 0.82rem; font-weight: 900;
+      white-space: nowrap;
+    }
+    .ins-goal-pill.neg { background: rgba(239, 68, 68, 0.14); color: #dc2626; }
+    html[data-theme="dark"] .ins-goal-pill.neg { color: #fca5a5; }
+    .ins-goal-sub { font-size: 0.73rem; color: var(--muted); display: flex; justify-content: space-between; gap: 8px; flex-wrap: wrap; }
+    .ins-goal-sub b { color: var(--ink-2); font-weight: 700; }
+
 /* SEO niche nav strip (10 links in 5x2 grid), guide & legal document cards */
 .seo-links-grid { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 10px; margin-top: 12px; }
 @media (max-width: 960px) { .seo-links-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }

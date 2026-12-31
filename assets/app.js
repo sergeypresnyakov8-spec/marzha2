@@ -1479,45 +1479,101 @@ document.documentElement.classList.add('js');
         pulseEl(mobBar, 'mob-pulse');
       }
 
-      // 6. Honest Visual Revenue Split Bar (shows real tax & red loss stripe when profit < 0!)
+      // 6. Honest 4-Segment Price Structure Bar (Сырьё + Расходы/Комиссии + Налог + Прибыль/Убыток)
+      const scaleRaw = baseCost * scaleQty;
+      const scaleOther = Math.max(0, scaleCost - scaleRaw);
       if (scaleRevenue > 0) {
-        const rawCostPct = (scaleCost / scaleRevenue) * 100;
+        const rawPct = (scaleRaw / scaleRevenue) * 100;
+        const otherPct = (scaleOther / scaleRevenue) * 100;
         const rawTaxPct = (tax / scaleRevenue) * 100;
         if (profit >= 0) {
-          const wCost = Math.min(100, Math.max(0, rawCostPct));
-          const wTax = Math.min(100 - wCost, Math.max(0, rawTaxPct));
-          const wProf = Math.max(0, 100 - wCost - wTax);
-          $('barCost').style.width = wCost.toFixed(1) + '%';
+          const wRaw = Math.min(100, Math.max(0, rawPct));
+          const wOther = Math.min(100 - wRaw, Math.max(0, otherPct));
+          const wTax = Math.min(100 - wRaw - wOther, Math.max(0, rawTaxPct));
+          const wProf = Math.max(0, 100 - wRaw - wOther - wTax);
+          if ($('barRaw')) $('barRaw').style.width = wRaw.toFixed(1) + '%';
+          $('barCost').style.width = wOther.toFixed(1) + '%';
           $('barTax').style.width = wTax.toFixed(1) + '%';
           $('barProf').style.width = wProf.toFixed(1) + '%';
           $('barLoss').classList.add('hidden');
           $('barLoss').style.width = '0%';
-          $('dotProf').className = 'dot-p';
+          $('dotProf').className = 'ins-dot seg-prof';
           $('lblProfPct').textContent = 'Прибыль';
           $('legendProfWrap').classList.remove('loss-text');
-          $('pctCost').textContent = rawCostPct.toFixed(0) + '%';
+          if ($('pctRaw')) $('pctRaw').textContent = rawPct.toFixed(0) + '%';
+          $('pctCost').textContent = otherPct.toFixed(0) + '%';
           $('pctTax').textContent = rawTaxPct.toFixed(0) + '%';
           $('pctProf').textContent = margin.toFixed(0) + '%';
         } else {
-          const totalOut = scaleCost + tax;
-          const wCost = totalOut > 0 ? (scaleCost / totalOut) * 85 : 85;
-          const wTax = totalOut > 0 ? (tax / totalOut) * 85 : 0;
-          $('barCost').style.width = wCost.toFixed(1) + '%';
+          const totalOut = scaleRaw + scaleOther + tax;
+          const wRaw = totalOut > 0 ? (scaleRaw / totalOut) * 84 : 42;
+          const wOther = totalOut > 0 ? (scaleOther / totalOut) * 84 : 42;
+          const wTax = totalOut > 0 ? (tax / totalOut) * 84 : 0;
+          if ($('barRaw')) $('barRaw').style.width = wRaw.toFixed(1) + '%';
+          $('barCost').style.width = wOther.toFixed(1) + '%';
           $('barTax').style.width = wTax.toFixed(1) + '%';
           $('barProf').style.width = '0%';
           $('barLoss').classList.remove('hidden');
-          $('barLoss').style.width = '15%';
-          $('dotProf').className = 'dot-l';
+          $('barLoss').style.width = '16%';
+          $('dotProf').className = 'ins-dot seg-loss';
           $('lblProfPct').textContent = 'Убыток';
           $('legendProfWrap').classList.add('loss-text');
-          $('pctCost').textContent = rawCostPct.toFixed(0) + '%';
+          if ($('pctRaw')) $('pctRaw').textContent = rawPct.toFixed(0) + '%';
+          $('pctCost').textContent = otherPct.toFixed(0) + '%';
           $('pctTax').textContent = rawTaxPct.toFixed(0) + '%';
           $('pctProf').textContent = margin.toFixed(0) + '%';
         }
       } else {
+        if ($('barRaw')) $('barRaw').style.width = '0%';
         $('barCost').style.width = '0%'; $('barTax').style.width = '0%'; $('barProf').style.width = '0%';
         $('barLoss').classList.add('hidden');
+        if ($('pctRaw')) $('pctRaw').textContent = '0%';
         $('pctCost').textContent = '0%'; $('pctTax').textContent = '0%'; $('pctProf').textContent = '0%';
+      }
+
+      // 6b. Interactive Monthly Sales Goal Planner (exact RF НПД / УСН 6% / УСН 15% + 1% min-tax math!)
+      const goalEl = $('goalNetInput');
+      if (goalEl) {
+        const goalNet = parseNum(goalEl.value, 0, 1e9);
+        const unitPreTax = effPrice * (1 - pctSumRate) - nonPctVarPerUnit;
+        const fixedPoolMonth = fixedMonthly;
+        let goalUnits = 0;
+        let rentUnits = 0;
+        if (tp.kind === 'prof') {
+          const minRate = tp.minRev || 0;
+          const unitBep = unitPreTax - effPrice * minRate;
+          if (unitPreTax > 0 && (minRate === 0 || unitBep > 0)) {
+            const qNorm = Math.ceil((fixedPoolMonth + goalNet / (1 - tp.rate)) / unitPreTax);
+            const qMin = minRate > 0 ? Math.ceil((fixedPoolMonth + goalNet) / unitBep) : 0;
+            goalUnits = Math.max(qNorm, qMin);
+          }
+          if (fixedPoolMonth > 0 && unitBep > 0) rentUnits = Math.ceil(fixedPoolMonth / unitBep);
+        } else {
+          const unitContrib = unitPreTax - effPrice * tp.rate;
+          if (unitContrib > 0) {
+            goalUnits = Math.ceil((fixedPoolMonth + goalNet) / unitContrib);
+            if (fixedPoolMonth > 0) rentUnits = Math.ceil(fixedPoolMonth / unitContrib);
+          }
+        }
+        const pillEl = $('goalUnitsPill');
+        const rentEl = $('goalRentNote');
+        const unitEl = $('goalUnitProfitNote');
+        if (goalUnits > 0) {
+          pillEl.classList.remove('neg');
+          pillEl.textContent = goalUnits.toLocaleString('ru-RU') + ' ' + cat.unit + '/мес';
+        } else {
+          pillEl.classList.add('neg');
+          pillEl.textContent = '⚠️ В минусе';
+        }
+        if (fixedPoolMonth > 0 && rentUnits > 0) {
+          rentEl.innerHTML = `Окупить аренду (${fmt(fixedPoolMonth)}): <b>${rentUnits.toLocaleString('ru-RU')} ${cat.unit}/мес</b>`;
+        } else if (goalUnits <= 0) {
+          rentEl.textContent = 'Поднимите цену или снизьте расходы';
+        } else {
+          rentEl.textContent = 'Без постоянной аренды (0 ₽/мес)';
+        }
+        const upText = cat.id === 'pvd' ? fmtDec(profitPerUnit) : fmt(profitPerUnit);
+        unitEl.innerHTML = `С 1 ${cat.unit}: <b>${profitPerUnit >= 0 ? '+' : ''}${upText}</b>`;
       }
 
       // 7. Honest Breakeven (includes 1% min-tax for УСН 15% month + niche KPIs: ROI / ₽/час / 1 тонна!)
@@ -2486,6 +2542,16 @@ document.documentElement.classList.add('js');
     $('customTaxRate').addEventListener('input', e => { state.customTaxRate = parseNum(e.target.value, 0, 100); calc(true); });
     $('customTaxBase').addEventListener('change', e => { state.customTaxBase = e.target.value; calc(true); });
     ['baseCost', 'price', 'monthQty', 'overheadDivisor', 'fixedMonthly', 'batchQty', 'batchDiscount', 'brandName', 'productName', 'serviceHours', 'wbLogTo', 'wbLogBack', 'wbBuyout'].forEach(id => $(id).addEventListener('input', () => calc(true)));
+    if ($('goalNetInput')) {
+      try {
+        const savedGoal = localStorage.getItem('marzha2_goal_net');
+        if (savedGoal !== null && /^\d+$/.test(savedGoal)) $('goalNetInput').value = savedGoal;
+      } catch (e) {}
+      $('goalNetInput').addEventListener('input', () => {
+        try { localStorage.setItem('marzha2_goal_net', String(Math.round(parseNum($('goalNetInput').value, 0, 1e9)))); } catch (e) {}
+        calc(false);
+      });
+    }
 
     $('excelBtn').addEventListener('click', exportStyledExcel);
     $('pdfBtn').addEventListener('click', openPdfModal);
