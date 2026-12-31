@@ -831,9 +831,9 @@ document.documentElement.classList.add('js');
       CATEGORIES.forEach(c => {
         const b = document.createElement('button');
         b.type = 'button';
-        b.className = 'v2-cat-pill' + (c.id === state.catId ? ' active' : '');
+        b.className = 'v2-cat-pill' + (c.id === state.catId && !activePresetKey ? ' active' : '');
         b.innerHTML = `${CAT_ICONS[c.id] || ''}<span>${escHtml(c.label)}</span>`;
-        b.addEventListener('click', () => { activePresetKey = ''; renderPresetPills(); selectCategory(c.id, true, true); });
+        b.addEventListener('click', () => { activePresetKey = ''; selectCategory(c.id, true, true); });
         el.appendChild(b);
       });
       renderPresetPills();
@@ -865,7 +865,7 @@ document.documentElement.classList.add('js');
       $('monthQty').value = pr.monthQty;
       $('overheadDivisor').value = pr.monthQty;
       $('fixedMonthly').value = pr.fixedMonthly;
-      renderPresetPills(); renderRecipeUI(); renderModeUI(); renderTaxUI(); renderExtras();
+      renderCats(); renderRecipeUI(); renderModeUI(); renderTaxUI(); renderExtras();
       calc(shouldSave !== false);
     }
 
@@ -1167,39 +1167,12 @@ document.documentElement.classList.add('js');
     }
 
     function renderPreviewSection() {
-      const cat = getCat(), sheets = getPreviewSheets(cat.id);
-      const offer = PRO_OFFERS[getProKey(cat.id)] || PRO_OFFERS.craft;
-      if (state.activePreviewTab >= sheets.length) state.activePreviewTab = 0;
-      $('previewHeading').textContent = `Загляните внутрь PRO-таблицы: ${cat.label}`;
-      $('previewFormatPill').textContent = cat.archLabel + ' · до 150 позиций';
-      if ($('xlFileName')) $('xlFileName').textContent = (offer.file || 'Маржа_2.0_PRO.xlsx') + ' — Microsoft Excel';
-      const activeSheet = sheets[state.activePreviewTab];
-      const formulas = [
-        ['B4', '=ГИПЕРССЫЛКА("#\'02 Настройки\'!A1"; "→ Перейти к настройке налога и реквизитов")'],
-        ['C14', '=ЕСЛИ(C10="УСН 6%"; 0,06; ЕСЛИ(C10="УСН 15%"; 0,15; C11))'],
-        ['E5', '=ЕСЛИОШИБКА(ОКРУГЛ(C5/D5; 2); 0)'],
-        ['F5', cat.arch === 'recipe_pct' ? '=(C5/100)/(1-D5/100)*ВПР(B5;База_сырья!$B$5:$F$154;5;0)' : '=(C5/1000)/(1-D5/100)*ВПР(B5;База_сырья!$B$5:$F$154;5;0)'],
-        ['G5', '=ЕСЛИ(C5="По марже %"; ОКРУГЛ(F5/(1-D5-Настройки!$C$14);0); ЕСЛИ(C5="По наценке %"; F5*(1+D5); E5))'],
-        ['F18', '=СУММ(F12:F21)'],
-        ['E4', '=МАКС(СУММ(G10:G209)*0,01; (СУММ(G10:G209)-СУММ(H10:H209)-Настройки!$C$18)*0,15)']
-      ];
-      const fIdx = Math.min(formulas.length - 1, cat.arch === 'standard' && state.activePreviewTab >= 3 ? state.activePreviewTab + 1 : state.activePreviewTab);
-      if ($('xlCellRef')) $('xlCellRef').textContent = formulas[fIdx][0];
-      if ($('xlFormulaText')) $('xlFormulaText').textContent = formulas[fIdx][1];
-
-      const tabsEl = $('previewTabs');
-      tabsEl.innerHTML = '';
-      sheets.forEach((sh, idx) => {
-        const btn = document.createElement('button');
-        btn.type = 'button';
-        btn.setAttribute('role', 'tab');
-        btn.setAttribute('aria-selected', String(idx === state.activePreviewTab));
-        btn.className = 'tab-btn' + (idx === state.activePreviewTab ? ' active' : '');
-        btn.textContent = sh.label;
-        btn.addEventListener('click', () => { state.activePreviewTab = idx; renderPreviewSection(); });
-        tabsEl.appendChild(btn);
-      });
-      $('previewContent').innerHTML = activeSheet.html;
+      const cat = getCat();
+      if ($('previewHeading')) $('previewHeading').textContent = `Реальные листы PRO-таблицы в Excel: ${cat.label}`;
+      if ($('previewFormatPill')) $('previewFormatPill').textContent = cat.archLabel + ' · до 150 позиций';
+      // Auto-select the most relevant real Excel screenshot for the chosen niche!
+      const preferredShot = cat.id === 'ecom' ? 3 : (cat.id === 'food' ? 4 : 0);
+      if (typeof window._m2SelectShot === 'function') window._m2SelectShot(preferredShot);
     }
 
     function selectCategory(id, shouldSave, tryRestore) {
@@ -2529,7 +2502,7 @@ document.documentElement.classList.add('js');
         const hidden = $('quickPresets').classList.toggle('hidden');
         $('toggleMoreNiches').classList.toggle('open', !hidden);
         $('toggleMoreNiches').setAttribute('aria-expanded', String(!hidden));
-        $('toggleMoreNiches').textContent = hidden ? 'Ещё 6 сфер ▾' : 'Скрыть пресеты ▴';
+        $('toggleMoreNiches').textContent = hidden ? '+ Ещё 6' : 'Свернуть ▴';
       });
     }
     $('vasyaTipToggle').addEventListener('click', () => {
@@ -2692,12 +2665,29 @@ document.documentElement.classList.add('js');
     $('printPdfBtn').addEventListener('click', printA4Pdf);
     $('pdfGoProBtn').addEventListener('click', () => { closePdfModal(); openModal('single'); });
 
-    // PRO Screenshots Lightbox (100% CSP-safe)
-    const shotCards = Array.from(document.querySelectorAll('#proShotsGrid .pro-shot-card'));
+    // Large Interactive PRO Showcase + Fullscreen Lightbox (100% CSP-safe)
+    const shotCards = Array.from(document.querySelectorAll('#proShotsGrid .pro-tab-btn'));
     let activeShotIdx = 0;
-    function showShot(idx) {
+    function selectStageShot(idx) {
       if (!shotCards.length) return;
       activeShotIdx = (idx + shotCards.length) % shotCards.length;
+      const card = shotCards[activeShotIdx];
+      shotCards.forEach((b, i) => {
+        const on = i === activeShotIdx;
+        b.classList.toggle('active', on);
+        b.setAttribute('aria-selected', String(on));
+      });
+      if ($('proStageImg')) {
+        $('proStageImg').src = card.dataset.src;
+        $('proStageImg').alt = card.dataset.title || '';
+      }
+      if ($('proStageTitle')) $('proStageTitle').textContent = card.dataset.title || '';
+      if ($('proStageDesc')) $('proStageDesc').textContent = card.dataset.desc || '';
+    }
+    window._m2SelectShot = selectStageShot;
+
+    function showShot(idx) {
+      selectStageShot(idx);
       const card = shotCards[activeShotIdx];
       $('lbImg').src = card.dataset.src;
       $('lbImg').alt = card.dataset.title || '';
@@ -2711,7 +2701,8 @@ document.documentElement.classList.add('js');
       $('imgLightbox').classList.remove('open');
       document.body.classList.remove('modal-open');
     }
-    shotCards.forEach((c, idx) => c.addEventListener('click', () => showShot(idx)));
+    shotCards.forEach((c, idx) => c.addEventListener('click', () => selectStageShot(idx)));
+    if ($('proStageViewer')) $('proStageViewer').addEventListener('click', () => showShot(activeShotIdx));
     if ($('lbCloseBtn')) $('lbCloseBtn').addEventListener('click', closeLightbox);
     if ($('lbPrevBtn')) $('lbPrevBtn').addEventListener('click', () => showShot(activeShotIdx - 1));
     if ($('lbNextBtn')) $('lbNextBtn').addEventListener('click', () => showShot(activeShotIdx + 1));
