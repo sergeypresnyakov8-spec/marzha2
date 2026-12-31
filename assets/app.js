@@ -2527,6 +2527,12 @@ document.documentElement.classList.add('js');
     if ($('openDetailsFromCost')) {
       $('openDetailsFromCost').addEventListener('click', () => setDrawerOpen(true, true));
     }
+    if ($('drawerExcelBtn')) {
+      $('drawerExcelBtn').addEventListener('click', () => { if ($('excelBtn')) $('excelBtn').click(); });
+    }
+    if ($('drawerPdfBtn')) {
+      $('drawerPdfBtn').addEventListener('click', () => { if ($('pdfBtn')) $('pdfBtn').click(); });
+    }
     if ($('toggleMoreNiches')) {
       $('toggleMoreNiches').addEventListener('click', () => {
         const hidden = $('quickPresets').classList.toggle('hidden');
