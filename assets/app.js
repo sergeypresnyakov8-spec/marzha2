@@ -1576,6 +1576,7 @@ document.documentElement.classList.add('js');
 
     /* ==================== PREMIUM 3/4-TAB FREE EXCEL EXPORT (AUDIT-CLEAN) ==================== */
     function exportStyledExcel() {
+      if (typeof window.m2Track === 'function') window.m2Track('download_excel');
       if (!state.lastCalc) calc(false);
       const c = state.lastCalc;
       const cat = c.cat;
@@ -2039,6 +2040,7 @@ document.documentElement.classList.add('js');
 
     /* ==================== A4 PDF QUOTE MODAL (UP TO 3 POSITIONS) ==================== */
     function openPdfModal() {
+      if (typeof window.m2Track === 'function') window.m2Track('open_pdf');
       if (!state.lastCalc) calc(false);
       const c = state.lastCalc;
       lastFocusedEl = document.activeElement;
@@ -2359,6 +2361,7 @@ document.documentElement.classList.add('js');
       if (lastFocusedEl && typeof lastFocusedEl.focus === 'function') lastFocusedEl.focus();
     }
     function openModal(mode) {
+      if (typeof window.m2Track === 'function') window.m2Track('open_pro');
       lastFocusedEl = document.activeElement;
       activeModalMode = mode === 'bundle' ? 'bundle' : 'single';
       const offer = activeModalMode === 'bundle' ? PRO_OFFERS.bundle : (PRO_OFFERS[getProKey(state.catId)] || PRO_OFFERS.craft);
