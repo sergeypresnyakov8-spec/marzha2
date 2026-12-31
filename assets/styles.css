@@ -1414,9 +1414,9 @@
       background: rgba(15, 23, 42, 0.84); color: #ffffff; font-size: 0.68rem; font-weight: 700;
       backdrop-filter: blur(4px);
     }
-    .pro-shot-meta { padding: 10px 11px; }
-    .pro-shot-title { font-size: 0.8rem; font-weight: 800; color: var(--ink); line-height: 1.28; }
-    .pro-shot-sub { font-size: 0.71rem; color: var(--muted); margin-top: 3px; line-height: 1.32; }
+    .pro-shot-meta { display: block; padding: 10px 11px; }
+    .pro-shot-title { display: block; font-size: 0.8rem; font-weight: 800; color: var(--ink); line-height: 1.28; }
+    .pro-shot-sub { display: block; font-size: 0.71rem; color: var(--muted); margin-top: 4px; line-height: 1.35; }
 
     .lb-bg {
       position: fixed; inset: 0; z-index: 140; display: none; align-items: center; justify-content: center;
