@@ -18,7 +18,7 @@
   <meta property="og:image:height" content="630" />
   <meta name="twitter:card" content="summary_large_image" />
   <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='8' fill='%23056046'/><path d='M7 22L13 15L17.5 18.5L25 10' stroke='%23ffffff' stroke-width='2.6' stroke-linecap='round' stroke-linejoin='round' fill='none'/><circle cx='25' cy='10' r='2.3' fill='%236ee7b7'/></svg>" />
-  <link rel="stylesheet" href="../assets/styles.css?v=10" />
+  <link rel="stylesheet" href="../assets/styles.css?v=11" />
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
@@ -468,7 +468,7 @@
           </ul>
           <div style="margin-top:16px;display:flex;flex-wrap:wrap;gap:12px;align-items:center;">
             <a href="#pricing" class="btn btn-primary">Выбрать PRO-систему от 990 ₽</a>
-            <span style="font-size:0.81rem;color:var(--muted);">Обмен модели 14 дней · без подписок</span>
+            <span style="font-size:0.81rem;color:var(--muted);">Бесплатный обмен модели · без подписок</span>
           </div>
         </div>
       </div>
@@ -507,6 +507,36 @@
         </div>
         <div class="xl-grid-wrap" id="previewContent"></div>
         <div class="xl-tabs-bar" id="previewTabs" role="tablist" aria-label="Листы PRO-таблицы"></div>
+      </div>
+
+      <div class="pro-shots-head">
+        <div>
+          <h3>Настоящие скриншоты PRO-таблиц прямо из Microsoft Excel</h3>
+          <p>Не макет и не рендер — живые листы с формулами, условным форматированием и печатью А4. Нажмите на любой экран, чтобы рассмотреть детали.</p>
+        </div>
+        <span class="pill">5 реальных экранов · HD</span>
+      </div>
+      <div class="pro-shots-grid" id="proShotsGrid">
+        <button type="button" class="pro-shot-card" data-shot="0" data-src="../assets/pro_screens/pro-screen-price.png" data-title="Прайс-лист, 3 способа цены и безопасный опт (−10/−20/−30%)" data-desc="До 150 позиций: выбирайте «Цена вручную», «По марже %» или «По наценке %» — прибыль и безопасные скидки считаются сами.">
+          <span class="pro-shot-thumb"><img src="../assets/pro_screens/pro-screen-price.png" alt="Скриншот Excel: Прайс-лист и безопасный опт Маржа 2.0 PRO" loading="lazy" /><span class="pro-shot-zoom">🔍 Увеличить</span></span>
+          <span class="pro-shot-meta"><span class="pro-shot-title">Прайс и безопасный опт</span><span class="pro-shot-sub">3 способа цены + скидки −10/−20/−30%</span></span>
+        </button>
+        <button type="button" class="pro-shot-card" data-shot="1" data-src="../assets/pro_screens/pro-screen-wb.png" data-title="Юнит-экономика Wildberries / Ozon — выкуп %, ROI и акции −15%" data-desc="Красная подсветка сразу предупреждает об убыточных акциях (пример: −83 ₽ на SKU-04 при выкупе 45%).">
+          <span class="pro-shot-thumb"><img src="../assets/pro_screens/pro-screen-wb.png" alt="Скриншот Excel: Юнит-экономика WB и Ozon Маржа 2.0 PRO" loading="lazy" /><span class="pro-shot-zoom">🔍 Увеличить</span></span>
+          <span class="pro-shot-meta"><span class="pro-shot-title">WB / Ozon, выкуп и акции</span><span class="pro-shot-sub">Логистика с возвратами, ROI и стоп-убыток</span></span>
+        </button>
+        <button type="button" class="pro-shot-card" data-shot="2" data-src="../assets/pro_screens/pro-screen-ttk.png" data-title="Технологические карты (ТТК) с % ужарки и единой Базой сырья" data-desc="Брутто через (1 − % потерь) и сводка ТТК справа: поменяли цену сливок в Базе — все десерты пересчитались сами.">
+          <span class="pro-shot-thumb"><img src="../assets/pro_screens/pro-screen-ttk.png" alt="Скриншот Excel: Техкарты ТТК и сводка Маржа 2.0 PRO" loading="lazy" /><span class="pro-shot-zoom">🔍 Увеличить</span></span>
+          <span class="pro-shot-meta"><span class="pro-shot-title">Техкарты ТТК и потери</span><span class="pro-shot-sub">Авторасчёт брутто и сводка всех блюд</span></span>
+        </button>
+        <button type="button" class="pro-shot-card" data-shot="3" data-src="../assets/pro_screens/pro-screen-plan.png" data-title="План-Факт месяца и журнал на 200 заказов" data-desc="Живой прогресс-бар к цели чистой прибыли на руки, вычет аренды, налог и статус каждого заказа.">
+          <span class="pro-shot-thumb"><img src="../assets/pro_screens/pro-screen-plan.png" alt="Скриншот Excel: План-Факт месяца и журнал заказов Маржа 2.0 PRO" loading="lazy" /><span class="pro-shot-zoom">🔍 Увеличить</span></span>
+          <span class="pro-shot-meta"><span class="pro-shot-title">План-Факт (200 заказов)</span><span class="pro-shot-sub">Прогресс-бар цели и чистая прибыль на руки</span></span>
+        </button>
+        <button type="button" class="pro-shot-card" data-shot="4" data-src="../assets/pro_screens/pro-screen-kp.png" data-title="Коммерческое предложение / Смета А4 (до 10 позиций из списка)" data-desc="Готовый чистый бланк для заказчика в PDF — ваша себестоимость и прибыль скрыты за областью печати.">
+          <span class="pro-shot-thumb"><img src="../assets/pro_screens/pro-screen-kp.png" alt="Скриншот Excel: Коммерческое предложение А4 Маржа 2.0 PRO" loading="lazy" /><span class="pro-shot-zoom">🔍 Увеличить</span></span>
+          <span class="pro-shot-meta"><span class="pro-shot-title">Чистое КП А4 в PDF</span><span class="pro-shot-sub">До 10 позиций без показа себестоимости</span></span>
+        </button>
       </div>
     </section>
 
@@ -555,7 +585,7 @@
               <li>Все 5 готовых систем: Крафт, Кондитерка ТТК, WB/Ozon, Услуги/час и Плёнка ПВД (%)</li>
               <li>До 150 позиций и 3 режима ценообразования в каждом файле</li>
               <li>Подходит для смешанного бизнеса, новых направлений и экономистов</li>
-              <li>Бесплатный доступ к будущим обновлениям линейки</li>
+              <li>Готовый набор под запуск нескольких направлений без переплаты</li>
             </ul>
           </div>
           <button type="button" class="btn btn-dark w-full" data-modal="bundle">Выбрать всю библиотеку</button>
@@ -563,7 +593,7 @@
       </div>
 
       <div class="upgrade-note">
-        <strong>Бесплатный обмен 14 дней:</strong> ошиблись с выбором сферы — заменим модель бесплатно или зачтём оплату при переходе на библиотеку ALL-IN.
+        <strong>Бесплатный обмен:</strong> ошиблись с выбором сферы — заменим модель бесплатно или зачтём оплату при переходе на библиотеку ALL-IN.
       </div>
     </section>
 
@@ -675,7 +705,7 @@
         <div><strong>Что входит в комплект:</strong></div>
         <div>1. <strong>Готовый Excel (.xlsx) до 150 позиций</strong> — работает на ПК без интернета и макросов, открывается в Google Таблицах</div>
         <div>2. <strong>3 режима цены построчно:</strong> Цена вручную, Целевая маржа % и Наценка %</div>
-        <div>3. <strong>КП А4 (10 позиций) + План-Факт (200 заказов)</strong> + бесплатный обмен модели 14 дней</div>
+        <div>3. <strong>КП А4 (10 позиций) + План-Факт (200 заказов)</strong> + бесплатный обмен модели</div>
       </div>
       <div class="modal-price-card">
         <div>
@@ -700,6 +730,30 @@
       <button type="button" id="modalPayBtn" class="btn btn-primary w-full" style="margin-bottom:8px;">Перейти к оплате</button>
       <div class="modal-legal" id="modalLegalRow">Нажимая кнопку оплаты, вы принимаете <a href="../offer.html" target="_blank" rel="noopener">Публичную оферту</a> и <a href="../privacy.html" target="_blank" rel="noopener">Политику ПДн</a>.</div>
       <div id="modalNotice" style="font-size:0.77rem;color:var(--muted);text-align:center;"></div>
+    </div>
+  </div>
+
+  <!-- Fullscreen PRO Screenshot Lightbox -->
+  <div class="lb-bg" id="imgLightbox" role="dialog" aria-modal="true" aria-labelledby="lbTitle">
+    <div class="lb-shell">
+      <div class="lb-top">
+        <div>
+          <div class="lb-caption" id="lbTitle">Скриншот PRO-таблицы</div>
+          <div class="lb-desc" id="lbDesc"></div>
+        </div>
+        <button type="button" class="lb-btn" id="lbCloseBtn" aria-label="Закрыть просмотр">✕ Закрыть</button>
+      </div>
+      <div class="lb-stage">
+        <img id="lbImg" src="" alt="Увеличенный скриншот таблицы Excel Маржа 2.0 PRO" />
+      </div>
+      <div class="lb-foot">
+        <div class="lb-nav">
+          <button type="button" class="lb-btn" id="lbPrevBtn">← Назад</button>
+          <span class="lb-count tnum" id="lbCount">1 / 5</span>
+          <button type="button" class="lb-btn" id="lbNextBtn">Вперёд →</button>
+        </div>
+        <button type="button" class="btn btn-primary btn-sm" id="lbGoProBtn">Выбрать PRO-модель (990 ₽) →</button>
+      </div>
     </div>
   </div>
 
@@ -764,7 +818,7 @@
   <!-- Dedicated Top-Level Print Mount (prevents browser fixed-modal clipping!) -->
   <div id="pdfPrintMount" aria-hidden="true"></div>
 
-  <script src="../assets/app.js?v=10"></script>
-<script src="../assets/metrika.js?v=10" defer></script>
+  <script src="../assets/app.js?v=11"></script>
+<script src="../assets/metrika.js?v=11" defer></script>
 </body>
 </html>

@@ -1993,7 +1993,7 @@ document.documentElement.classList.add('js');
         ['3. Маркетплейсы WB / Ozon (6 листов)', 'Закупка+ФФ, % выкупа, обратная логистика, комиссия, ДРР, ROI и проверка акций −15%', 990],
         ['4. Услуги, время и выезд (6 листов)', 'Длительность (ч), % мастеру, расходники, выезд, прибыль в час (₽/ч) и абонементы', 990],
         ['5. Плёнка ПВД и смеси % (7 листов)', 'Рецептура в % с контролем суммы 100%, % тех. отхода, переделы, расчёт ₽/кг и КП А4', 990],
-        ['★ БИБЛИОТЕКА ALL-IN (все 5 моделей сразу)', 'Все 5 файлов Excel (.xlsx) до 150 позиций + будущие обновления (выгода 50%)', 2490]
+        ['★ БИБЛИОТЕКА ALL-IN (все 5 моделей сразу)', 'Все 5 файлов Excel (.xlsx) до 150 позиций сразу (выгода 50%)', 2490]
       ];
       models.forEach(([mn, md, mp], i) => {
         const rr = 20 + i; sp.setHeight(rr, 32);
@@ -2626,7 +2626,39 @@ document.documentElement.classList.add('js');
     $('printPdfBtn').addEventListener('click', printA4Pdf);
     $('pdfGoProBtn').addEventListener('click', () => { closePdfModal(); openModal('single'); });
 
+    // PRO Screenshots Lightbox (100% CSP-safe)
+    const shotCards = Array.from(document.querySelectorAll('#proShotsGrid .pro-shot-card'));
+    let activeShotIdx = 0;
+    function showShot(idx) {
+      if (!shotCards.length) return;
+      activeShotIdx = (idx + shotCards.length) % shotCards.length;
+      const card = shotCards[activeShotIdx];
+      $('lbImg').src = card.dataset.src;
+      $('lbImg').alt = card.dataset.title || '';
+      $('lbTitle').textContent = card.dataset.title || '';
+      $('lbDesc').textContent = card.dataset.desc || '';
+      $('lbCount').textContent = `${activeShotIdx + 1} / ${shotCards.length}`;
+      $('imgLightbox').classList.add('open');
+      document.body.classList.add('modal-open');
+    }
+    function closeLightbox() {
+      $('imgLightbox').classList.remove('open');
+      document.body.classList.remove('modal-open');
+    }
+    shotCards.forEach((c, idx) => c.addEventListener('click', () => showShot(idx)));
+    if ($('lbCloseBtn')) $('lbCloseBtn').addEventListener('click', closeLightbox);
+    if ($('lbPrevBtn')) $('lbPrevBtn').addEventListener('click', () => showShot(activeShotIdx - 1));
+    if ($('lbNextBtn')) $('lbNextBtn').addEventListener('click', () => showShot(activeShotIdx + 1));
+    if ($('imgLightbox')) $('imgLightbox').addEventListener('click', e => { if (e.target === $('imgLightbox')) closeLightbox(); });
+    if ($('lbGoProBtn')) $('lbGoProBtn').addEventListener('click', () => { closeLightbox(); openModal('single'); });
+
     document.addEventListener('keydown', e => {
+      if ($('imgLightbox') && $('imgLightbox').classList.contains('open')) {
+        if (e.key === 'Escape') closeLightbox();
+        else if (e.key === 'ArrowLeft') showShot(activeShotIdx - 1);
+        else if (e.key === 'ArrowRight') showShot(activeShotIdx + 1);
+        return;
+      }
       if (e.key === 'Escape') {
         if ($('pdfModal').classList.contains('open')) closePdfModal();
         else if ($('payModal').classList.contains('open')) closeModal();
