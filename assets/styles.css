@@ -1544,7 +1544,7 @@
     .ins-goal-sub { font-size: 0.73rem; color: var(--muted); display: flex; justify-content: space-between; gap: 8px; flex-wrap: wrap; }
     .ins-goal-sub b { color: var(--ink-2); font-weight: 700; }
 
-/* SEO niche nav strip (10 links in 5x2 grid), guide & legal document cards */
+/* SEO niche nav strip (13 links), guide & legal document cards */
 .seo-links-grid { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 10px; margin-top: 12px; }
 @media (max-width: 960px) { .seo-links-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
 @media (max-width: 480px) { .seo-links-grid { grid-template-columns: 1fr; } }

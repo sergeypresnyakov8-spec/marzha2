@@ -35,11 +35,11 @@ document.documentElement.classList.add('js');
     const SALES_OPEN = false; // Включим true после подключения Robokassa
 
     const PRO_OFFERS = {
-      craft:  { title: 'Маржа 2.0 PRO: Производство, мебель и крафт', format: '6 листов · до 150 позиций', price: '990 ₽', url: '#pay-craft', file: 'Маржа_2.0_PRO_1_Производство_Мебель_Крафт.xlsx' },
-      food:   { title: 'Маржа 2.0 PRO: Кондитерка и Общепит (ТТК)', format: '7 листов с ТТК · до 150 позиций', price: '990 ₽', url: '#pay-food', file: 'Маржа_2.0_PRO_2_Кондитерка_и_Общепит_ТТК.xlsx' },
+      craft:  { title: 'Маржа 2.0 PRO: Производство, мебель и крафт', format: '6 листов · до 150 позиций', price: '990 ₽', url: '#pay-craft', file: 'Маржа_2.0_PRO_1_Крафт_и_Производство.xlsx' },
+      food:   { title: 'Маржа 2.0 PRO: Кондитерка и Общепит (ТТК)', format: '7 листов с ТТК · до 150 позиций', price: '990 ₽', url: '#pay-food', file: 'Маржа_2.0_PRO_2_Кондитерка_ТТК.xlsx' },
       ecom:   { title: 'Маржа 2.0 PRO: Маркетплейсы WB / Ozon', format: '6 листов · до 150 SKU', price: '990 ₽', url: '#pay-ecom', file: 'Маржа_2.0_PRO_3_Маркетплейсы_WB_Ozon.xlsx' },
-      beauty: { title: 'Маржа 2.0 PRO: Услуги, ремонт и выезд', format: '6 листов · до 150 услуг', price: '990 ₽', url: '#pay-beauty', file: 'Маржа_2.0_PRO_4_Услуги_Ремонт_Выезд.xlsx' },
-      pvd:    { title: 'Маржа 2.0 PRO: Смеси, полимеры и ПВД (%)', format: '7 листов (% и отходы) · до 150 позиций', price: '990 ₽', url: '#pay-pvd', file: 'Маржа_2.0_PRO_5_Смеси_Полимеры_ПВД.xlsx' },
+      beauty: { title: 'Маржа 2.0 PRO: Услуги, ремонт и выезд', format: '6 листов · до 150 услуг', price: '990 ₽', url: '#pay-beauty', file: 'Маржа_2.0_PRO_4_Услуги_и_Выезд.xlsx' },
+      pvd:    { title: 'Маржа 2.0 PRO: Смеси, полимеры и ПВД (%)', format: '7 листов (% и отходы) · до 150 позиций', price: '990 ₽', url: '#pay-pvd', file: 'Маржа_2.0_PRO_5_Рецептура_Процент_ПВД_Смеси.xlsx' },
       bundle: { title: 'Библиотека ALL-IN: все 5 бизнес-моделей', format: '5 систем · 5 файлов Excel (.xlsx)', price: '2 490 ₽', url: '#pay-bundle', file: 'Маржа_2.0_ALL_IN_5_моделей.zip' }
     };
 
@@ -870,11 +870,11 @@ document.documentElement.classList.add('js');
       });
     }
 
-    function applyQuickPreset(presetKey, shouldSave) {
+    function applyQuickPreset(presetKey, shouldSave, preserveHeading = false) {
       const pr = QUICK_PRESETS[presetKey];
       if (!pr) return;
       activePresetKey = document.querySelector('.preset-pill[data-preset="' + presetKey + '"]') ? presetKey : '';
-      selectCategory(pr.catId, false, false);
+      selectCategory(pr.catId, false, false, preserveHeading);
       state.calcMode = pr.mode || state.calcMode;
       state.taxMode = String(pr.tax || state.taxMode);
       if (pr.priceMode) {
@@ -1196,21 +1196,21 @@ document.documentElement.classList.add('js');
       $('taxCaption').textContent = captions[state.taxMode] || captions['6'];
     }
 
-    function renderPreviewSection() {
+    function renderPreviewSection(preserveHeading = false) {
       const cat = getCat();
-      if ($('previewHeading')) $('previewHeading').textContent = `Реальные листы PRO-таблицы в Excel: ${cat.label}`;
+      if (!preserveHeading && $('previewHeading')) $('previewHeading').textContent = `Реальные листы PRO-таблицы в Excel: ${cat.label}`;
       if ($('previewFormatPill')) $('previewFormatPill').textContent = cat.archLabel + ' · до 150 позиций';
       // Auto-select the most relevant real Excel screenshot for the chosen niche!
       const preferredShot = cat.id === 'ecom' ? 3 : (cat.id === 'food' ? 4 : 0);
       if (typeof window._m2SelectShot === 'function') window._m2SelectShot(preferredShot);
     }
 
-    function selectCategory(id, shouldSave, tryRestore) {
+    function selectCategory(id, shouldSave, tryRestore, preserveHeading = false) {
       pdfExtraItems = [];
       state.isSharedView = false;
       $('sharedLinkBanner').classList.add('hidden');
       const c = CATEGORIES.find(x => x.id === id) || CATEGORIES[0];
-      if (tryRestore && loadFromStorage(c.id)) return;
+      if (tryRestore && loadFromStorage(c.id, preserveHeading)) return;
       state.catId = c.id;
       state.calcMode = c.defaultMode || 'batch';
       state.priceMode = 'price';
@@ -1229,7 +1229,7 @@ document.documentElement.classList.add('js');
       $('fixedMonthly').value = c.fixedMonthly;
       $('serviceHours').value = state.serviceHours;
       $('wbLogTo').value = state.wbLogTo; $('wbLogBack').value = state.wbLogBack; $('wbBuyout').value = state.wbBuyout;
-      renderCats(); renderRecipeUI(); renderModeUI(); renderTaxUI(); renderExtras(); renderPreviewSection();
+      renderCats(); renderRecipeUI(); renderModeUI(); renderTaxUI(); renderExtras(); renderPreviewSection(preserveHeading);
       calc(shouldSave !== false);
     }
 
@@ -1539,7 +1539,7 @@ document.documentElement.classList.add('js');
       if (goalEl) {
         const goalNet = parseNum(goalEl.value, 0, 1e9);
         const unitPreTax = effPrice * (1 - pctSumRate) - nonPctVarPerUnit;
-        const fixedPoolMonth = fixedMonthly;
+        const fixedPoolMonth = fixedMonthly + (isMonth ? orderFixedTotal : 0);
         let goalUnits = 0;
         let rentUnits = 0;
         if (tp.kind === 'prof') {
@@ -2373,7 +2373,7 @@ document.documentElement.classList.add('js');
       } catch (e) {}
     }
 
-    function loadFromStorage(forcedCatId) {
+    function loadFromStorage(forcedCatId, preserveHeading = false) {
       try {
         const targetId = forcedCatId || localStorage.getItem(STORAGE_PREFIX + 'last') || '';
         if (!targetId) return false;
@@ -2408,7 +2408,7 @@ document.documentElement.classList.add('js');
         $('batchQty').value = d.batchQty !== undefined ? parseNum(d.batchQty, 1, 1e9) : validCat.batchQty;
         $('batchDiscount').value = d.batchDiscount !== undefined ? parseNum(d.batchDiscount, 0, 90) : validCat.batchDiscount;
         if (d.savedAt) $('saveMeta').textContent = 'Восстановлено (' + d.savedAt + ')';
-        renderCats(); renderRecipeUI(); renderModeUI(); renderTaxUI(); renderExtras(); renderPreviewSection(); calc(false);
+        renderCats(); renderRecipeUI(); renderModeUI(); renderTaxUI(); renderExtras(); renderPreviewSection(preserveHeading); calc(false);
         return true;
       } catch (e) { return false; }
     }
@@ -2794,15 +2794,15 @@ document.documentElement.classList.add('js');
     if (loadFromShareHash()) {
       // Opened via private share link (#calc=v1....)
     } else if (urlPreset && QUICK_PRESETS[urlPreset]) {
-      applyQuickPreset(urlPreset, false);
+      applyQuickPreset(urlPreset, false, false);
     } else if (pagePreset && QUICK_PRESETS[pagePreset]) {
-      applyQuickPreset(pagePreset, false);
+      applyQuickPreset(pagePreset, false, true);
     } else if (urlNiche && CATEGORIES.some(c => c.id === urlNiche)) {
-      selectCategory(urlNiche, false, true);
+      selectCategory(urlNiche, false, true, false);
     } else if (pageNiche && CATEGORIES.some(c => c.id === pageNiche)) {
-      selectCategory(pageNiche, false, true);
+      selectCategory(pageNiche, false, true, true);
     } else {
-      if (!loadFromStorage('craft')) selectCategory('craft', false, false);
+      if (!loadFromStorage('craft', true)) selectCategory('craft', false, false, true);
       try {
         const lastId = localStorage.getItem(STORAGE_PREFIX + 'last');
         if (lastId && lastId !== 'craft' && CATEGORIES.some(c => c.id === lastId) && localStorage.getItem(storageKeyFor(lastId))) {

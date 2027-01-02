@@ -3,4 +3,4 @@
 Публичный статический сайт бесплатного онлайн-калькулятора себестоимости с интерактивным ползунком прибыли, генерацией оформленного Excel (.xlsx) и сметы А4 в PDF.
 
 - Сайт: https://marzha2.ru
-- Страницы: главная + 10 нишевых калькуляторов (`/mebel/`, `/wb-ozon/`, `/torty-ttk/`, `/kraft/`, `/uslugi/`, `/remont/`, `/poshiv/`, `/kafe-ttk/`, `/klining/`, `/plenka-pvd/`).
+- Страницы (14): главная (`/`) + 13 нишевых калькуляторов (`/mebel/`, `/wb-ozon/`, `/torty-ttk/`, `/kraft/`, `/uslugi/`, `/remont/`, `/poshiv/`, `/kafe-ttk/`, `/klining/`, `/plenka-pvd/`, `/marzha-i-nacenka/`, `/smeta-pdf/`, `/3d-pechat/`).
